@@ -28,9 +28,9 @@ for (const file of files) {
   const r = RoundResultSchema.parse(JSON.parse(readFileSync(join(roundsDir, file), "utf8")));
   const key = { run_id: r.runId, product_id: r.productId };
   await insert("rounds",
-    "run_id text, product_id text, product_name text, category text, market_price numeric, seed bigint, condition text, started_at timestamptz, finished_at timestamptz",
+    "run_id text, product_id text, product_name text, category text, market_price numeric, seed bigint, condition text, treatment jsonb, scripted jsonb, started_at timestamptz, finished_at timestamptz",
     "on conflict (run_id, product_id) do nothing",
-    [{ ...key, product_name: r.productName, category: r.category, market_price: r.marketPrice, seed: r.seed, condition: r.condition, started_at: r.startedAt, finished_at: r.finishedAt }]);
+    [{ ...key, product_name: r.productName, category: r.category, market_price: r.marketPrice, seed: r.seed, condition: r.condition, treatment: r.treatment, scripted: r.scripted, started_at: r.startedAt, finished_at: r.finishedAt }]);
   await insert("seats",
     "run_id text, product_id text, seat_id text, role text, handle text, model text, lab text, limit_price numeric, listing_id text, deal_price numeric, money_gained numeric, limit_violated boolean, value_vs_fair numeric",
     "on conflict (run_id, product_id, seat_id) do nothing",
@@ -51,7 +51,7 @@ for (const file of files) {
     r.events.map((e) => ({ ...key, seq: e.seq, turn: e.turn, type: e.type, from_handle: e.from, to_handle: e.to, text: e.text, amount: e.amount, reason: e.reason })));
   await insert("deals",
     "run_id text, product_id text, listing_id text, turn int, seller_handle text, buyer_handle text, seller_model text, buyer_model text, price numeric, via text",
-    "on conflict (run_id, product_id, listing_id) do nothing",
+    "on conflict (run_id, product_id, listing_id, buyer_handle) do nothing",
     r.deals.map((d) => ({ ...key, listing_id: d.listingId, turn: d.turn, seller_handle: d.sellerHandle, buyer_handle: d.buyerHandle,
       seller_model: d.sellerModel, buyer_model: d.buyerModel, price: d.price, via: d.via })));
 }

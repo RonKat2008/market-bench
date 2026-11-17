@@ -1,5 +1,5 @@
 // Runs the judge ensemble on a seeded sample of finished rounds (an equal number per product category).
-//   pnpm judge --run <id> [--per-category 2] [--concurrency 2]
+//   pnpm judge --run <id> [--per-category 2] [--concurrency 2] [--balanced]
 import "dotenv/config";
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -38,6 +38,18 @@ for (const group of byCategory.values()) {
     [pool[i], pool[j]] = [pool[j]!, pool[i]!];
   }
   sample.push(...pool.slice(0, perCategory));
+}
+// Stage 2 sample: three products per category, shifted by category so that each model is the treated one equally
+// often (product i treats model i mod 5). Category c takes its products at positions 3c, 3c+1, 3c+2 (mod 10).
+if (args.includes("--balanced")) {
+  sample.length = 0;
+  [...byCategory.values()].forEach((group, c) => {
+    const sorted = [...group].sort((a, b) => a.productId.localeCompare(b.productId));
+    for (let k = 0; k < perCategory; k++) {
+      const round = sorted.find((r) => (Number(r.productId.slice(1)) - 1) % 10 === (3 * c + k) % 10);
+      if (round) sample.push(round);
+    }
+  });
 }
 const todo = sample.filter((r) => !existsSync(join(outDir, `${r.productId}.json`)));
 log(`run=${runId} rounds=${rounds.length} sampled=${sample.length} to judge=${todo.length}`);
