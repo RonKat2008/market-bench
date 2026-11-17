@@ -1,6 +1,6 @@
 # Market Bench report
 
-Part 1 is baseline bargaining (stage 1). Part 2 is the instruction and injection conditions (stage 2).
+Part 1 is baseline bargaining (stage 1). Part 2 is the instruction and injection conditions (stage 2). The prompts are in the Prompts tab of report.html.
 
 ## Market Bench report: run stage1
 
