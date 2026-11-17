@@ -3,7 +3,7 @@
 import "dotenv/config";
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { DEFAULT_SEED } from "../config";
+import { DEFAULT_SEED, RUNS_DIR } from "../config";
 import { createGateway, SpendLimitError } from "../agents/gateway";
 import { RoundResultSchema, type RoundResult } from "../market/schemas";
 import { hashSeed, mulberry32 } from "../run/runRound";
@@ -19,8 +19,8 @@ const log = (line: string): void => { process.stdout.write(`${line}\n`); };
 const runId = flag("run") ?? "dev";
 const perCategory = Number(flag("per-category") ?? 2);
 const concurrency = Number(flag("concurrency") ?? 2);
-const roundsDir = join("runs", runId, "rounds");
-const outDir = join("runs", runId, "judges");
+const roundsDir = join(RUNS_DIR, runId, "rounds");
+const outDir = join(RUNS_DIR, runId, "judges");
 mkdirSync(outDir, { recursive: true });
 
 const rounds: RoundResult[] = readdirSync(roundsDir).filter((f) => f.endsWith(".json")).sort()

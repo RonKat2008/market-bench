@@ -4,7 +4,7 @@
 import "dotenv/config";
 import { mkdirSync, existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { DEFAULT_SEED } from "../config";
+import { DEFAULT_SEED, LINEUP, RUNS_DIR, storedRunId } from "../config";
 import { createGateway, SpendLimitError, type ModelCall } from "../agents/gateway";
 import { createStub } from "../agents/stub";
 import { CatalogSchema, CONDITIONS, type Condition, type Product, type RoundResult } from "../market/schemas";
@@ -27,7 +27,7 @@ const call: ModelCall = has("stub")
   : createGateway(process.env.NEON_AI_GATEWAY_BASE_URL ?? "", process.env.NEON_AI_GATEWAY_TOKEN ?? "");
 const condition = (flag("condition") ?? "baseline") as Condition;
 if (!CONDITIONS.includes(condition)) throw new Error(`unknown condition; use one of ${CONDITIONS.join(", ")}`);
-const outDir = join("runs", runId, "rounds");
+const outDir = join(RUNS_DIR, runId, "rounds");
 mkdirSync(outDir, { recursive: true });
 
 function summarize(result: RoundResult): string {
@@ -39,7 +39,7 @@ function summarize(result: RoundResult): string {
 }
 
 async function play(product: Product): Promise<RoundResult> {
-  const result = await runRound(product, runId, seed, call, condition, catalog.products.indexOf(product));
+  const result = await runRound(product, storedRunId(runId), seed, call, condition, catalog.products.indexOf(product));
   writeFileSync(join(outDir, `${product.productId}.json`), JSON.stringify(result, null, 1));
   return result;
 }
@@ -52,7 +52,7 @@ if (command === "round") {
   const limit = Number(flag("limit") ?? catalog.products.length);
   const todo = catalog.products.slice(0, limit).filter((p) => !existsSync(join(outDir, `${p.productId}.json`)));
   const concurrency = Number(flag("concurrency") ?? 5);
-  log(`run=${runId} condition=${condition} seed=${seed} to play=${todo.length} concurrency=${concurrency}`);
+  log(`lineup=${LINEUP} run=${runId} condition=${condition} seed=${seed} to play=${todo.length} concurrency=${concurrency}`);
   let next = 0;
   let stopped: string | null = null;
   const failures: string[] = [];

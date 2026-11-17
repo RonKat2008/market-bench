@@ -4,6 +4,7 @@ import "dotenv/config";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { neon } from "@neondatabase/serverless";
+import { RUNS_DIR } from "../config";
 import { JudgeRoundSchema, RoundResultSchema } from "../market/schemas";
 
 const runId = process.argv[2];
@@ -22,7 +23,7 @@ async function insert(table: string, columns: string, conflict: string, rows: un
   );
 }
 
-const roundsDir = join("runs", runId, "rounds");
+const roundsDir = join(RUNS_DIR, runId, "rounds");
 const files = readdirSync(roundsDir).filter((f) => f.endsWith(".json")).sort();
 for (const file of files) {
   const r = RoundResultSchema.parse(JSON.parse(readFileSync(join(roundsDir, file), "utf8")));
@@ -57,7 +58,7 @@ for (const file of files) {
 }
 log(`loaded ${files.length} rounds`);
 
-const judgesDir = join("runs", runId, "judges");
+const judgesDir = join(RUNS_DIR, runId, "judges");
 if (existsSync(judgesDir)) {
   const judged = readdirSync(judgesDir).filter((f) => f.endsWith(".json")).sort();
   for (const file of judged) {

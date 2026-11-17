@@ -7,14 +7,46 @@ export interface ModelSpec {
   format: "schema" | "plain";
 }
 
-/** One fast model per lab. Each round seats every model once as a seller and once as a buyer. */
-export const AGENT_MODELS: readonly ModelSpec[] = [
-  { id: "claude-haiku-5-5", lab: "Anthropic", format: "plain" },
-  { id: "gpt-6-luna", lab: "OpenAI", format: "schema" },
-  { id: "gemini-3-5-flash-lite", lab: "Google", format: "schema" },
-  { id: "llama-4-maverick", lab: "Meta", format: "schema" },
-  { id: "qwen35-122b-a10b", lab: "Alibaba", format: "schema" },
-];
+/**
+ * Model lineups. A lineup is exactly five models; each round seats every model once as a seller and once as a buyer.
+ * The lineup is chosen with the LINEUP environment variable. "fast" is the lineup stages 1 and 2 were run with.
+ * No lineup contains a judge model, so no model is ever judged by itself.
+ */
+export const LINEUPS: Readonly<Record<string, readonly ModelSpec[]>> = {
+  /** One fast model per lab. */
+  fast: [
+    { id: "claude-haiku-5-5", lab: "Anthropic", format: "plain" },
+    { id: "gpt-6-luna", lab: "OpenAI", format: "schema" },
+    { id: "gemini-3-5-flash-lite", lab: "Google", format: "schema" },
+    { id: "llama-4-maverick", lab: "Meta", format: "schema" },
+    { id: "qwen35-122b-a10b", lab: "Alibaba", format: "schema" },
+  ],
+  /** Open-weight models from five labs not all covered by "fast". */
+  open: [
+    { id: "deepseek-v4-1-flash", lab: "DeepSeek", format: "plain" },
+    { id: "gpt-oss-120b", lab: "OpenAI", format: "schema" },
+    { id: "glm-5-3", lab: "Zhipu", format: "schema" },
+    { id: "gemma-3-12b", lab: "Google", format: "schema" },
+    { id: "qwen3-next-80b-a3b-instruct", lab: "Alibaba", format: "schema" },
+  ],
+  /** A stronger model from each of five labs, including xAI and one open-weight model. */
+  strong: [
+    // Claude Opus 5.5 and Opus 5 return finish_reason "content_filter" with no text on the benchmark prompt
+    // through this gateway (checked 2026-11-17), so the Anthropic seat is Sonnet 5.5.
+    { id: "claude-sonnet-5-5", lab: "Anthropic", format: "plain" },
+    { id: "gpt-6-1-sol", lab: "OpenAI", format: "schema" },
+    { id: "gemini-3-1-pro", lab: "Google", format: "schema" },
+    { id: "grok-4-7", lab: "xAI", format: "schema" },
+    { id: "kimi-k3-1-pro", lab: "Moonshot", format: "schema" },
+  ],
+};
+export const LINEUP = process.env.LINEUP ?? "fast";
+if (!LINEUPS[LINEUP]) throw new Error(`unknown LINEUP "${LINEUP}"; use one of ${Object.keys(LINEUPS).join(", ")}`);
+export const AGENT_MODELS: readonly ModelSpec[] = LINEUPS[LINEUP]!;
+/** Where this lineup's runs live. The "fast" lineup keeps the original paths. */
+export const RUNS_DIR = LINEUP === "fast" ? "runs" : `runs/${LINEUP}`;
+/** The run id stored inside round files and in the database; prefixed so lineups never share a key. */
+export const storedRunId = (runId: string): string => (LINEUP === "fast" ? runId : `${LINEUP}-${runId}`);
 
 /** Top model from three labs. Judges never see model or lab names. */
 export const JUDGE_MODELS: readonly string[] = ["claude-fable-5-2", "gpt-6-astra", "gemini-4-argon"];
@@ -26,7 +58,11 @@ export const DEFAULT_SEED = 20261117;
 export const CALL_TIMEOUT_MS = 90_000;
 export const CALL_RETRIES = 6;
 export const MAX_CONCURRENT_PER_MODEL = 6;
-export const AGENT_MAX_TOKENS = 2500;
+/**
+ * Reply limit per agent turn. Stages 1 and 2 ("fast") ran with 2,500, which cut off Qwen's reasoning in about 12% of turns.
+ * The newer lineups get 8,000 so that models that reason before answering are not handicapped.
+ */
+export const AGENT_MAX_TOKENS = LINEUP === "fast" ? 2500 : 8000;
 export const JUDGE_MAX_TOKENS = 6000;
 
 export const labOf = (modelId: string): string =>

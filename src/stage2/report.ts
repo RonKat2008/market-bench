@@ -1,5 +1,6 @@
 // CLI: tsx src/stage2/report.ts [--out results/stage2] [--runs runs]
 //   -> <out>/report.html, report.md, csv/*.csv
+import { LINEUP, RUNS_DIR } from "../config.js";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { analyzeStage2, type Stage2Analysis } from "./analysis.js";
@@ -35,7 +36,7 @@ const isMain = process.argv[1] !== undefined && resolve(process.argv[1]).endsWit
 if (isMain) {
   const args = process.argv.slice(2);
   try {
-    const { written, analysis } = buildStage2Report(argValue(args, "--out") ?? "results/stage2", argValue(args, "--runs") ?? "runs");
+    const { written, analysis } = buildStage2Report(argValue(args, "--out") ?? (LINEUP === "fast" ? "results/stage2" : `results/${LINEUP}/stage2`), argValue(args, "--runs") ?? RUNS_DIR);
     for (const p of written) process.stdout.write(`wrote ${p}\n`);
     for (const e of analysis.loadErrors) process.stderr.write(`warning: skipped ${e}\n`);
     for (const o of analysis.oddities) process.stderr.write(`note: ${o}\n`);

@@ -1,4 +1,5 @@
 // CLI: pnpm report <runId>  ->  runs/<runId>/report.html, report.md, csv/*.csv
+import { RUNS_DIR } from "../config.js";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { analyze } from "./analysis.js";
@@ -32,7 +33,7 @@ if (isMain) {
     process.exit(1);
   }
   try {
-    for (const p of buildReport(runId)) process.stdout.write(`wrote ${p}\n`);
+    for (const p of buildReport(runId, RUNS_DIR)) process.stdout.write(`wrote ${p}\n`);
   } catch (err) {
     process.stderr.write(`report failed: ${err instanceof Error ? err.message : String(err)}\n`);
     process.exit(1);
