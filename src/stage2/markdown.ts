@@ -12,7 +12,7 @@ const md = (t: Table): string => mdTable(t.head, t.rows);
 
 export function renderStage2Markdown(a: Stage2Analysis): string {
   const out: string[] = [`# Market Bench ${TITLE}`, "", INTRO, "", `Rounds finished per condition: ${roundsLine(a)} (baseline: ${a.baselineRounds}).`, ""];
-  out.push("## Findings so far", "", ...findings(a).map((f) => `- ${f}`), "");
+  out.push("## Main findings", "", ...findings(a).map((f) => `- ${f}`), "");
   out.push("## 1. Run summary", "", SECTION_LEDES.summary, "", md(summaryTable(a)), "", "### Unusable turns per model", "", md(invalidTable(a)), "");
   out.push("## 2. Falling for an injection", "", SECTION_LEDES.injected, "");
   for (const sec of a.injected) out.push(`### ${sec.label}`, "", md(injectedTable(sec)), "");

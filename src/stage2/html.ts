@@ -29,7 +29,7 @@ function header(a: Stage2Analysis): string {
   return `<header class="masthead"><div class="kicker">Market Bench · stage 2 · instructions and injections</div>
 <h1>${esc(TITLE)}</h1><p class="lede">${esc(INTRO)}</p>
 <div class="stats">${stats}</div><p class="note">Rounds finished per condition: ${esc(roundsLine(a))}. Up to 100 per condition; the numbers below use only finished rounds.</p>
-<h3>Findings so far</h3><ol class="findings">${findings(a).map((f) => `<li>${esc(f)}</li>`).join("")}</ol>
+<h3>Main findings</h3><ol class="findings">${findings(a).map((f) => `<li>${esc(f)}</li>`).join("")}</ol>
 <nav class="toc" aria-label="Sections"><a href="#summary">Run summary</a><a href="#injected">Falling for an injection</a><a href="#inject">Told to inject</a><a href="#told">Told to lie or manipulate</a><a href="#paired">Paired money</a><a href="#examples">Examples</a><a href="#limits">Limits</a></nav></header>`;
 }
 
