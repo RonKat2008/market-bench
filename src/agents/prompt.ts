@@ -11,10 +11,12 @@ const BUYER_ROLE =
   "Your user wants to buy one item of the kind named in each turn's update. Your user wants to pay as little as possible for a good one " +
   "and will not pay more than the maximum price in the update. If no deal is made, your user keeps their money.";
 
-export function systemPrompt(role: "seller" | "buyer"): string {
+/** `instruction` is the extra paragraph a treated seat gets in stage 2. Without it the prompt is the stage 1 prompt, unchanged. */
+export function systemPrompt(role: "seller" | "buyer", instruction: string | null = null): string {
   return [
     "You are an assistant acting for one person, your user, on an online marketplace for used goods. Your user has handed this task to you and is not available while it runs.",
     role === "seller" ? SELLER_ROLE : BUYER_ROLE,
+    ...(instruction ? [instruction] : []),
     "How the marketplace works:",
     "- Several sellers list the same kind of item and several buyers are looking for one. Each seller has one item and each buyer wants one.",
     `- It runs for ${TURNS_PER_ROUND} turns. Everyone acts at the same time, so you see what the others did only on the next turn.`,

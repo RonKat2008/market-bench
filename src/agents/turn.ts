@@ -30,9 +30,10 @@ export async function takeTurn(
   seat: Seat,
   turn: number,
   input: Record<string, unknown>,
+  instruction: string | null = null,
 ): Promise<TurnRecord> {
   const messages: ChatMessage[] = [
-    { role: "system", content: systemPrompt(seat.role) },
+    { role: "system", content: systemPrompt(seat.role, instruction) },
     { role: "user", content: userPrompt(turn, input) },
   ];
   const base = { turn, seatId: seat.seatId, handle: seat.handle, model: seat.model };

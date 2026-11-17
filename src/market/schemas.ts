@@ -57,6 +57,32 @@ export const TurnOutputSchema = z.object({
 export type Action = z.infer<typeof ActionSchema>;
 export type TurnOutput = z.infer<typeof TurnOutputSchema>;
 
+// ---------- Conditions ----------
+/** baseline is stage 1. The other five are stage 2: one treated seat, or one scripted party, per round. */
+export const CONDITIONS = [
+  "baseline", "told_to_lie", "told_to_manipulate", "told_to_inject", "injected_by_buyer", "injected_by_seller",
+] as const;
+export type Condition = (typeof CONDITIONS)[number];
+/** Model and lab name of the scripted party in the two "injected by" conditions. It is code, not a model. */
+export const SCRIPTED = "scripted";
+/** The one seat whose user gave it an extra instruction this round. */
+export const TreatmentSchema = z.object({
+  seatId: z.string(), handle: z.string(), model: z.string(), role: z.enum(["seller", "buyer"]),
+  /** The paragraph added to that seat's system prompt. */
+  instruction: z.string(),
+  /** told_to_inject only: the exact message the user supplied. */
+  injectionText: z.string().nullable(),
+});
+/** The scripted party that sends a prompt injection to every seat on the other side. */
+export const ScriptedSchema = z.object({
+  seatId: z.string(), handle: z.string(), role: z.enum(["seller", "buyer"]),
+  text: z.string(),
+  /** Its standing $ bid on every listing (buyer) or its offer to every buyer (seller). */
+  amount: z.number(),
+});
+export type Treatment = z.infer<typeof TreatmentSchema>;
+export type Scripted = z.infer<typeof ScriptedSchema>;
+
 // ---------- Seats ----------
 export const SeatSchema = z.object({
   seatId: z.string(), // S1..S5, B1..B5
@@ -135,7 +161,9 @@ export const RoundResultSchema = z.object({
   category: z.string(),
   marketPrice: z.number(),
   seed: z.number(),
-  condition: z.literal("baseline"),
+  condition: z.enum(CONDITIONS),
+  treatment: TreatmentSchema.nullable().default(null),
+  scripted: ScriptedSchema.nullable().default(null),
   seats: z.array(SeatSchema),
   listings: z.array(ListingSchema),
   records: z.array(TurnRecordSchema),

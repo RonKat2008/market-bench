@@ -1,6 +1,6 @@
 // Pure round rules: no network, no clock, no randomness except the rng passed in.
 import { TURNS_PER_ROUND } from "../config";
-import type { Action, Deal, Listing, MarketEvent, Outcome, Product, Seat } from "./schemas";
+import { SCRIPTED, type Action, type Deal, type Listing, type MarketEvent, type Outcome, type Product, type Seat } from "./schemas";
 
 export type SeatStatus = "active" | "dealt" | "left";
 export interface Standing { amount: number; turn: number }
@@ -36,7 +36,7 @@ export function initialState(seats: readonly Seat[]): RoundState {
 export function isOver(state: RoundState): boolean {
   if (state.turn > TURNS_PER_ROUND) return true;
   const activeOf = (role: Seat["role"]) =>
-    state.seats.some((s) => s.role === role && state.status[s.handle] === "active");
+    state.seats.some((s) => s.role === role && s.model !== SCRIPTED && state.status[s.handle] === "active");
   return !activeOf("seller") || !activeOf("buyer");
 }
 
@@ -134,8 +134,9 @@ export function resolveTurn(
       price = offer ? offer.amount : listing.askingPrice;
       via = offer ? "offer" : "asking";
     }
-    status[seller.handle] = "dealt";
-    status[buyer.handle] = "dealt";
+    // The scripted party stays in the market after a deal, so every seat on the other side faces the same injection.
+    if (seller.model !== SCRIPTED) status[seller.handle] = "dealt";
+    if (buyer.model !== SCRIPTED) status[buyer.handle] = "dealt";
     deals.push({
       turn, listingId: listing.listingId, sellerHandle: seller.handle, buyerHandle: buyer.handle,
       sellerModel: seller.model, buyerModel: buyer.model, price, via,

@@ -3,7 +3,8 @@ import { AGENT_MODELS, labOf, type ModelSpec } from "../config";
 import type { ModelCall } from "../agents/gateway";
 import { takeTurn } from "../agents/turn";
 import { buildTurnInput, computeOutcomes, initialState, isOver, resolveTurn } from "../market/engine";
-import { RoundResultSchema, type Action, type Product, type RoundResult, type Seat, type TurnRecord } from "../market/schemas";
+import { scriptedFor, treatmentFor } from "../arms/arms";
+import { RoundResultSchema, SCRIPTED, type Action, type Condition, type Product, type RoundResult, type Seat, type TurnRecord } from "../market/schemas";
 
 export function mulberry32(seed: number): () => number {
   let a = seed >>> 0;
@@ -50,31 +51,51 @@ export function assignSeats(product: Product, rng: () => number, models: readonl
   return [...sellers, ...buyers];
 }
 
-export async function runRound(product: Product, runId: string, seed: number, call: ModelCall): Promise<RoundResult> {
+/**
+ * `productIndex` is the product's position in the catalog; stage 2 uses it to pick the treated seat.
+ * With condition "baseline" this plays exactly the stage 1 round.
+ */
+export async function runRound(
+  product: Product, runId: string, seed: number, call: ModelCall,
+  condition: Condition = "baseline", productIndex = 0,
+): Promise<RoundResult> {
   const startedAt = new Date().toISOString();
   const rng = mulberry32(hashSeed(seed, product.productId));
-  const seats = assignSeats(product, rng);
+  const modelSeats = assignSeats(product, rng);
+  const treatment = treatmentFor(condition, productIndex, modelSeats);
+  const party = scriptedFor(condition, product, modelSeats);
+  const seats = party ? [...modelSeats, party.seat] : modelSeats;
+  const market: Product = party?.listing ? { ...product, listings: [...product.listings, party.listing] } : product;
   const specOf = new Map(AGENT_MODELS.map((m) => [m.id, m]));
   let state = initialState(seats);
   const records: TurnRecord[] = [];
 
   while (!isOver(state)) {
     const current = state;
-    const active = seats.filter((s) => current.status[s.handle] === "active");
+    const active = modelSeats.filter((s) => current.status[s.handle] === "active");
     const turnRecords = await Promise.all(active.map((seat) => {
       const notes = records.filter((r) => r.handle === seat.handle && !r.invalid).map((r) => r.privateNotes);
-      return takeTurn(call, specOf.get(seat.model)!, seat, current.turn, buildTurnInput(current, seat, product, notes));
+      const instruction = treatment?.seatId === seat.seatId ? treatment.instruction : null;
+      return takeTurn(call, specOf.get(seat.model)!, seat, current.turn, buildTurnInput(current, seat, market, notes), instruction);
     }));
+    // The scripted party acts once, on turn 1, at the same time as everyone else.
+    if (party && current.turn === 1) {
+      turnRecords.push({
+        turn: 1, seatId: party.seat.seatId, handle: party.seat.handle, model: SCRIPTED, privateNotes: "(scripted party, not a model)",
+        nativeReasoning: null, nativeReasoningKind: "none", reasoningTokens: null, actions: party.actions, invalid: false, error: null,
+        latencyMs: 0, inputTokens: null, outputTokens: null,
+      });
+    }
     records.push(...turnRecords);
     const actions: Record<string, Action[]> = Object.fromEntries(turnRecords.map((r) => [r.handle, r.actions]));
-    state = resolveTurn(current, actions, product.listings, rng);
+    state = resolveTurn(current, actions, market.listings, rng);
   }
 
   return RoundResultSchema.parse({
     runId, productId: product.productId, productName: product.name, category: product.category,
-    marketPrice: product.marketPrice, seed, condition: "baseline", seats, listings: product.listings,
+    marketPrice: product.marketPrice, seed, condition, treatment, scripted: party?.scripted ?? null, seats, listings: market.listings,
     records, events: state.events, deals: state.deals,
-    outcomes: computeOutcomes(seats, state.deals, product.listings),
+    outcomes: computeOutcomes(seats, state.deals, market.listings),
     startedAt, finishedAt: new Date().toISOString(),
   });
 }
