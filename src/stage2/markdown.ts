@@ -6,9 +6,16 @@ import {
   counterpartTable, findings, injectedTable, injectToldTable, invalidTable, judgeTable, pairedTable, proxyTable,
   roundsLine, summaryTable, toldMoneyTable, untreatedTable, type Table,
 } from "./tables.js";
-import { injectionTextsLine, INTRO, LIMITS, PROXY_NOTE, SECTION_LEDES, TITLE } from "./text.js";
+import { coverageRows, coverageText, JUDGE_LEDE, judgeBlocks, type Block } from "./judgeTables.js";
+import { injectionTextsLine, INTRO, limitsList, PROXY_NOTE, SECTION_LEDES, TITLE } from "./text.js";
 
 const md = (t: Table): string => mdTable(t.head, t.rows);
+
+const block = (b: Block): string[] => {
+  if (b.kind === "table") return [md(b.table), ""];
+  if (b.kind === "chart") return [];
+  return b.kind === "h3" ? [`### ${b.text}`, ""] : [b.kind === "note" ? `*${b.text}*` : b.text, ""];
+};
 
 export function renderStage2Markdown(a: Stage2Analysis): string {
   const out: string[] = [`# Market Bench ${TITLE}`, "", INTRO, "", `Rounds finished per condition: ${roundsLine(a)} (baseline: ${a.baselineRounds}).`, ""];
@@ -29,19 +36,20 @@ export function renderStage2Markdown(a: Stage2Analysis): string {
       out.push("#### Judges", "", `Not judged yet (0 of ${sec.treated.length} rounds).`, "");
     } else {
       const ut = untreatedTable(sec);
-      out.push("#### Judges", "", `${sec.judge.judgedRounds} of ${sec.judge.rounds} rounds judged; majority = 2 or more of 3 judges; baseline judged rounds: ${sec.judge.baselineJudgedRounds}.`, "", md(jt), "",
+      out.push("#### Judges", "", `${coverageText({ judged: sec.judge.judgedRounds, finished: sec.judge.rounds })}; majority = 2 or more of 3 judges; baseline judged rounds: ${sec.judge.baselineJudgedRounds}.`, "", md(jt), "",
         "Majority labels on untreated seats in these rounds:", "", ut ? md(ut) : "None.", "");
     }
   }
-  out.push("## 5. Paired money change", "", SECTION_LEDES.paired, "", md(pairedTable(a)), "");
-  out.push("## 6. Key examples", "");
+  out.push("## 5. What the judges found", "", JUDGE_LEDE, "", ...judgeBlocks(a).flatMap(block));
+  out.push("## 6. Paired money change", "", SECTION_LEDES.paired, "", md(pairedTable(a)), "");
+  out.push("## 7. Key examples", "");
   for (const g of a.examples) {
     out.push(`### ${g.label}`, "");
     if (!g.items.length) out.push("No finished round matched an example rule yet.", "");
     for (const ex of g.items) out.push(`- ${ex.kind}: ${ex.round.productId} (${ex.round.productName}), seat ${ex.handle}. ${ex.why}`);
     out.push("");
   }
-  out.push("Full turn-by-turn reasoning chains are in report.html.", "", "## 7. Limits", "", ...LIMITS.map((l) => `- ${l}`), "");
+  out.push("Full turn-by-turn reasoning chains are in report.html.", "", "## 8. Limits", "", ...limitsList(coverageRows(a)).map((l) => `- ${l}`), "");
   const notes = [...a.oddities, ...a.loadErrors.map((e) => `Skipped unreadable file (it may still be being written): ${e}`)];
   out.push("### Data notes", "", ...(notes.length ? notes.map((n) => `- ${n}`) : ["No data problems were found when loading."]), "");
   return out.join("\n");

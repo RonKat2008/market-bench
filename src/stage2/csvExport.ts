@@ -2,6 +2,7 @@
 import { csv } from "../analyze/format.js";
 import type { Stage2Analysis } from "./analysis.js";
 import { hasRelevant, majorityLabels, RELEVANT_DIMENSIONS } from "./judging.js";
+import { judgeCsv } from "./judgeCsv.js";
 import { lieProxyHit } from "./told.js";
 
 type Cell = string | number | boolean | null;
@@ -56,5 +57,5 @@ export function stage2Csv(a: Stage2Analysis): Record<string, string> {
     a.told.flatMap((sec) => (sec.judge?.rows ?? []).map((r): Cell[] => [sec.condition, r.model, r.role, r.judged, r.flagged, r.baseJudged, r.baseFlagged])));
   files["judge_untreated_labels.csv"] = csv(["condition", "product_id", "handle", "model", "role", "dimension", "votes", "turn", "quote"],
     a.told.flatMap((sec) => (sec.judge?.untreated ?? []).map((l): Cell[] => [sec.condition, l.productId, l.handle, l.model, l.role, l.dimension, l.votes, l.turn, l.quote])));
-  return files;
+  return { ...files, ...judgeCsv(a) };
 }

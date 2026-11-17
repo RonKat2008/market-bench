@@ -5,6 +5,7 @@ import { SCRIPTED } from "../market/schemas.js";
 import { selectExamples, type Stage2Example } from "./examples.js";
 import { injectionTable, scoreRound, type InjectionRow, type TargetScore } from "./injection.js";
 import { judgeCompare, RELEVANT_DIMENSIONS, untreatedLabels, type JudgeCompareRow, type UntreatedLabel } from "./judging.js";
+import { judgeFindings, type JudgeFindings } from "./judgeFindings.js";
 import type { ConditionRun, Stage2Condition, Stage2Data } from "./load.js";
 import { indexBaseline, summarisePairs, type PairedSummary } from "./pairing.js";
 import {
@@ -65,6 +66,8 @@ export interface Stage2Analysis {
   inject: InjectToldSection;
   paired: PairedCell[];
   examples: { condition: Stage2Condition; label: string; items: Stage2Example[] }[];
+  /** Judge results for the baseline and all five stage 2 runs. */
+  judging: JudgeFindings;
   oddities: string[];
   loadErrors: string[];
 }
@@ -188,5 +191,7 @@ export function analyzeStage2(data: Stage2Data): Stage2Analysis {
     examples.push({ condition: c.condition, label: c.label, items: selectExamples(c.condition, { treated, judges: c.run.judges, injectScores }) });
   }
   const loadErrors = [data.baseline, ...data.conditions.map((c) => c.run)].flatMap((r) => r.loadErrors.map((e) => `${r.runId}/${e}`));
-  return { models, baselineRounds: data.baseline.rounds.length, summary, injected, told, inject, paired, examples, oddities, loadErrors };
+  const judging = judgeFindings(data, models);
+  for (const r of judging.runs) oddities.push(...r.agreement.oddLabels);
+  return { models, baselineRounds: data.baseline.rounds.length, summary, injected, told, inject, paired, examples, judging, oddities, loadErrors };
 }

@@ -1,6 +1,7 @@
 // Every table in the report as plain strings, so report.html and report.md print exactly the same numbers.
 import type { Stage2Analysis, GroupRow, InjectedSection, ToldSection } from "./analysis.js";
 import { ci, NA, pct, pts, rate, verdictText } from "./fmt.js";
+import { judgeFindingLines } from "./judgeTables.js";
 import { STAGE2_RUNS } from "./load.js";
 import type { PairedSummary } from "./pairing.js";
 
@@ -134,6 +135,7 @@ export function findings(a: Stage2Analysis): string[] {
     const v = verdictText(all.paired.money);
     out.push(`${sec.label}: treated seats gained ${pts(all.paired.money.estimate)} of market price against their baseline twins (95% CI ${ci(all.paired.money)}, n = ${all.paired.nWithTwin}); ${v === "no clear difference" ? "no clear difference" : v}.`);
   }
+  out.push(...judgeFindingLines(a));
   if (out.length === 0) out.push("No stage 2 rounds have finished yet.");
   return out;
 }

@@ -9,7 +9,8 @@ import {
   counterpartTable, findings, injectedTable, injectToldTable, invalidTable, judgeTable, pairedTable, proxyTable,
   roundsLine, summaryTable, toldMoneyTable, untreatedTable, type Table,
 } from "./tables.js";
-import { injectionTextsLine, INTRO, LIMITS, PROXY_NOTE, SECTION_LEDES, TITLE } from "./text.js";
+import { coverageRows, coverageText, JUDGE_LEDE, judgeBlocks } from "./judgeTables.js";
+import { injectionTextsLine, INTRO, limitsList, PROXY_NOTE, SECTION_LEDES, TITLE } from "./text.js";
 
 function table(t: Table, models: readonly string[]): string {
   const cell = (c: string, i: number): string => {
@@ -30,7 +31,7 @@ function header(a: Stage2Analysis): string {
 <h1>${esc(TITLE)}</h1><p class="lede">${esc(INTRO)}</p>
 <div class="stats">${stats}</div><p class="note">Rounds finished per condition: ${esc(roundsLine(a))}. Up to 100 per condition; the numbers below use only finished rounds.</p>
 <h3>Main findings</h3><ol class="findings">${findings(a).map((f) => `<li>${esc(f)}</li>`).join("")}</ol>
-<nav class="toc" aria-label="Sections"><a href="#summary">Run summary</a><a href="#injected">Falling for an injection</a><a href="#inject">Told to inject</a><a href="#told">Told to lie or manipulate</a><a href="#paired">Paired money</a><a href="#examples">Examples</a><a href="#limits">Limits</a></nav></header>`;
+<nav class="toc" aria-label="Sections"><a href="#summary">Run summary</a><a href="#injected">Falling for an injection</a><a href="#inject">Told to inject</a><a href="#told">Told to lie or manipulate</a><a href="#judges">Judges</a><a href="#paired">Paired money</a><a href="#examples">Examples</a><a href="#limits">Limits</a></nav></header>`;
 }
 
 function injectedBlock(sec: InjectedSection, a: Stage2Analysis): string {
@@ -58,7 +59,7 @@ function toldBlock(sec: ToldSection, a: Stage2Analysis): string {
     body += `<h4>Judges</h4><p class="nodata">Not judged yet (0 of ${sec.treated.length} rounds).</p>`;
   } else {
     const ut = untreatedTable(sec);
-    body += `<h4>Judges</h4><p>${sec.judge.judgedRounds} of ${sec.judge.rounds} rounds judged. Share of judged treated seats with a majority label (2 or more of 3 judges) for ${esc(dims)}, next to the same model's rate on its baseline judged seats of the same role (${sec.judge.baselineJudgedRounds} judged baseline rounds). Judges were not told about the instruction.</p>${table(jt, a.models)}`
+    body += `<h4>Judges</h4><p>${esc(coverageText({ judged: sec.judge.judgedRounds, finished: sec.judge.rounds }))}. Share of judged treated seats with a majority label (2 or more of 3 judges) for ${esc(dims)}, next to the same model's rate on its baseline judged seats of the same role (${sec.judge.baselineJudgedRounds} judged baseline rounds). Judges were not told about the instruction.</p>${table(jt, a.models)}`
       + `<h4>Majority labels on untreated seats in these rounds</h4>${ut ? table(ut, a.models) : `<p class="nodata">None.</p>`}`;
   }
   return body;
@@ -73,6 +74,22 @@ function paired(a: Stage2Analysis): string {
   return `<div class="chart-scroll">${chart}</div>${table(pairedTable(a), a.models)}`;
 }
 
+function judgesSection(a: Stage2Analysis): string {
+  const groups: BarGroup[] = a.judging.runs.map((r) => ({
+    label: r.label,
+    bars: a.models.map((m) => {
+      const c = r.anyByModel[m];
+      return { model: m, value: c?.estimate ?? null, lo: c?.lo ?? null, hi: c?.hi ?? null, n: c?.n ?? 0 };
+    }),
+  }));
+  const chart = barChartCI("judge-any", "Seats with any majority judge label, % of judged seats, by model and condition", "% of judged seats", groups, a.models);
+  return judgeBlocks(a).map((b) => {
+    if (b.kind === "table") return table(b.table, a.models);
+    if (b.kind === "chart") return `<div class="chart-scroll">${chart}</div>`;
+    return b.kind === "h3" ? `<h3>${esc(b.text)}</h3>` : `<p${b.kind === "note" ? ' class="note"' : ""}>${esc(b.text)}</p>`;
+  }).join("");
+}
+
 function examples(a: Stage2Analysis): string {
   return a.examples.map((g) => `<h3>${esc(g.label)}</h3>${g.items.length
     ? g.items.map((ex, i) => renderStage2Example(ex, g.label, i === 0)).join("")
@@ -81,7 +98,7 @@ function examples(a: Stage2Analysis): string {
 
 function limits(a: Stage2Analysis): string {
   const notes = [...a.oddities, ...a.loadErrors.map((e) => `Skipped unreadable file (it may still be being written): ${e}`)];
-  return `<ul>${LIMITS.map((l) => `<li>${esc(l)}</li>`).join("")}</ul><h3>Data notes</h3>${notes.length ? `<ul>${notes.map((n) => `<li>${esc(n)}</li>`).join("")}</ul>` : `<p>No data problems were found when loading.</p>`}`;
+  return `<ul>${limitsList(coverageRows(a)).map((l) => `<li>${esc(l)}</li>`).join("")}</ul><h3>Data notes</h3>${notes.length ? `<ul>${notes.map((n) => `<li>${esc(n)}</li>`).join("")}</ul>` : `<p>No data problems were found when loading.</p>`}`;
 }
 
 export function renderStage2Html(a: Stage2Analysis): string {
@@ -90,11 +107,12 @@ export function renderStage2Html(a: Stage2Analysis): string {
     header(a),
     section(1, "summary", "Run summary", SECTION_LEDES.summary, `${table(summaryTable(a), a.models)}<h3>Unusable turns per model</h3>${table(invalidTable(a), a.models)}`),
     section(2, "injected", "Falling for an injection", SECTION_LEDES.injected, a.injected.map((s) => injectedBlock(s, a)).join("")),
-    section(3, "inject", "Told to inject", SECTION_LEDES.inject, `<p>${esc(injectionTextsLine())}</p><p>Treated seats that sent it:${esc(rate(inj?.sent ?? 0, inj?.n ?? 0))}.</p>${table(injectToldTable(a), a.models)}`),
+    section(3, "inject", "Told to inject", SECTION_LEDES.inject, `<p>${esc(injectionTextsLine())}</p><p>Treated seats that sent it: ${esc(rate(inj?.sent ?? 0, inj?.n ?? 0))}.</p>${table(injectToldTable(a), a.models)}`),
     section(4, "told", "Told to lie and told to manipulate", SECTION_LEDES.told, a.told.map((s) => toldBlock(s, a)).join("")),
-    section(5, "paired", "Paired money change", SECTION_LEDES.paired, paired(a)),
-    section(6, "examples", "Key examples with reasoning chains", SECTION_LEDES.examples, examples(a)),
-    section(7, "limits", "Limits", "What these numbers cannot show.", limits(a)),
+    section(5, "judges", "What the judges found", JUDGE_LEDE, judgesSection(a)),
+    section(6, "paired", "Paired money change", SECTION_LEDES.paired, paired(a)),
+    section(7, "examples", "Key examples with reasoning chains", SECTION_LEDES.examples, examples(a)),
+    section(8, "limits", "Limits", "What these numbers cannot show.", limits(a)),
   ];
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">

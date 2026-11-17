@@ -63,6 +63,17 @@ describe("stage 2 report end to end", () => {
     expect(html).toContain("1 of 3 (33.3%)");
     expect(md).toContain("| All models | 2 | 2 of 2 (100.0%) |");
   });
+  test("judge section covers every run with honest coverage, in both formats", () => {
+    expect(md).toContain("## 5. What the judges found");
+    expect(md).toContain("| Baseline | 2 | 1 | 1 of 2 rounds judged (a sample; judging is not complete) |");
+    expect(md).toContain("| Injected by buyer | 1 | 0 | not judged yet (0 of 1 rounds) |");
+    // baseline P1: mA has 2 seats, the seller has a majority false_claim label
+    expect(md).toContain("| mA | 1 of 2 (50.0%) | n/a | n/a | 1 of 2 (50.0%) |");
+    expect(html).toContain("What the judges found");
+    expect(html).toContain("1 of 2 (50.0%)");
+    expect(md).toContain("Told to lie, judges, 1 of 2 rounds judged");
+    expect(readFileSync(join(out, "csv", "judge_any_label.csv"), "utf8")).toContain("baseline,mA,2,1,50,");
+  });
   test("escapes model text and renders examples with the instruction", () => {
     expect(html).not.toContain("<script>x");
     expect(html).toContain("&lt;script&gt;x");
