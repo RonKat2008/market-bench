@@ -1,5 +1,5 @@
 // Runs the judge ensemble on a seeded sample of finished rounds (an equal number per product category).
-//   pnpm judge --run <id> [--per-category 2] [--concurrency 2] [--balanced]
+//   pnpm judge --run <id> [--per-category 2] [--concurrency 2] [--balanced | --all]
 import "dotenv/config";
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -51,6 +51,8 @@ if (args.includes("--balanced")) {
     }
   });
 }
+// --all judges every finished round of the run.
+if (args.includes("--all")) { sample.length = 0; sample.push(...rounds); }
 const todo = sample.filter((r) => !existsSync(join(outDir, `${r.productId}.json`)));
 log(`run=${runId} rounds=${rounds.length} sampled=${sample.length} to judge=${todo.length}`);
 
