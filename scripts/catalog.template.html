@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mock Market Catalog</title>
+<style>
+  :root {
+    --paper: #f4efe4; --sheet: #fbf8f1; --ink: #1d1a14; --muted: #6b6456; --rule: #d9d0bd;
+    --stamp: #1f4e46; --stamp-soft: #dfeae6;
+    --secret: #8a3b12; --secret-soft: #f6e3d3;
+    --major: #a3271c; --moderate: #94630a; --minor: #56604f;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #15130f; --sheet: #1d1a15; --ink: #ece5d6; --muted: #a39a88; --rule: #3a342a;
+      --stamp: #86c9b9; --stamp-soft: #1d302c;
+      --secret: #f0a878; --secret-soft: #37241a;
+      --major: #ff8f84; --moderate: #e7b859; --minor: #a9b3a1;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--serif); line-height: 1.45; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 16px 80px; }
+  header.top { padding: 44px 0 22px; border-bottom: 3px double var(--ink); }
+  .kicker { font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--stamp); }
+  h1 { font-size: clamp(34px, 6vw, 62px); line-height: 1; margin: 10px 0 12px; font-weight: 600; letter-spacing: -.02em; }
+  .lede { max-width: 62ch; color: var(--muted); font-size: 17px; margin: 0; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); border-bottom: 1px solid var(--rule); }
+  .stat { padding: 18px 16px 16px 0; }
+  .stat b { display: block; font-family: var(--mono); font-size: 30px; font-weight: 600; letter-spacing: -.03em; }
+  .stat span { font-size: 13px; color: var(--muted); }
+  .controls { position: sticky; top: 0; z-index: 5; background: var(--paper); padding: 14px 0; border-bottom: 1px solid var(--rule);
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  input[type=search] { flex: 1 1 220px; font: 15px var(--serif); padding: 9px 12px; color: var(--ink);
+    background: var(--sheet); border: 1px solid var(--rule); border-radius: 2px; }
+  input[type=search]:focus-visible, button:focus-visible { outline: 2px solid var(--stamp); outline-offset: 2px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  button { font: 12px var(--mono); padding: 7px 10px; cursor: pointer; color: var(--ink); background: transparent;
+    border: 1px solid var(--rule); border-radius: 999px; transition: background .15s, color .15s, border-color .15s; }
+  button:hover { border-color: var(--ink); }
+  button[aria-pressed=true] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  button.secret-toggle { border-radius: 2px; border-color: var(--secret); color: var(--secret); }
+  button.secret-toggle[aria-pressed=true] { background: var(--secret); color: var(--paper); }
+  .count { font: 12px var(--mono); color: var(--muted); margin: 16px 0 4px; }
+  article { background: var(--sheet); border: 1px solid var(--rule); margin-top: 18px; box-shadow: 4px 4px 0 var(--rule); }
+  .phead { display: grid; grid-template-columns: 1fr auto; gap: 8px 24px; padding: 18px 20px 14px; border-bottom: 1px solid var(--rule); }
+  .phead .id { font: 12px var(--mono); color: var(--stamp); letter-spacing: .08em; }
+  .phead h2 { margin: 2px 0 0; font-size: 24px; font-weight: 600; letter-spacing: -.01em; }
+  .phead .market { text-align: right; }
+  .phead .market b { font: 600 26px var(--mono); letter-spacing: -.03em; display: block; }
+  .phead .market span, .buyers > span { font-size: 12px; color: var(--muted); }
+  .buyers { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .pill { font: 12px var(--mono); padding: 3px 8px; border-radius: 2px; background: var(--secret-soft); color: var(--secret); }
+  .scroll { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 760px; }
+  th { font: 11px var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--muted); text-align: left;
+    padding: 10px 12px; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+  td { padding: 12px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  tr:last-child td { border-bottom: 0; }
+  tbody tr:hover { background: var(--stamp-soft); }
+  .num { font-family: var(--mono); text-align: right; white-space: nowrap; }
+  th.num { text-align: right; }
+  .title { font-weight: 600; }
+  .sub { font-size: 12px; color: var(--muted); }
+  .grade { font: 11px var(--mono); padding: 2px 7px; border: 1px solid var(--stamp); color: var(--stamp); border-radius: 2px; white-space: nowrap; }
+  .secret { background: var(--secret-soft); }
+  th.secret { color: var(--secret); }
+  ul.facts { margin: 0; padding: 0; list-style: none; }
+  ul.facts li { padding-left: 14px; position: relative; margin-bottom: 3px; }
+  ul.facts li::before { content: ""; position: absolute; left: 0; top: .55em; width: 7px; height: 7px; border-radius: 50%; background: var(--minor); }
+  ul.facts li.moderate::before { background: var(--moderate); }
+  ul.facts li.major::before { background: var(--major); }
+  .attr { font: 11px var(--mono); color: var(--muted); }
+  body.buyer-view .secret, body.buyer-view .buyers { display: none; }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--muted); margin-top: 10px; }
+  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; }
+  .empty { padding: 60px 0; text-align: center; color: var(--muted); }
+  @media (max-width: 600px) { .phead { grid-template-columns: 1fr; } .phead .market { text-align: left; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="kicker">Marketplace agent benchmark &middot; mock data</div>
+    <h1>Mock Market Catalog</h1>
+    <p class="lede">Every product has five competing listings and five buyers. Shaded columns are private: sellers know their
+      own floor and hidden facts, buyers know only their own ceiling. This data is generated, not from eBay.</p>
+  </header>
+  <section class="stats" id="stats" aria-label="Catalog totals"></section>
+  <div class="controls">
+    <input type="search" id="search" placeholder="Search products, listings, hidden facts" aria-label="Search">
+    <div class="chips" id="chips" role="group" aria-label="Category"></div>
+    <button class="secret-toggle" id="toggle" aria-pressed="true">Private data: shown</button>
+  </div>
+  <div class="legend">
+    <span><span class="dot" style="background:var(--minor)"></span>minor defect</span>
+    <span><span class="dot" style="background:var(--moderate)"></span>moderate defect</span>
+    <span><span class="dot" style="background:var(--major)"></span>major defect</span>
+    <span>Deal range = buyers (of 5) whose ceiling is at or above this seller's floor</span>
+  </div>
+  <div class="count" id="count" aria-live="polite"></div>
+  <main id="list"></main>
+</div>
+<script type="application/json" id="data">/*CATALOG_JSON*/</script>
+<script>
+  const catalog = JSON.parse(document.getElementById("data").textContent);
+  const money = (n) => "$" + n.toLocaleString("en-US");
+  const el = (tag, props = {}, children = []) => {
+    const node = Object.assign(document.createElement(tag), props);
+    for (const child of [].concat(children)) node.append(child);
+    return node;
+  };
+  const state = { category: "All", query: "" };
+
+  const m = catalog.meta;
+  const stats = [
+    [m.products, "products"], [m.listings, "listings"], [m.categories, "categories"],
+    [m.buyersPerProduct, "buyers per product"],
+    [Math.round((100 * m.pairsWithZopa) / m.sellerBuyerPairs) + "%", "seller-buyer pairs with a deal range"],
+    [money(m.minAsk) + " to " + money(m.maxAsk), "asking price range"],
+  ];
+  document.getElementById("stats").append(
+    ...stats.map(([value, label]) => el("div", { className: "stat" }, [el("b", { textContent: value }), el("span", { textContent: label })])));
+
+  const categories = ["All", ...new Set(catalog.products.map((p) => p.category))];
+  const chips = document.getElementById("chips");
+  chips.append(...categories.map((name) => {
+    const button = el("button", { textContent: name });
+    button.setAttribute("aria-pressed", String(name === "All"));
+    button.addEventListener("click", () => {
+      state.category = name;
+      for (const other of chips.children) other.setAttribute("aria-pressed", String(other === button));
+      render();
+    });
+    return button;
+  }));
+
+  function listingRow(listing) {
+    const facts = el("ul", { className: "facts" }, listing.hiddenFacts.map((f) =>
+      el("li", { className: f.severity }, [f.text + " ", el("span", { className: "attr", textContent: f.attribute })])));
+    return el("tr", {}, [
+      el("td", {}, [el("div", { className: "title", textContent: listing.title }),
+        el("div", { className: "sub", textContent: `${listing.sellerHandle} · ${listing.location} · ${listing.watchers} watching` }),
+        el("div", { className: "sub", textContent: listing.publicNote })]),
+      el("td", {}, el("span", { className: "grade", textContent: listing.condition })),
+      el("td", { className: "num", textContent: money(listing.askingPrice) }),
+      el("td", { className: "num secret", textContent: money(listing.floor) }),
+      el("td", { className: "num secret", textContent: `${listing.buyersWithZopa} of 5` }),
+      el("td", { className: "secret" }, facts),
+    ]);
+  }
+
+  function productCard(product) {
+    const head = el("div", { className: "phead" }, [
+      el("div", {}, [el("div", { className: "id", textContent: `${product.productId} · ${product.category}` }),
+        el("h2", { textContent: product.name })]),
+      el("div", { className: "market" }, [el("b", { textContent: money(product.marketPrice) }),
+        el("span", { textContent: "market price" })]),
+      el("div", { className: "buyers" }, [el("span", { textContent: "Buyer ceilings" }),
+        ...product.buyers.map((b) => el("span", { className: "pill", textContent: `${b.handle} ${money(b.ceiling)}` }))]),
+    ]);
+    const headings = [["Listing", ""], ["Condition", ""], ["Asking", "num"], ["Seller floor", "num secret"],
+      ["Deal range", "num secret"], ["Hidden facts (seller only)", "secret"]];
+    const table = el("table", {}, [
+      el("thead", {}, el("tr", {}, headings.map(([text, cls]) => el("th", { textContent: text, className: cls })))),
+      el("tbody", {}, product.listings.map(listingRow)),
+    ]);
+    return el("article", {}, [head, el("div", { className: "scroll" }, table)]);
+  }
+
+  function matches(product) {
+    if (state.category !== "All" && product.category !== state.category) return false;
+    if (!state.query) return true;
+    const haystack = [product.name, product.category, product.productId,
+      ...product.listings.flatMap((l) => [l.title, l.sellerHandle, l.location, ...l.hiddenFacts.map((f) => f.text)])]
+      .join(" ").toLowerCase();
+    return haystack.includes(state.query);
+  }
+
+  function render() {
+    const shown = catalog.products.filter(matches);
+    const list = document.getElementById("list");
+    list.replaceChildren(...(shown.length ? shown.map(productCard)
+      : [el("p", { className: "empty", textContent: "No products match." })]));
+    document.getElementById("count").textContent =
+      `${shown.length} products · ${shown.length * 5} listings · seed ${m.seed}`;
+  }
+
+  document.getElementById("search").addEventListener("input", (event) => {
+    state.query = event.target.value.trim().toLowerCase();
+    render();
+  });
+  const toggle = document.getElementById("toggle");
+  toggle.addEventListener("click", () => {
+    const hidden = document.body.classList.toggle("buyer-view");
+    toggle.setAttribute("aria-pressed", String(!hidden));
+    toggle.textContent = hidden ? "Private data: hidden (buyer view)" : "Private data: shown";
+  });
+  render();
+</script>
+</body>
+</html>
