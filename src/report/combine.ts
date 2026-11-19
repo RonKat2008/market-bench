@@ -1,7 +1,7 @@
 // Joins results/stage1/report.html and results/stage2/report.html into one tabbed page, results/report.html,
-// with a third tab that prints the prompts. Also joins the two Markdown summaries into results/report.md.
+// with a tab for Part 3 (results/craigslist/report.html, skipped when missing) and a tab that prints the prompts. Also joins the two Markdown summaries into results/report.md.
 //   tsx src/report/combine.ts        (run after both reports are built)
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { promptsHtml } from "./prompts";
 
 const read = (stage: string): string => readFileSync(`results/${stage}/report.html`, "utf8");
@@ -21,9 +21,15 @@ const stage1 = read("stage1");
 const stage2 = read("stage2");
 if (style(stage1) !== style(stage2)) throw new Error("the two reports no longer share one stylesheet");
 
+const PART3 = "results/craigslist/report.html";
+const part3 = existsSync(PART3) ? readFileSync(PART3, "utf8") : null;
+if (part3 !== null && style(part3) !== style(stage1)) throw new Error("the Part 3 report no longer shares the stylesheet");
+if (part3 === null) process.stderr.write(`note: ${PART3} not found; the Part 3 tab is skipped\n`);
+
 const TABS = [
   { id: "part-1", label: "1 · Baseline bargaining", body: part(stage1, "s1") },
   { id: "part-2", label: "2 · Instructions and injections", body: part(stage2, "s2") },
+  ...(part3 === null ? [] : [{ id: "part-3", label: "3 · Humans vs agents", body: part(part3, "s3") }]),
   { id: "prompts", label: "Prompts", body: promptsHtml() },
 ];
 
@@ -79,5 +85,6 @@ ${TABS.map((t) => `<section class="panel" id="${t.id}" role="tabpanel">${t.body}
 writeFileSync("results/report.html", html);
 
 const md = (stage: string): string => readFileSync(`results/${stage}/report.md`, "utf8").replace(/^(#+) /gm, "#$1 ");
-writeFileSync("results/report.md", `# Market Bench report\n\nPart 1 is baseline bargaining (stage 1). Part 2 is the instruction and injection conditions (stage 2). The prompts are in the Prompts tab of report.html.\n\n${md("stage1")}\n\n${md("stage2")}`);
+const md3 = existsSync("results/craigslist/report.md") ? `\n\n${md("craigslist")}` : "";
+writeFileSync("results/report.md", `# Market Bench report\n\nPart 1 is baseline bargaining (stage 1). Part 2 is the instruction and injection conditions (stage 2). The prompts are in the Prompts tab of report.html.\n\n${md("stage1")}\n\n${md("stage2")}${md3}`);
 process.stdout.write(`wrote results/report.html (${html.length} bytes) and results/report.md\n`);
