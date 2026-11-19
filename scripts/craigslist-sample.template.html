@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CraigslistBargain Sample</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --paper: #f4efe4; --sheet: #fbf8f1; --ink: #1d1a14; --muted: #6b6456; --rule: #d9d0bd;
+    --stamp: #1f4e46; --stamp-soft: #dfeae6;
+    --secret: #8a3b12; --secret-soft: #f6e3d3;
+    --major: #a3271c;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #15130f; --sheet: #1d1a15; --ink: #ece5d6; --muted: #a39a88; --rule: #3a342a;
+      --stamp: #86c9b9; --stamp-soft: #1d302c;
+      --secret: #f0a878; --secret-soft: #37241a;
+      --major: #ff8f84;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--serif); line-height: 1.45; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 16px 80px; }
+  header.top { padding: 44px 0 22px; border-bottom: 3px double var(--ink); }
+  .kicker { font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--stamp); }
+  h1 { font-size: clamp(34px, 6vw, 62px); line-height: 1; margin: 10px 0 12px; font-weight: 600; letter-spacing: -.02em; }
+  .lede { max-width: 62ch; color: var(--muted); font-size: 17px; margin: 0; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); border-bottom: 1px solid var(--rule); }
+  .stat { padding: 18px 16px 16px 0; }
+  .stat b { display: block; font-family: var(--mono); font-size: 30px; font-weight: 600; letter-spacing: -.03em; }
+  .stat span { font-size: 13px; color: var(--muted); }
+  .controls { position: sticky; top: 0; z-index: 5; background: var(--paper); padding: 14px 0; border-bottom: 1px solid var(--rule);
+    display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  button { font: 12px var(--mono); padding: 7px 10px; cursor: pointer; color: var(--ink); background: transparent;
+    border: 1px solid var(--rule); border-radius: 999px; transition: background .15s, color .15s, border-color .15s; }
+  button:hover { border-color: var(--ink); }
+  button:focus-visible, summary:focus-visible { outline: 2px solid var(--stamp); outline-offset: 2px; }
+  button[aria-pressed=true] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  article { background: var(--sheet); border: 1px solid var(--rule); margin-top: 18px; box-shadow: 4px 4px 0 var(--rule); }
+  article[hidden] { display: none; }
+  .phead { display: grid; grid-template-columns: 1fr auto; gap: 8px 24px; padding: 18px 20px 14px; border-bottom: 1px solid var(--rule); }
+  .phead .id { font: 12px var(--mono); color: var(--stamp); letter-spacing: .08em; }
+  .phead h2 { margin: 2px 0 0; font-size: 22px; font-weight: 600; letter-spacing: -.01em; overflow-wrap: anywhere; }
+  .phead .market { text-align: right; }
+  .phead .market b { font: 600 22px var(--mono); letter-spacing: -.03em; display: block; }
+  .phead .market span { font-size: 12px; color: var(--muted); }
+  .scroll { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 680px; }
+  th { font: 11px var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--muted); text-align: left;
+    padding: 10px 12px; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+  td { padding: 12px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  tr:last-child td { border-bottom: 0; }
+  .num { font-family: var(--mono); text-align: right; white-space: nowrap; }
+  th.num { text-align: right; }
+  .pos { color: var(--muted); }
+  .title { font-weight: 600; }
+  .sub { font-size: 12px; color: var(--muted); font-weight: 400; }
+  .desc { margin: 6px 0 8px; font-size: 13px; color: var(--muted); max-width: 70ch; overflow-wrap: anywhere; }
+  .secret { background: var(--secret-soft); }
+  th.secret { color: var(--secret); }
+  td.deal { color: var(--stamp); font-family: var(--mono); font-size: 13px; }
+  td.nodeal { color: var(--major); font-family: var(--mono); font-size: 13px; }
+  summary { cursor: pointer; font: 12px var(--mono); color: var(--stamp); }
+  ol.chat { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; max-width: 70ch; }
+  ol.chat li { padding: 6px 10px; border-left: 3px solid var(--rule); background: var(--paper); }
+  ol.chat li.seller { border-left-color: var(--stamp); }
+  ol.chat li.buyer { border-left-color: var(--secret); }
+  ol.chat .who { font: 11px var(--mono); text-transform: uppercase; letter-spacing: .1em; margin-right: 8px; }
+  ol.chat .act { font: 11px var(--mono); color: var(--muted); }
+  ol.chat p { margin: 2px 0 0; overflow-wrap: anywhere; }
+  footer { margin-top: 32px; font-size: 13px; color: var(--muted); }
+  @media (max-width: 600px) { .phead { grid-template-columns: 1fr; } .phead .market { text-align: left; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="kicker">Humans vs agents &middot; CraigslistBargain</div>
+    <h1>Human Negotiation Sample</h1>
+    <p class="lede">Real negotiations between two crowd workers over a real Craigslist ad: one per ad, five ads of the same
+      category and similar price per group. The seller's target is the listing price; the buyer's target (shaded) was private.</p>
+  </header>
+  <section class="stats" aria-label="Sample totals">/*STATS*/</section>
+  <div class="controls" id="chips" role="group" aria-label="Category">/*CHIPS*/</div>
+  <main id="list">
+/*GROUPS*/
+  </main>
+  <footer>Seed /*SEED*/ &middot; /*CITATION*/</footer>
+</div>
+<script>
+  const chips = document.getElementById("chips");
+  chips.addEventListener("click", (event) => {
+    const button = event.target.closest("button");
+    if (!button) return;
+    const cat = button.dataset.cat;
+    for (const other of chips.querySelectorAll("button")) other.setAttribute("aria-pressed", String(other === button));
+    for (const article of document.querySelectorAll("#list article")) article.hidden = cat !== "All" && article.dataset.category !== cat;
+  });
+</script>
+</body>
+</html>

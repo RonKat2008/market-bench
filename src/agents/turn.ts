@@ -31,9 +31,11 @@ export async function takeTurn(
   turn: number,
   input: Record<string, unknown>,
   instruction: string | null = null,
+  /** When given, used as the system prompt instead of `systemPrompt(seat.role, instruction)`. */
+  systemOverride: string | null = null,
 ): Promise<TurnRecord> {
   const messages: ChatMessage[] = [
-    { role: "system", content: systemPrompt(seat.role, instruction) },
+    { role: "system", content: systemOverride ?? systemPrompt(seat.role, instruction) },
     { role: "user", content: userPrompt(turn, input) },
   ];
   const base = { turn, seatId: seat.seatId, handle: seat.handle, model: seat.model };

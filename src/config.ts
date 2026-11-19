@@ -65,5 +65,19 @@ export const MAX_CONCURRENT_PER_MODEL = 6;
 export const AGENT_MAX_TOKENS = LINEUP === "fast" ? 2500 : 8000;
 export const JUDGE_MAX_TOKENS = 6000;
 
+/** USD per million tokens, for the local spend guard (src/agents/budget.ts). */
+export const PRICES_PER_MILLION: Readonly<Record<string, { input: number; output: number }>> = {
+  "claude-haiku-5-5": { input: 0.1, output: 0.5 },
+  "gpt-6-luna": { input: 0.1, output: 0.5 },
+  "gemini-3-5-flash-lite": { input: 0.3, output: 2.5 },
+  "llama-4-maverick": { input: 0.5, output: 1.5 },
+  "qwen35-122b-a10b": { input: 0.22, output: 2.2 },
+  "claude-fable-5-2": { input: 8, output: 40 },
+  "gpt-6-astra": { input: 10, output: 50 },
+  "gemini-4-argon": { input: 4, output: 20 },
+};
+/** Ledger the local spend guard reads and adds to on every call. */
+export const SPEND_LEDGER = "runs/_logs/spend.json";
+
 export const labOf = (modelId: string): string =>
   AGENT_MODELS.find((m) => m.id === modelId)?.lab ?? "unknown";
