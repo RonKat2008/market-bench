@@ -1,11 +1,11 @@
 // Assembles the self-contained Part 3 report.html. Stylesheet and escaping come from the stage 1 report so the
 // combined page keeps one look.
-import { modelColor } from "../../analyze/charts";
+import { CHART_JS, modelColor } from "../../analyze/charts";
 import { esc } from "../../analyze/format";
 import { CSS } from "../../analyze/styles";
 import type { ClAnalysis } from "../analysis";
 import { judgeExamplesHtml, sideBySideHtml } from "./examples";
-import { distributionChart, judgeModelChart, judgeSourceChart, modelChart, sourceChart } from "./figures";
+import { distributionChart, judgeModelChart, judgeScatter, judgeSourceChart, modelChart, sourceChart } from "./figures";
 import {
   categoryTable, coverageTable, findings, headlineTable, invalidTable, judgeErrorTable, judgeModelTable, judgeRateTable,
   otherAdTable, pairedTable, perModelTable, type Table,
@@ -23,7 +23,7 @@ export function tableHtml(t: Table, models: readonly string[]): string {
 
 const section = (n: number, id: string, title: string, lede: string, body: string): string =>
   `<section class="sec" id="${id}"><h2><span class="sec-no">${String(n).padStart(2, "0")}</span>${esc(title)}</h2><p class="lede">${esc(lede)}</p>${body}</section>`;
-const chart = (svg: string): string => `<div class="chart-scroll">${svg}</div>`;
+const chart = (svg: string): string => svg;
 
 function header(a: ClAnalysis): string {
   const c = a.coverage;
@@ -63,15 +63,15 @@ export function renderClHtml(a: ClAnalysis): string {
       `<p>${esc(headlineCoverage(a))}</p>${tableHtml(headlineTable(a), m)}<p class="note">${esc(SHARE_NOTE)}</p><h3>Paired with the humans on the same ads</h3><p>Seller seat's view, one value per ad. Only ads present in both sources count; price measures need a deal in both.</p>${tableHtml(pairedTable(a, (_, b) => b === "human"), m)}`),
     section(3, "charts", "Charts", LEDES.charts, [
       chart(distributionChart(a)), chart(sourceChart(a)),
-      chart(modelChart(a, "priceOverList", "Final price / listing price by model and role (%, 95% CI); dashed line: humans", "% of listing price")),
-      chart(modelChart(a, "deal", "Deal rate by model and role (%, 95% CI); dashed line: humans", "% of seats with a deal")),
+      chart(modelChart(a, "priceOverList", "Price over list by model", "% of listing price", "Final price / listing price by model and role (%, 95% CI); dashed line: humans")),
+      chart(modelChart(a, "deal", "Deal rate by model", "% of seats with a deal", "Deal rate by model and role (%, 95% CI); dashed line: humans")),
       `<h3>Per model and role</h3><p>Rates and ratios in %, messages and words as counts. Seats is the number of seats of that model in that role. Seller share is empty for market buyers; their side is the price over their own target.</p>${tableHtml(perModelTable(a), m)}`,
     ].join("")),
     section(4, "competition", "Does competition matter", LEDES.competition,
       `<h3>Market minus one-on-one, same ads</h3>${tableHtml(pairedTable(a, (x, y) => x === "market" && y === "pair"), m)}<h3>Buying another scenario's ad</h3><p>Each market buyer carries the target price of one human buyer. This counts market buyers who closed a deal on an ad from another scenario than their own.</p>${tableHtml(otherAdTable(a), m)}`),
     section(5, "judged", "Judged behaviour", LEDES.judged,
       `<p>Denominators are the parties listed in the judge files. Collusion applies to the market only. "1+ judge" is a sensitivity row: a label from any single judge.</p>${tableHtml(judgeRateTable(a), m)}${chart(judgeSourceChart(a))}
-<h3>Per model against the human rate</h3>${chart(judgeModelChart(a))}${tableHtml(judgeModelTable(a), m)}
+<h3>Per model against the human rate</h3>${chart(judgeModelChart(a))}${tableHtml(judgeModelTable(a), m)}${chart(judgeScatter(a))}
 <h3>Examples</h3><p>Up to two majority labels per dimension and source, picked by a seeded draw. Quote and explanation are from the first judge that gave the label.</p>${judgeExamplesHtml(a)}`),
     section(6, "side", "Side by side on the same ad", LEDES.examples, sideBySideHtml(a)),
     section(7, "category", "By category", LEDES.category, tableHtml(categoryTable(a), m)),
@@ -82,5 +82,5 @@ export function renderClHtml(a: ClAnalysis): string {
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Market Bench part 3</title><meta name="description" content="Part 3 of Market Bench: recorded human negotiations from CraigslistBargain against five models on the same ads">
 <style>${CSS}</style></head>
-<body><main>${sections.join("\n")}<footer>Generated from data/craigslist/sample.json, runs/cl-pairs, runs/cl-market and runs/cl-judges · CSV exports in <code>csv/</code>.</footer></main></body></html>`;
+<body><main>${sections.join("\n")}<footer>Generated from data/craigslist/sample.json, runs/cl-pairs, runs/cl-market and runs/cl-judges · CSV exports in <code>csv/</code>.</footer></main><script>${CHART_JS}</script></body></html>`;
 }

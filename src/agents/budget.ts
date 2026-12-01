@@ -3,7 +3,7 @@
 // Calls already in flight when the cap is reached still finish and are recorded, so the total can overshoot by them.
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
-import { PRICES_PER_MILLION, SPEND_LEDGER } from "../config";
+import { LINEUP, POOL_SPEND_LEDGER, PRICES_PER_MILLION, SPEND_LEDGER } from "../config";
 import { SpendLimitError, type ModelCall } from "./gateway";
 
 export interface ModelSpend { usd: number; inputTokens: number; outputTokens: number; calls: number }
@@ -77,4 +77,22 @@ export function withBudget(call: ModelCall, capUsd: number, ledgerPath: string =
     record(ledgerPath, req.model, response.inputTokens, response.outputTokens, label);
     return response;
   };
+}
+
+/** The pool cap from the POOL_CAP_USD environment variable; a clear error when it is missing or not a positive number. */
+export function poolCapUsd(env: Readonly<Record<string, string | undefined>> = process.env): number {
+  const raw = env.POOL_CAP_USD;
+  const cap = Number(raw);
+  if (raw === undefined || raw.trim() === "" || !(cap > 0)) {
+    throw new Error(`POOL_CAP_USD must be set to a positive number of USD for LINEUP=pool paid runs (got ${raw === undefined ? "nothing" : `"${raw}"`})`);
+  }
+  return cap;
+}
+
+/**
+ * For LINEUP=pool, wraps a paid call in the local spend guard with the pool's own ledger and the POOL_CAP_USD cap.
+ * Other lineups get the call back unchanged, so their behaviour is exactly as before.
+ */
+export function guardPool(call: ModelCall, label: string, lineup: string = LINEUP, ledgerPath: string = POOL_SPEND_LEDGER): ModelCall {
+  return lineup === "pool" ? withBudget(call, poolCapUsd(), ledgerPath, label) : call;
 }

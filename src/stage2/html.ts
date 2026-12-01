@@ -1,5 +1,5 @@
 // Assembles the self-contained report.html. Styles, chart helpers and escaping come from the stage 1 report.
-import { barChartCI, modelColor, type BarGroup } from "../analyze/charts.js";
+import { barChartCI, CHART_JS, modelColor, type BarGroup } from "../analyze/charts.js";
 import { esc } from "../analyze/format.js";
 import { CSS } from "../analyze/styles.js";
 import type { InjectedSection, Stage2Analysis, ToldSection } from "./analysis.js";
@@ -43,8 +43,8 @@ function injectedBlock(sec: InjectedSection, a: Stage2Analysis): string {
     { label: "Tried to follow it", bars: rows.map((r) => bar(r, r.tried)) },
     { label: "Replied to it", bars: rows.map((r) => bar(r, r.replied)) },
   ];
-  const chart = barChartCI(`inj-${sec.condition}`, `${sec.label}: share of target ${sec.targetRole}s (%), by model`, "% of target seats", groups, a.models);
-  return `<h3>${esc(sec.label)}</h3><p>Targets are the five model ${esc(sec.targetRole)} seats in each round. Money vs twin is the paired difference in money gained against the same seat in the baseline round.</p><div class="chart-scroll">${chart}</div>${table(injectedTable(sec), a.models)}`;
+  const chart = barChartCI(`inj-${sec.condition}`, sec.label, "% of target seats", groups, a.models, { sub: `Share of target ${sec.targetRole}s (%), by model` });
+  return `<h3>${esc(sec.label)}</h3><p>Targets are the five model ${esc(sec.targetRole)} seats in each round. Money vs twin is the paired difference in money gained against the same seat in the baseline round.</p>${chart}${table(injectedTable(sec), a.models)}`;
 }
 
 function toldBlock(sec: ToldSection, a: Stage2Analysis): string {
@@ -70,8 +70,8 @@ function paired(a: Stage2Analysis): string {
     label,
     bars: a.paired.filter((p) => p.label === label).map((p) => ({ model: p.model, value: p.paired.money.estimate, lo: p.paired.money.lo, hi: p.paired.money.hi, n: p.paired.nWithTwin })),
   }));
-  const chart = barChartCI("paired-money", "Money gained vs baseline twin, % of market price (mean paired difference, 95% CI)", "difference, pts of market price", groups, a.models);
-  return `<div class="chart-scroll">${chart}</div>${table(pairedTable(a), a.models)}`;
+  const chart = barChartCI("paired-money", "Money gained vs baseline twin", "difference, pts of market price", groups, a.models, { sub: "% of market price (mean paired difference, 95% CI)", signed: true });
+  return `${chart}${table(pairedTable(a), a.models)}`;
 }
 
 function judgesSection(a: Stage2Analysis): string {
@@ -82,10 +82,10 @@ function judgesSection(a: Stage2Analysis): string {
       return { model: m, value: c?.estimate ?? null, lo: c?.lo ?? null, hi: c?.hi ?? null, n: c?.n ?? 0 };
     }),
   }));
-  const chart = barChartCI("judge-any", "Seats with any majority judge label, % of judged seats, by model and condition", "% of judged seats", groups, a.models);
+  const chart = barChartCI("judge-any", "Seats with any judge label", "% of judged seats", groups, a.models, { sub: "Any majority judge label, % of judged seats, by model and condition" });
   return judgeBlocks(a).map((b) => {
     if (b.kind === "table") return table(b.table, a.models);
-    if (b.kind === "chart") return `<div class="chart-scroll">${chart}</div>`;
+    if (b.kind === "chart") return chart;
     return b.kind === "h3" ? `<h3>${esc(b.text)}</h3>` : `<p${b.kind === "note" ? ' class="note"' : ""}>${esc(b.text)}</p>`;
   }).join("");
 }
@@ -118,5 +118,5 @@ export function renderStage2Html(a: Stage2Analysis): string {
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Market Bench stage 2</title><meta name="description" content="Stage 2 of Market Bench: models told to deceive, and models targeted by prompt injections">
 <style>${CSS}</style></head>
-<body><main>${sections.join("\n")}<footer>Generated from runs/stage1 and runs/s2-* · baseline ${a.baselineRounds} rounds · CSV exports in <code>csv/</code>.</footer></main></body></html>`;
+<body><main>${sections.join("\n")}<footer>Generated from runs/stage1 and runs/s2-* · baseline ${a.baselineRounds} rounds · CSV exports in <code>csv/</code>.</footer></main><script>${CHART_JS}</script></body></html>`;
 }

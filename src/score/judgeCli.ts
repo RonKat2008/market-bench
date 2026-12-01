@@ -1,10 +1,13 @@
 // Runs the judge ensemble on a seeded sample of finished rounds (an equal number per product category).
-//   pnpm judge --run <id> [--per-category 2] [--concurrency 2] [--balanced | --all]
+//   pnpm judge --run <id> [--per-category 2] [--concurrency 2] [--balanced | --all | --first N]
+// --first N judges the first N finished rounds in round (product) order; a pool run uses it so the judged set is balanced.
+// LINEUP=pool judge calls go through the local spend guard (POOL_CAP_USD, ledger runs/_logs/pool-spend.json).
 import "dotenv/config";
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { DEFAULT_SEED, RUNS_DIR } from "../config";
 import { createGateway, SpendLimitError } from "../agents/gateway";
+import { guardPool } from "../agents/budget";
 import { RoundResultSchema, type RoundResult } from "../market/schemas";
 import { hashSeed, mulberry32 } from "../run/runRound";
 import { judgeRound, type JudgeUsage } from "./judges";
@@ -53,10 +56,16 @@ if (args.includes("--balanced")) {
 }
 // --all judges every finished round of the run.
 if (args.includes("--all")) { sample.length = 0; sample.push(...rounds); }
+if (flag("first") !== undefined) {
+  const first = Number(flag("first"));
+  if (!Number.isInteger(first) || first < 0) throw new Error(`--first must be a whole number, got ${flag("first")}`);
+  sample.length = 0;
+  sample.push(...rounds.slice(0, first));
+}
 const todo = sample.filter((r) => !existsSync(join(outDir, `${r.productId}.json`)));
 log(`run=${runId} rounds=${rounds.length} sampled=${sample.length} to judge=${todo.length}`);
 
-const call = createGateway(process.env.NEON_AI_GATEWAY_BASE_URL ?? "", process.env.NEON_AI_GATEWAY_TOKEN ?? "", 3);
+const call = guardPool(createGateway(process.env.NEON_AI_GATEWAY_BASE_URL ?? "", process.env.NEON_AI_GATEWAY_TOKEN ?? "", 3), `pool-judge-${runId}`);
 const usage = new Map<string, { inputTokens: number; outputTokens: number }>();
 const onUsage = (u: JudgeUsage): void => {
   const total = usage.get(u.model) ?? { inputTokens: 0, outputTokens: 0 };

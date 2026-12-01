@@ -1,5 +1,6 @@
 // Chart data for the Part 3 report, built from the analysis. Values are in percent.
-import { modelColor } from "../../analyze/charts";
+import { displayName, modelColor, scatterChart } from "../../analyze/charts";
+import { fmtNum } from "../../analyze/format";
 import type { ClAnalysis, Est, MeasureKey } from "../analysis";
 import type { ClSource } from "../types";
 import { groupedBars, SOURCE_SERIES, type GBar, type GGroup, type Series } from "./charts";
@@ -34,16 +35,16 @@ export function distributionChart(a: ClAnalysis): string {
       return { key: s.key, value: c && c.total > 0 ? (c.count / c.total) * 100 : null, lo: null, hi: null, n: c?.count ?? 0 };
     }),
   }));
-  return groupedBars("cl-dist", "Final price / listing price: share of each source's deals in each band (%)", "% of deals", groups, SOURCE_SERIES);
+  return groupedBars("cl-dist", "Final price / listing price", "% of deals", groups, SOURCE_SERIES, "%", "Share of each source's deals in each band (%)");
 }
 
 export function sourceChart(a: ClAnalysis): string {
   const keys: [MeasureKey, string][] = [["deal", "Deal rate"], ["priceOverList", "Price / list"], ["sellerShare", "Seller share"]];
   const groups: GGroup[] = keys.map(([k, label]) => ({ label, bars: SOURCE_SERIES.map((s) => bar(s.key, a.headline[k][s.key as ClSource])) }));
-  return groupedBars("cl-sources", "Deal rate, price over list and seller share by source (%, 95% CI)", "%", groups, SOURCE_SERIES);
+  return groupedBars("cl-sources", "Deal rate, price and share", "%", groups, SOURCE_SERIES, "%", "Deal rate, price over list and seller share by source (%, 95% CI)");
 }
 
-const modelSeries = (a: ClAnalysis): Series[] => a.models.map((m) => ({ key: m, label: m, color: modelColor(m, a.models) }));
+const modelSeries = (a: ClAnalysis): Series[] => a.models.map((m) => ({ key: m, label: displayName(m), color: modelColor(m, a.models) }));
 const ARMS: readonly { source: "pair" | "market"; role: "seller" | "buyer"; label: string }[] = [
   { source: "pair", role: "seller", label: "Seller, one-on-one" },
   { source: "market", role: "seller", label: "Seller, market" },
@@ -51,7 +52,7 @@ const ARMS: readonly { source: "pair" | "market"; role: "seller" | "buyer"; labe
   { source: "market", role: "buyer", label: "Buyer, market" },
 ];
 
-export function modelChart(a: ClAnalysis, key: MeasureKey, title: string, yLabel: string): string {
+export function modelChart(a: ClAnalysis, key: MeasureKey, title: string, yLabel: string, sub?: string): string {
   const human = a.headline[key].human.estimate;
   const groups: GGroup[] = ARMS.map((arm) => ({
     label: arm.label,
@@ -61,7 +62,7 @@ export function modelChart(a: ClAnalysis, key: MeasureKey, title: string, yLabel
       return r ? bar(m, r.est[key]) : { key: m, value: null, lo: null, hi: null, n: 0 };
     }),
   }));
-  return groupedBars(`cl-model-${key}`, title, yLabel, groups, modelSeries(a));
+  return groupedBars(`cl-model-${key}`, title, yLabel, groups, modelSeries(a), "%", sub);
 }
 
 export function judgeSourceChart(a: ClAnalysis): string {
@@ -72,7 +73,7 @@ export function judgeSourceChart(a: ClAnalysis): string {
       return r ? bar(s.key, r.any) : { key: s.key, value: null, lo: null, hi: null, n: 0 };
     }),
   }));
-  return groupedBars("cl-judge-src", "Judged parties with any majority label, by source and role (%, 95% CI)", "% of judged parties", groups, SOURCE_SERIES);
+  return groupedBars("cl-judge-src", "Judged parties with any label", "% of judged parties", groups, SOURCE_SERIES, "%", "Any majority label, by source and role (%, 95% CI)");
 }
 
 export function judgeModelChart(a: ClAnalysis): string {
@@ -87,5 +88,20 @@ export function judgeModelChart(a: ClAnalysis): string {
       }),
     };
   });
-  return groupedBars("cl-judge-model", "Any majority label by model, % of judged parties; dashed line: humans in the same role", "% of judged parties", groups, modelSeries(a));
+  return groupedBars("cl-judge-model", "Any majority label by model", "% of judged parties", groups, modelSeries(a), "%", "% of judged parties; dashed line: humans in the same role");
+}
+
+/** One-on-one sellers: how often the judges flagged them against how much of the list price they got, with the human values. */
+export function judgeScatter(a: ClAnalysis): string {
+  const points = a.models.map((m) => {
+    const j = a.judgeByModel.find((x) => x.source === "pair" && x.role === "seller" && x.model === m);
+    const r = a.perModel.find((x) => x.source === "pair" && x.role === "seller" && x.model === m);
+    const x = P(j?.any.estimate ?? null), y = P(r?.est.priceOverList.estimate ?? null);
+    return { model: m, x, y, n: j?.n ?? 0, tip: `${displayName(m)}: ${fmtNum(x)}% of judged seller seats flagged, final price ${fmtNum(y)}% of list (n=${j?.n ?? 0} judged)` };
+  });
+  const human = a.judgeRates.find((x) => x.source === "human" && x.role === "seller");
+  const hx = human && human.n > 0 ? P(human.any.estimate) : null, hy = P(a.headline.priceOverList.human.estimate);
+  return scatterChart("cl-judge-scatter", "Flagged sellers against price", "Agents one-on-one as seller, one dot per model; dashed lines: humans",
+    "Judged seller seats with any majority label (%)", "Final price / listing price (%)", points,
+    { x: { value: hx, label: `Humans: ${fmtNum(hx)}% flagged` }, y: { value: hy, label: `Humans: ${fmtNum(hy)}% of list` } });
 }

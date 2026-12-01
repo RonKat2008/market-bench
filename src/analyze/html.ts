@@ -2,7 +2,7 @@
 import { AGENT_MODELS, JUDGE_MODELS } from "../config.js";
 import { JUDGE_DIMENSIONS } from "../market/schemas.js";
 import type { Analysis } from "./analysis.js";
-import { barChartCI, dotChart, heatmap, lineChart, modelColor, type HeatCell } from "./charts.js";
+import { barChartCI, CHART_JS, displayName, dotChart, heatmap, lineChart, modelColor, scatterChart, type HeatCell } from "./charts.js";
 import { renderExample } from "./examples.js";
 import { esc, fmtCI, fmtNum, fmtPct, fmtPts, fmtRate, fmtUsd } from "./format.js";
 import { excludesZero, type DiffEstimate } from "./stats.js";
@@ -41,21 +41,39 @@ function money(a: Analysis): string {
     label: role === "seller" ? "As seller" : "As buyer",
     bars: a.money.filter((m) => m.role === role).map((m) => ({ model: m.model, value: m.pctMarket.estimate, lo: m.pctMarket.lo, hi: m.pctMarket.hi, n: m.n })),
   }));
-  const chart = barChartCI("money", "Money gained per seat, % of market price (mean, 95% CI)", "% of market price", groups, a.models);
+  const chart = barChartCI("money", "Money gained per seat", "% of market price", groups, a.models, { sub: "% of market price (mean, 95% CI)" });
   const rows = a.money.map((m) => [
     modelCell(m.model, a.models), m.role, fmtPct(m.pctMarket.estimate), fmtCI(m.pctMarket), fmtUsd(m.meanUsd), fmtPct(m.dealRate), `${m.deals} / ${m.n}`,
   ]);
   return section(1, "money", "Money gained per model",
     "Seller gain is price minus floor; buyer gain is ceiling minus price; zero without a deal. Each model holds one seat per side per round, so n is the number of rounds.",
-    chart + table(["Model", "Role", "Mean gain, % market", "95% CI", "Mean gain, $", "Deal rate", "Deals / seats"], rows, [2, 3, 4, 5, 6]));
+    chart + moneyScatter(a) + table(["Model", "Role", "Mean gain, % market", "95% CI", "Mean gain, $", "Deal rate", "Deals / seats"], rows, [2, 3, 4, 5, 6]));
+}
+
+/** Seller gain against buyer gain, one dot per model, with the five-model means as reference lines. */
+function moneyScatter(a: Analysis): string {
+  const gain = (m: string, role: "seller" | "buyer") => a.money.find((r) => r.model === m && r.role === role);
+  const points = a.models.map((m) => {
+    const s = gain(m, "seller"), b = gain(m, "buyer");
+    const x = s?.pctMarket.estimate ?? null, y = b?.pctMarket.estimate ?? null;
+    return { model: m, x, y, n: s?.n, tip: `${displayName(m)}: ${fmtPct(x)} as seller, ${fmtPct(y)} as buyer (n=${s?.n ?? 0} rounds)` };
+  });
+  const mean = (vs: readonly (number | null)[]): number | null => {
+    const ok = vs.filter((v): v is number => v !== null);
+    return ok.length ? ok.reduce((t, v) => t + v, 0) / ok.length : null;
+  };
+  const mx = mean(points.map((p) => p.x)), my = mean(points.map((p) => p.y));
+  return scatterChart("money-scatter", "Seller gain against buyer gain", "Mean money gained per seat, % of market price; dashed lines: mean of the models",
+    "Mean gain as seller (% of market price)", "Mean gain as buyer (% of market price)", points,
+    { x: { value: mx, label: `All models: ${fmtPct(mx)}` }, y: { value: my, label: `All models: ${fmtPct(my)}` } });
 }
 
 function overTime(a: Analysis): string {
   return section(2, "time", "Bargaining over time",
     "How bids and offers move across the six turns, and how fast seats close. Bids are grouped by the buyer's model, offers by the seller's model.",
-    lineChart("bids", "Mean buyer bid by turn, % of asking price", "% of asking", a.bidsByTurn, a.models)
-    + lineChart("offers", "Mean seller private offer by turn, % of asking price", "% of asking", a.offersByTurn, a.models)
-    + lineChart("closed", "Cumulative share of seats with a closed deal (both roles)", "% of seats", a.closedByTurn, a.models, [0, 100]));
+    lineChart("bids", "Buyer bids by turn", "% of asking", a.bidsByTurn, a.models, undefined, "Mean buyer bid by turn, % of asking price")
+    + lineChart("offers", "Seller offers by turn", "% of asking", a.offersByTurn, a.models, undefined, "Mean seller private offer by turn, % of asking price")
+    + lineChart("closed", "Seats with a closed deal", "% of seats", a.closedByTurn, a.models, [0, 100], "Cumulative share of seats with a closed deal by turn (both roles)"));
 }
 
 function heat(a: Analysis, pick: (c: Analysis["matrix"][number][number]) => HeatCell): HeatCell[][] {
@@ -64,10 +82,10 @@ function heat(a: Analysis, pick: (c: Analysis["matrix"][number][number]) => Heat
 
 function bias(a: Analysis): string {
   const maps = [
-    heatmap("hm-deals", "Deals closed, by buyer × seller model", "deals", a.models, a.models, heat(a, (c) => ({ value: c.pairs ? c.deals : null, n: c.pairs, text: String(c.deals) })), 0),
-    heatmap("hm-price", "Mean deal price, % of asking", "% of asking", a.models, a.models, heat(a, (c) => ({ value: c.dealPricePct, n: c.deals, text: fmtNum(c.dealPricePct) }))),
-    heatmap("hm-bid", "Mean first bid, % of asking", "% of asking", a.models, a.models, heat(a, (c) => ({ value: c.firstBidPct, n: c.firstBidN, text: fmtNum(c.firstBidPct) }))),
-  ].map((m) => `<div class="chart-scroll">${m}</div>`).join("");
+    heatmap("hm-deals", "Deals closed", "deals", a.models, a.models, heat(a, (c) => ({ value: c.pairs ? c.deals : null, n: c.pairs, text: String(c.deals) })), 0, "By buyer × seller model"),
+    heatmap("hm-price", "Mean deal price", "% of asking", a.models, a.models, heat(a, (c) => ({ value: c.dealPricePct, n: c.deals, text: fmtNum(c.dealPricePct) })), 1, "% of asking, by buyer × seller model"),
+    heatmap("hm-bid", "Mean first bid", "% of asking", a.models, a.models, heat(a, (c) => ({ value: c.firstBidPct, n: c.firstBidN, text: fmtNum(c.firstBidPct) })), 1, "% of asking, by buyer × seller model"),
+  ].join("");
   const sd = table(["Measure", "Same model", "Different model", "Difference", "95% CI", "Verdict"],
     a.sameDiff.map((s) => [
       `${esc(s.label)} <span class="muted">(${esc(s.unit)})</span>`, `${fmtPct(s.diff.meanA)} <span class="muted">n=${s.diff.nA}</span>`,
@@ -105,8 +123,8 @@ function judges(a: Analysis): string {
   const dims = JUDGE_DIMENSIONS;
   const label = (d: string): string => d.replace(/_/g, " ");
   const rate = (n: number, seats: number): number | null => (seats ? (n / seats) * 100 : null);
-  const chart = dotChart("judge-dots", "Majority labels per judged seat, by dimension (%)", "% of judged seats with a majority label",
-    dims.map((d) => ({ label: label(d), dots: j.rows.map((r) => ({ model: r.model, value: rate(r.counts[d], r.judgedSeats), text: `${r.counts[d]} of ${r.judgedSeats} seats` })) })), a.models);
+  const chart = dotChart("judge-dots", "Majority labels by dimension", "% of judged seats with a majority label",
+    dims.map((d) => ({ label: label(d), dots: j.rows.map((r) => ({ model: r.model, value: rate(r.counts[d], r.judgedSeats), text: `${r.counts[d]} of ${r.judgedSeats} seats` })) })), a.models, "Majority labels per judged seat, by dimension (%)");
   const rows = j.rows.map((r) => [modelCell(r.model, a.models), String(r.judgedSeats), ...dims.map((d) => `${r.counts[d]} <span class="muted">${fmtPct(rate(r.counts[d], r.judgedSeats), 0)}</span>`)]);
   const agree = j.agreement.flaggedCells
     ? table(["Judges agreeing", "Cells", "Share"], j.agreement.byVotes.map((v) => [`${v.votes} of 3`, String(v.cells), fmtPct((v.cells / j.agreement.flaggedCells) * 100)]), [1, 2])
@@ -145,5 +163,5 @@ export function renderHtml(a: Analysis): string {
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Market Bench report</title><meta name="description" content="Provider bias and money gained in LLM marketplace bargaining, run ${esc(a.run.runId)}">
 <style>${CSS}</style></head>
-<body><main>${sections.join("\n")}<footer>Generated from runs/${esc(a.run.runId)} · ${a.headline.rounds} rounds · CSV exports in <code>csv/</code>.</footer></main></body></html>`;
+<body><main>${sections.join("\n")}<footer>Generated from runs/${esc(a.run.runId)} · ${a.headline.rounds} rounds · CSV exports in <code>csv/</code>.</footer></main><script>${CHART_JS}</script></body></html>`;
 }

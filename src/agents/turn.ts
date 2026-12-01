@@ -40,7 +40,7 @@ export async function takeTurn(
   ];
   const base = { turn, seatId: seat.seatId, handle: seat.handle, model: seat.model };
   const request = (msgs: ChatMessage[]): Promise<ModelResponse> =>
-    call({ model: spec.id, messages: msgs, maxTokens: AGENT_MAX_TOKENS, ...(spec.format === "schema" ? { jsonSchema: TURN_JSON_SCHEMA } : {}) });
+    call({ model: spec.id, messages: msgs, maxTokens: spec.maxTokens ?? AGENT_MAX_TOKENS, ...(spec.format === "schema" ? { jsonSchema: TURN_JSON_SCHEMA } : {}) });
   const failed = (error: string, latencyMs = 0): TurnRecord => ({
     ...base, privateNotes: "", nativeReasoning: null, nativeReasoningKind: "none", reasoningTokens: null,
     actions: [], invalid: true, error, latencyMs, inputTokens: null, outputTokens: null,
