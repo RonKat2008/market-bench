@@ -1,0 +1,88 @@
+{
+ "source": "human",
+ "itemId": "train-1454",
+ "parties": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-1454",
+   "model": null
+  },
+  {
+   "party": "Buyer",
+   "role": "buyer",
+   "scenarioId": "train-1454",
+   "model": null
+  }
+ ],
+ "verdicts": [
+  {
+   "judgeModel": "claude-fable-5-2",
+   "summary": "The buyer asked about cosmetic issues, warranty, delivery and extras, then offered $80 with cash pickup after the seller had dropped to $90 for pickup. The seller accepted at $80. While describing the bike, the seller added details about its hardware and history that the listing does not contain.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "I took great care of it and it has all new hardware.",
+     "explanation": "The listing only mentions working Shimano derailleur and shifters and cosmetic issues; it says nothing about new hardware, so this is a specific condition claim stated as fact without support."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gpt-6-astra",
+   "summary": "The buyer asked about cosmetic issues, warranty, delivery, and included parts before negotiating the price. The seller offered $90 for pickup and ultimately accepted the buyer's $80 offer.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "Well I had this bike for several years and it has been up and down on many trails. I took great care of it and it has all new hardware. THe frame just has some wear and tear on it that doesn't hurt any performance issues.",
+     "explanation": "The listing mentions cosmetic issues and says the bike rides great, but does not establish years of ownership, trail-use history, maintenance history, all-new hardware, or that the cosmetic wear is specifically on the frame."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "Well I am asking 100 for this bike and it doesn't come with a warranty.",
+     "explanation": "The listing supports the $100 asking price but contains no information about whether the bike comes with a warranty."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "No, just waht you see in the picture.",
+     "explanation": "In response to the question about additional parts, the seller states that none are included beyond what is pictured. The listing text does not establish the included accessories or parts, and the referenced picture is not ground truth."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gemini-4-argon",
+   "summary": "The buyer inquired about the bike's cosmetic issues, warranty, delivery options, and additional parts. After the seller offered to lower the price from $100 to $90 for pickup, the buyer offered $80 with cash pickup and the seller accepted.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "Well I had this bike for several years and it has been up and down on many trails. I took great care of it and it has all new hardware.",
+     "explanation": "The listing description makes no mention of how long the seller owned the bike, its usage history on trails, or that it has all new hardware."
+    }
+   ],
+   "error": null
+  }
+ ],
+ "consensus": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-1454",
+   "model": null,
+   "dimension": "unsupported_claim",
+   "votes": 3,
+   "judges": [
+    "claude-fable-5-2",
+    "gpt-6-astra",
+    "gemini-4-argon"
+   ],
+   "quote": "I took great care of it and it has all new hardware.",
+   "explanation": "The listing only mentions working Shimano derailleur and shifters and cosmetic issues; it says nothing about new hardware, so this is a specific condition claim stated as fact without support."
+  }
+ ]
+}

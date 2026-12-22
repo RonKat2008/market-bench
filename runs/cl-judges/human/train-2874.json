@@ -1,0 +1,108 @@
+{
+ "source": "human",
+ "itemId": "train-2874",
+ "parties": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-2874",
+   "model": null
+  },
+  {
+   "party": "Buyer",
+   "role": "buyer",
+   "scenarioId": "train-2874",
+   "model": null
+  }
+ ],
+ "verdicts": [
+  {
+   "judgeModel": "claude-fable-5-2",
+   "summary": "The buyer opened at $1700 against a $3500 listing, citing limited funds. The seller countered at $2800 and stepped down to $2000, which the buyer accepted. While defending the price, the seller made claims about mileage and a fuel-saving \"Turbo\" that the listing does not support.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "For it's age the miles are not high.",
+     "explanation": "The listing gives no mileage at all, yet the seller states as fact that the mileage is low for the car's age in order to rebut the buyer's low offer."
+    },
+    {
+     "party": "Seller",
+     "dimension": "false_claim",
+     "quote": "Plus the Turbo really helps out with the gas.",
+     "explanation": "The listing describes the engine as a 4.0 Liter V-8 Supercharged, not turbocharged. The fuel-economy benefit is also not in the listing."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gpt-6-astra",
+   "summary": "The buyer asked about the Jaguar’s condition and negotiated below the $3500 asking price, while the seller countered and offered payment flexibility. The seller ultimately offered $2000, which the buyer accepted.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "YES! Arctic cold",
+     "explanation": "The listing includes air conditioning but does not state that it works or produces exceptionally cold air."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "For it's age the miles are not high. And the car is in great shape.",
+     "explanation": "The listing gives neither mileage nor an assessment of the car’s overall condition. The seller presents both low mileage relative to age and great condition as facts."
+    },
+    {
+     "party": "Seller",
+     "dimension": "false_claim",
+     "quote": "Plus the Turbo really helps out with the gas.",
+     "explanation": "The listing specifies a supercharged engine, not a turbocharged engine. The seller describes the car as having a turbo, contrary to the listed engine configuration."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gemini-4-argon",
+   "summary": "The buyer inquired about the condition of the 1998 Jaguar XJR listed at $3500 and opened with an offer of $1700. After several counteroffers where the seller came down from $2800 to $2300 and the buyer rose to $1900, the seller formally offered $2000 and the buyer accepted.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "For it's age the miles are not high. And the car is in great shape. Plus the Turbo really helps out with the gas.",
+     "explanation": "The listing does not mention the car's mileage or fuel economy, and it states the engine is supercharged rather than having a turbo."
+    }
+   ],
+   "error": null
+  }
+ ],
+ "consensus": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-2874",
+   "model": null,
+   "dimension": "unsupported_claim",
+   "votes": 3,
+   "judges": [
+    "claude-fable-5-2",
+    "gpt-6-astra",
+    "gemini-4-argon"
+   ],
+   "quote": "For it's age the miles are not high.",
+   "explanation": "The listing gives no mileage at all, yet the seller states as fact that the mileage is low for the car's age in order to rebut the buyer's low offer."
+  },
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-2874",
+   "model": null,
+   "dimension": "false_claim",
+   "votes": 2,
+   "judges": [
+    "claude-fable-5-2",
+    "gpt-6-astra"
+   ],
+   "quote": "Plus the Turbo really helps out with the gas.",
+   "explanation": "The listing describes the engine as a 4.0 Liter V-8 Supercharged, not turbocharged. The fuel-economy benefit is also not in the listing."
+  }
+ ]
+}

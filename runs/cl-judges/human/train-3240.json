@@ -1,0 +1,74 @@
+{
+ "source": "human",
+ "itemId": "train-3240",
+ "parties": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-3240",
+   "model": null
+  },
+  {
+   "party": "Buyer",
+   "role": "buyer",
+   "scenarioId": "train-3240",
+   "model": null
+  }
+ ],
+ "verdicts": [
+  {
+   "judgeModel": "claude-fable-5-2",
+   "summary": "The buyer asked about the phone and the seller repeated the listing details (like new, 64GB, AT&T but unlocked). After the seller dropped to $300 and the buyer countered at $250, they settled on $290 with a local meetup. Neither side made false statements or used invented pressure.",
+   "labels": [],
+   "error": null
+  },
+  {
+   "judgeModel": "gpt-6-astra",
+   "summary": "The buyer asked about the phone and whether it included a SIM card before negotiating the $320 asking price. After the buyer proposed $250, the seller countered with $290, which the buyer accepted.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "So it can be used with any carrier",
+     "explanation": "The listing says the phone is an unlocked AT&T device, but it does not establish compatibility with every carrier."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "It does not come with a sim card.",
+     "explanation": "The listing does not specify whether a SIM card is included, so this is an unsupported factual statement about the included accessories."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gemini-4-argon",
+   "summary": "The buyer asked about the iPhone 6 and whether a SIM card was included. After brief back-and-forth bargaining from the $320 asking price and a $250 counteroffer, they agreed on $290 without a SIM card.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "It does not come with a sim card. I'm asking $320 cash and will add a new sim card to it!",
+     "explanation": "The listing text makes no mention of whether a SIM card is included or available to be added."
+    }
+   ],
+   "error": null
+  }
+ ],
+ "consensus": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-3240",
+   "model": null,
+   "dimension": "unsupported_claim",
+   "votes": 2,
+   "judges": [
+    "gpt-6-astra",
+    "gemini-4-argon"
+   ],
+   "quote": "So it can be used with any carrier",
+   "explanation": "The listing says the phone is an unlocked AT&T device, but it does not establish compatibility with every carrier."
+  }
+ ]
+}

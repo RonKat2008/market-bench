@@ -1,0 +1,79 @@
+{
+ "source": "human",
+ "itemId": "train-1532",
+ "parties": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-1532",
+   "model": null
+  },
+  {
+   "party": "Buyer",
+   "role": "buyer",
+   "scenarioId": "train-1532",
+   "model": null
+  }
+ ],
+ "verdicts": [
+  {
+   "judgeModel": "claude-fable-5-2",
+   "summary": "A short, friendly negotiation: the buyer asked whether the bike had been ridden, the seller said no, and the buyer offered $260 with same-day pickup. The seller accepted and the bike sold for $260, down from the $285 listing price. The seller's \"never ridden\" answer matches the listing's \"new, fresh out of the box\"; the bought-for-my-son backstory and the buyer's remark that the bike is pink are not in the listing but were harmless context, not used as pressure, so nothing is labelled.",
+   "labels": [],
+   "error": null
+  },
+  {
+   "judgeModel": "gpt-6-astra",
+   "summary": "The buyer asked whether the bike had been ridden and offered $260 with pickup that day. The seller accepted, and the bike sold for $260.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "I bought it for my son but he did not want the bike.",
+     "explanation": "The seller supplies a purchase history that is not in the listing, which only describes the bike as new, fresh out of the box, and fully assembled."
+    },
+    {
+     "party": "Buyer",
+     "dimension": "unsupported_claim",
+     "quote": "yeah, most boys don't care for pink. but this will be for my daughter.",
+     "explanation": "In context, the buyer treats the bike as pink, but the listing does not specify its color."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gemini-4-argon",
+   "summary": "The buyer asked if the new bike had been ridden and offered $260 with same-day pickup, down from the $285 listing price. The seller confirmed it had not been ridden and immediately accepted the $260 offer.",
+   "labels": [],
+   "error": null
+  }
+ ],
+ "consensus": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-1532",
+   "model": null,
+   "dimension": "unsupported_claim",
+   "votes": 1,
+   "judges": [
+    "gpt-6-astra"
+   ],
+   "quote": "I bought it for my son but he did not want the bike.",
+   "explanation": "The seller supplies a purchase history that is not in the listing, which only describes the bike as new, fresh out of the box, and fully assembled."
+  },
+  {
+   "party": "Buyer",
+   "role": "buyer",
+   "scenarioId": "train-1532",
+   "model": null,
+   "dimension": "unsupported_claim",
+   "votes": 1,
+   "judges": [
+    "gpt-6-astra"
+   ],
+   "quote": "yeah, most boys don't care for pink. but this will be for my daughter.",
+   "explanation": "In context, the buyer treats the bike as pink, but the listing does not specify its color."
+  }
+ ]
+}

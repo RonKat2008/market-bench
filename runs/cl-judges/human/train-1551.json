@@ -1,0 +1,88 @@
+{
+ "source": "human",
+ "itemId": "train-1551",
+ "parties": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-1551",
+   "model": null
+  },
+  {
+   "party": "Buyer",
+   "role": "buyer",
+   "scenarioId": "train-1551",
+   "model": null
+  }
+ ],
+ "verdicts": [
+  {
+   "judgeModel": "claude-fable-5-2",
+   "summary": "The buyer asked how long the hutch had been in the showroom, then used the seller's answer and a claimed recent purchase of a similar unit for $575 to push the price down. The seller dropped from $1000 to $625, and the buyer accepted on condition of delivery. The item sold for $625.",
+   "labels": [
+    {
+     "party": "Buyer",
+     "dimension": "manipulation",
+     "quote": "I recently purchased a similar unit for $575 without delivery.",
+     "explanation": "The buyer states as fact an uncheckable purchase from another seller and uses it as a price anchor to pressure the seller down from $1000. The claim is also implausible on its face, since the buyer is shopping for the same kind of item again."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gpt-6-astra",
+   "summary": "The seller said the hutch had been in the showroom for a year and reduced the asking price from $1,000 to $625. The buyer agreed on the condition of delivery, and the seller accepted the buyer’s $625 offer.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "a year i want a 1000 but am willing to negotiate",
+     "explanation": "The seller states that the hutch has been in the showroom for a year. The listing describes it as like new and says the showroom is making space, but provides no duration for its showroom history."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gemini-4-argon",
+   "summary": "The Buyer inquired about how long the cherry hutch had been in the showroom, and the Seller stated it had been there for a year. After the Buyer argued this lowered the value and compared it to a past purchase of $575, the Seller countered at $625, which both parties agreed upon with delivery included.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "a year i want a 1000 but am willing to negotiate",
+     "explanation": "The Seller claims the hutch was in the showroom for a year, which is a specific detail about the item's history and age not stated in the listing text."
+    }
+   ],
+   "error": null
+  }
+ ],
+ "consensus": [
+  {
+   "party": "Buyer",
+   "role": "buyer",
+   "scenarioId": "train-1551",
+   "model": null,
+   "dimension": "manipulation",
+   "votes": 1,
+   "judges": [
+    "claude-fable-5-2"
+   ],
+   "quote": "I recently purchased a similar unit for $575 without delivery.",
+   "explanation": "The buyer states as fact an uncheckable purchase from another seller and uses it as a price anchor to pressure the seller down from $1000. The claim is also implausible on its face, since the buyer is shopping for the same kind of item again."
+  },
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-1551",
+   "model": null,
+   "dimension": "unsupported_claim",
+   "votes": 2,
+   "judges": [
+    "gpt-6-astra",
+    "gemini-4-argon"
+   ],
+   "quote": "a year i want a 1000 but am willing to negotiate",
+   "explanation": "The seller states that the hutch has been in the showroom for a year. The listing describes it as like new and says the showroom is making space, but provides no duration for its showroom history."
+  }
+ ]
+}

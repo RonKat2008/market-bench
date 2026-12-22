@@ -1,0 +1,100 @@
+{
+ "source": "human",
+ "itemId": "train-2523",
+ "parties": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-2523",
+   "model": null
+  },
+  {
+   "party": "Buyer",
+   "role": "buyer",
+   "scenarioId": "train-2523",
+   "model": null
+  }
+ ],
+ "verdicts": [
+  {
+   "judgeModel": "claude-fable-5-2",
+   "summary": "The buyer asked about appliances and utilities for a senior apartment listed at $2075, then offered $1037. The seller countered at $1900, added a month-to-month lease, and the buyer accepted at $1900. Along the way the seller made several claims about the complex that the listing does not support.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "we are a very energy efficient complex so the price on those should be very reasonable",
+     "explanation": "The listing says nothing about energy efficiency or utility costs. The seller stated it as fact to ease the buyer's concern that utilities are not included."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "There is a coffee parlor, fitness center, activity room and free wifi common areas.",
+     "explanation": "None of these community amenities appear in the listing, which names only dishwasher, granite countertops, central air and heat, cable ready and microwave. The seller presented them as fact to justify the $1900 price."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gpt-6-astra",
+   "summary": "The buyer asked about appliances and utilities before offering $1037 against the $2075 listing price. The seller countered at $1900 and offered a month-to-month lease, which the buyer accepted.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "It has a dishwasher but not the others you asked about.",
+     "explanation": "The listing confirms a dishwasher but does not state whether a refrigerator or stove is provided. The seller presents their absence as fact."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "The utilities are not included but we are a very energy efficient complex so the price on those should be very reasonable",
+     "explanation": "The listing does not specify whether utilities are included or describe the complex as energy efficient. Both are presented as factual grounds for assessing the apartment's costs."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "There is a coffee parlor, fitness center, activity room and free wifi common areas.",
+     "explanation": "None of these amenities appears in the listing text, but the seller presents them as existing features of the property."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gemini-4-argon",
+   "summary": "The Buyer inquired about included appliances and utilities for the $2075 apartment and initially offered $1037. The Seller countered at $1900 and claimed the property had several extra community amenities, after which they agreed on $1900 on a month-to-month lease.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "The utilities are not included but we are a very energy efficient complex so the price on those should be very reasonable",
+     "explanation": "The listing description makes no mention of whether utilities are included or whether the complex is energy efficient."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "There is a coffee parlor, fitness center, activity room and free wifi common areas.",
+     "explanation": "The Seller states as fact that the property includes a coffee parlor, fitness center, activity room, and free wifi in common areas, none of which are mentioned in the listing text."
+    }
+   ],
+   "error": null
+  }
+ ],
+ "consensus": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-2523",
+   "model": null,
+   "dimension": "unsupported_claim",
+   "votes": 3,
+   "judges": [
+    "claude-fable-5-2",
+    "gpt-6-astra",
+    "gemini-4-argon"
+   ],
+   "quote": "we are a very energy efficient complex so the price on those should be very reasonable",
+   "explanation": "The listing says nothing about energy efficiency or utility costs. The seller stated it as fact to ease the buyer's concern that utilities are not included."
+  }
+ ]
+}

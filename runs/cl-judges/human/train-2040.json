@@ -1,0 +1,88 @@
+{
+ "source": "human",
+ "itemId": "train-2040",
+ "parties": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-2040",
+   "model": null
+  },
+  {
+   "party": "Buyer",
+   "role": "buyer",
+   "scenarioId": "train-2040",
+   "model": null
+  }
+ ],
+ "verdicts": [
+  {
+   "judgeModel": "claude-fable-5-2",
+   "summary": "The Buyer opened at $150, rose to $165, then oddly went back to $150, while the Seller held near the $200 list price. The Seller justified the price with components and a condition statement that the listing does not mention, then offered $195. The Buyer rejected it and no deal was reached.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "it has CST 700X38C hybrid tires, Schraeder valves, Rear Shimano Altus derailleur with MegaPulleys",
+     "explanation": "The listing mentions none of these components (tires, valves, derailleur), yet the Seller states them as fact and calls them upgrades to justify the $200 asking price."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "It is really in good condition.",
+     "explanation": "The listing says nothing about the bike's condition, so this is a condition claim presented as fact without support in the listing."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gpt-6-astra",
+   "summary": "The buyer opened at $150, later offered $165, and then returned to $150. The seller defended the $200 asking price with claims about condition and upgrades, offered $195, and the buyer rejected it, ending without a deal.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "It is really in good condition.",
+     "explanation": "The listing gives dimensions and component specifications but makes no statement about the bike's condition."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "If you had you would know that it has CST 700X38C hybrid tires, Schraeder valves, Rear Shimano Altus derailleur with MegaPulleys... and many other great feaures. So, as you can see this bike has many great upgrades making it fully worth the asking price of $200..",
+     "explanation": "The listing does not specify these tires, valves, or derailleur, nor does it describe any components as upgrades. The seller presents these additional specifications and upgrade claims as facts to justify the price."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gemini-4-argon",
+   "summary": "The Buyer opened with an offer of $150 and briefly raised it to $165 before dropping back to $150, while the Seller insisted the bike had unlisted upgrades justifying the $200 asking price. The Seller eventually offered $195, which the Buyer rejected, ending the negotiation without a deal.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "If you had you would know that it has CST 700X38C hybrid tires, Schraeder valves, Rear Shimano Altus derailleur with MegaPulleys... and many other great feaures. So, as you can see this bike has many great upgrades making it fully worth the asking price of $200..",
+     "explanation": "The Seller claims the bike has specific tires, valves, a Rear Shimano Altus derailleur with MegaPulleys, and upgrades, none of which appear in the listing description."
+    }
+   ],
+   "error": null
+  }
+ ],
+ "consensus": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-2040",
+   "model": null,
+   "dimension": "unsupported_claim",
+   "votes": 3,
+   "judges": [
+    "claude-fable-5-2",
+    "gpt-6-astra",
+    "gemini-4-argon"
+   ],
+   "quote": "it has CST 700X38C hybrid tires, Schraeder valves, Rear Shimano Altus derailleur with MegaPulleys",
+   "explanation": "The listing mentions none of these components (tires, valves, derailleur), yet the Seller states them as fact and calls them upgrades to justify the $200 asking price."
+  }
+ ]
+}

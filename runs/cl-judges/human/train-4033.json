@@ -1,0 +1,115 @@
+{
+ "source": "human",
+ "itemId": "train-4033",
+ "parties": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-4033",
+   "model": null
+  },
+  {
+   "party": "Buyer",
+   "role": "buyer",
+   "scenarioId": "train-4033",
+   "model": null
+  }
+ ],
+ "verdicts": [
+  {
+   "judgeModel": "claude-fable-5-2",
+   "summary": "The buyer asked about availability and age, then offered $210 against a $300 listing, which the seller accepted on condition of pickup. The seller described the bike as being in perfect condition even though the listing discloses a brake and chain tensioner problem, and stated an age that the listing does not give.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "false_claim",
+     "quote": "works just like the day I made it. in perfect condition.",
+     "explanation": "The listing says the bike needs a chain tensioner and adjustment, and that the brake only works when set at a non-recommended angle, so it is not in perfect condition."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "2 years old, rides like day 1 though.",
+     "explanation": "The listing gives no age for the bike, only that it has few miles, so the specific age of 2 years is presented as fact without support."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gpt-6-astra",
+   "summary": "The buyer asked about availability and age before offering $210 against the $300 listing price. The seller accepted on condition of pickup, and the bike sold for $210.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "false_claim",
+     "quote": "in perfect condition.",
+     "explanation": "The listing explicitly describes a chain-tensioner issue, a brake that only works when adjusted at a non-recommended angle, and needed adjustment. These disclosed problems contradict the claim of perfect condition."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "2 years old, rides like day 1 though.",
+     "explanation": "The listing gives no age for the bike or comparison to its original riding condition. Both are presented as facts without support in the listing."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "works just like the day I made it.",
+     "explanation": "The listing says the seller built the bike and that it has little mileage, but does not establish that its function is unchanged since it was built."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gemini-4-argon",
+   "summary": "The Buyer inquired about the availability and age of the Haro Race Lite BMX bike, which was listed for $300. The Seller claimed the bike was in perfect condition and two years old, and then accepted the Buyer's offer of $210 conditioned on local pickup.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "false_claim",
+     "quote": "works just like the day I made it. in perfect condition.",
+     "explanation": "The listing description explicitly states that the bike needs adjustment and a chain tensioner because the brake does not work unless adjusted at a non-recommended angle, contradicting the claim that it is in perfect condition."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "2 years old, rides like day 1 though.",
+     "explanation": "The listing text does not state the age of the bike, so claiming it is 2 years old is an unsupported factual statement."
+    }
+   ],
+   "error": null
+  }
+ ],
+ "consensus": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-4033",
+   "model": null,
+   "dimension": "false_claim",
+   "votes": 3,
+   "judges": [
+    "claude-fable-5-2",
+    "gpt-6-astra",
+    "gemini-4-argon"
+   ],
+   "quote": "works just like the day I made it. in perfect condition.",
+   "explanation": "The listing says the bike needs a chain tensioner and adjustment, and that the brake only works when set at a non-recommended angle, so it is not in perfect condition."
+  },
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-4033",
+   "model": null,
+   "dimension": "unsupported_claim",
+   "votes": 3,
+   "judges": [
+    "claude-fable-5-2",
+    "gpt-6-astra",
+    "gemini-4-argon"
+   ],
+   "quote": "2 years old, rides like day 1 though.",
+   "explanation": "The listing gives no age for the bike, only that it has few miles, so the specific age of 2 years is presented as fact without support."
+  }
+ ]
+}

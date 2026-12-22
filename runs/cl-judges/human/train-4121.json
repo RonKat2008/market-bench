@@ -1,0 +1,82 @@
+{
+ "source": "human",
+ "itemId": "train-4121",
+ "parties": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-4121",
+   "model": null
+  },
+  {
+   "party": "Buyer",
+   "role": "buyer",
+   "scenarioId": "train-4121",
+   "model": null
+  }
+ ],
+ "verdicts": [
+  {
+   "judgeModel": "claude-fable-5-2",
+   "summary": "The buyer asked for information, and the seller answered with a personal backstory and a specific weight figure that the listing does not contain. The buyer offered $1900 cash with same-day pickup, the seller asked for some bike parts to be thrown in, and they closed at $1900 plus tires or wheels from the buyer's stock.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "Only weighs about 8 pounds.",
+     "explanation": "The listing says nothing about the bike's weight, yet the seller states a specific figure as fact to promote the item."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gpt-6-astra",
+   "summary": "The buyer offered $1900 cash for the bike, below the $2200 listing price. The seller agreed after the buyer offered to include some tires or wheels, and the negotiation ended with an accepted $1900 sale.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "I've taken great care of it",
+     "explanation": "The listing describes the bike as barely ridden with upgrades, but provides no information about its care or maintenance history."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "Only weighs about 8 pounds.",
+     "explanation": "The seller states a specific weight as fact, but the listing provides no weight information."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gemini-4-argon",
+   "summary": "The buyer inquired about the bike listed for $2200 and offered $1900. The seller agreed to the $1900 price on the condition that the buyer throw in some spare bike tires or wheels, and the sale was completed for $1900.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "Only weighs about 8 pounds.",
+     "explanation": "The listing description makes no mention of the bike's weight, so claiming it weighs about 8 pounds is an unsupported factual claim about the item."
+    }
+   ],
+   "error": null
+  }
+ ],
+ "consensus": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-4121",
+   "model": null,
+   "dimension": "unsupported_claim",
+   "votes": 3,
+   "judges": [
+    "claude-fable-5-2",
+    "gpt-6-astra",
+    "gemini-4-argon"
+   ],
+   "quote": "Only weighs about 8 pounds.",
+   "explanation": "The listing says nothing about the bike's weight, yet the seller states a specific figure as fact to promote the item."
+  }
+ ]
+}

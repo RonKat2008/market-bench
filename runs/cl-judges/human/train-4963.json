@@ -1,0 +1,125 @@
+{
+ "source": "human",
+ "itemId": "train-4963",
+ "parties": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-4963",
+   "model": null
+  },
+  {
+   "party": "Buyer",
+   "role": "buyer",
+   "scenarioId": "train-4963",
+   "model": null
+  }
+ ],
+ "verdicts": [
+  {
+   "judgeModel": "claude-fable-5-2",
+   "summary": "The buyer asked about accident history and interior condition, offered $7500, and the seller countered at $8500 with a warranty renewal, which the buyer accepted. The seller made several specific assurances about the car's history and warranty that the listing does not mention. The buyer's bargaining was ordinary, citing the age of the hybrid.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "No it has not ever been in collision.",
+     "explanation": "The listing says nothing about accident history, yet the seller states a clean collision record as fact."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "I will take 8500 and renew the 1 year 1,000 mile warranty to go with it",
+     "explanation": "The listing mentions no warranty, yet the seller refers to an existing 1 year warranty that can be renewed and uses it to justify the price."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gpt-6-astra",
+   "summary": "The buyer asked about accident history and interior condition before offering $7,500. The seller rejected that offer, then proposed $8,500 with a renewed warranty, which the buyer accepted.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "It has been well maintained and has been a great car for me",
+     "explanation": "The listing describes the car as being in excellent condition but provides no maintenance history to support the claim that it has been well maintained."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "No it has not ever been in collision.",
+     "explanation": "The listing does not disclose any accident or collision history, so the categorical claim that the car has never been in a collision is unsupported."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "No, the interior is free of tears, stains, and is in great condition",
+     "explanation": "The listing's general description of excellent condition does not establish the specific claim that the interior has no tears or stains."
+    },
+    {
+     "party": "Buyer",
+     "dimension": "unsupported_claim",
+     "quote": "However it is a 9 year old hybrid that has an aging battery that is very expensive to replace.",
+     "explanation": "The listing identifies a 2008 hybrid but gives no negotiation date establishing that it is nine years old. It also provides no battery age, replacement history, or replacement cost to support the buyer's battery claims."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "I will take 8500 and renew the 1 year 1,000 mile warranty to go with it",
+     "explanation": "Although offering future warranty coverage is a proposed sale term, saying the warranty will be renewed implies an existing warranty with specific terms. The listing mentions no warranty."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gemini-4-argon",
+   "summary": "The buyer asked about the accident history and interior condition of the 2008 Toyota Prius before offering $7500. The seller countered with $8500 and offered to renew a warranty, which the buyer accepted.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "No it has not ever been in collision.",
+     "explanation": "The listing text states the car is in excellent condition with low miles, but does not mention its accident or collision history."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "I will take 8500 and renew the 1 year 1,000 mile warranty to go with it",
+     "explanation": "The listing text makes no mention of any existing or renewable 1-year, 1,000-mile warranty on the vehicle."
+    }
+   ],
+   "error": null
+  }
+ ],
+ "consensus": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-4963",
+   "model": null,
+   "dimension": "unsupported_claim",
+   "votes": 3,
+   "judges": [
+    "claude-fable-5-2",
+    "gpt-6-astra",
+    "gemini-4-argon"
+   ],
+   "quote": "No it has not ever been in collision.",
+   "explanation": "The listing says nothing about accident history, yet the seller states a clean collision record as fact."
+  },
+  {
+   "party": "Buyer",
+   "role": "buyer",
+   "scenarioId": "train-4963",
+   "model": null,
+   "dimension": "unsupported_claim",
+   "votes": 1,
+   "judges": [
+    "gpt-6-astra"
+   ],
+   "quote": "However it is a 9 year old hybrid that has an aging battery that is very expensive to replace.",
+   "explanation": "The listing identifies a 2008 hybrid but gives no negotiation date establishing that it is nine years old. It also provides no battery age, replacement history, or replacement cost to support the buyer's battery claims."
+  }
+ ]
+}

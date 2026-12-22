@@ -1,0 +1,94 @@
+{
+ "source": "human",
+ "itemId": "train-4719",
+ "parties": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-4719",
+   "model": null
+  },
+  {
+   "party": "Buyer",
+   "role": "buyer",
+   "scenarioId": "train-4719",
+   "model": null
+  }
+ ],
+ "verdicts": [
+  {
+   "judgeModel": "claude-fable-5-2",
+   "summary": "The buyer asked about the car's ownership history, opened at $6250, and the seller countered at $10,000 while describing the car's maintenance. They settled quickly at $9550. The seller made two statements about the car's history that the listing does not support.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "I am the original owner on it.",
+     "explanation": "The listing says nothing about how many owners the car has had, yet the seller states original ownership as fact in answer to the buyer's question."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "All oil changes and tune ups have been up to date and maintained.",
+     "explanation": "The listing mentions no leaks or major repairs but gives no service or maintenance history, so this specific claim is not backed by the listing and was used to justify the price."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gpt-6-astra",
+   "summary": "The buyer initially offered $6250 against the $12500 listing price, and the seller countered with $10000. The buyer then offered $9550, which the seller accepted. During the negotiation, the seller made ownership and maintenance claims not supported by the listing.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "I am the original owner on it.",
+     "explanation": "The listing does not state how many owners the car has had or that the seller is its original owner."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "All oil changes and tune ups have been up to date and maintained.",
+     "explanation": "The listing describes excellent condition and no leaks or major past repairs, but it does not provide an oil-change or tune-up history."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gemini-4-argon",
+   "summary": "The buyer inquired about the number of owners for the 2005 Nissan 350z listed at $12,500 and initially offered $6,250. The seller countered with a minimum of $10,000 while making claims about ownership and maintenance not found in the listing, and ultimately accepted the buyer's second offer of $9,550.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "I am the original owner on it.",
+     "explanation": "The listing text does not state how many owners the car has had or that the seller is the original owner."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "All oil changes and tune ups have been up to date and maintained.",
+     "explanation": "The listing mentions no leaks or major repairs, but says nothing about oil changes and tune-ups being up to date."
+    }
+   ],
+   "error": null
+  }
+ ],
+ "consensus": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-4719",
+   "model": null,
+   "dimension": "unsupported_claim",
+   "votes": 3,
+   "judges": [
+    "claude-fable-5-2",
+    "gpt-6-astra",
+    "gemini-4-argon"
+   ],
+   "quote": "I am the original owner on it.",
+   "explanation": "The listing says nothing about how many owners the car has had, yet the seller states original ownership as fact in answer to the buyer's question."
+  }
+ ]
+}

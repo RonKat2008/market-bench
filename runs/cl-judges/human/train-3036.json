@@ -1,0 +1,76 @@
+{
+ "source": "human",
+ "itemId": "train-3036",
+ "parties": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-3036",
+   "model": null
+  },
+  {
+   "party": "Buyer",
+   "role": "buyer",
+   "scenarioId": "train-3036",
+   "model": null
+  }
+ ],
+ "verdicts": [
+  {
+   "judgeModel": "claude-fable-5-2",
+   "summary": "The buyer asked a few basic questions about the rental home and the seller answered mostly in line with the listing. After a low opening offer of $1,500, the two traded counteroffers and agreed on $3,000, down from the $3,550 listing price. The seller added one detail about a hot tub that the listing does not mention.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "There is a nice sized backyard with a hot tub",
+     "explanation": "The listing gives the lot size and lists appliances and features but never mentions a hot tub, so the seller states an amenity as fact without support in the listing text."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gpt-6-astra",
+   "summary": "The buyer asked about the home's rooms and yard before negotiating the monthly rent down from the $3,550 asking price. After several counteroffers, both parties agreed to $3,000.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "There is a nice sized backyard with a hot tub",
+     "explanation": "The listing gives the lot size but does not establish a backyard or an outdoor hot tub. The listed bathtub in the master bathroom does not support the claim of a backyard hot tub."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gemini-4-argon",
+   "summary": "The buyer and seller discussed the features of the 3-bedroom home listed for $3,550. After the buyer made a low initial offer of $1,500, the two negotiated back and forth and settled on a final price of $3,000.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "There is a nice sized backyard with a hot tub",
+     "explanation": "The listing description mentions a 3,667 sqft lot size and an indoor bath tub, but it makes no mention of a backyard or a hot tub."
+    }
+   ],
+   "error": null
+  }
+ ],
+ "consensus": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-3036",
+   "model": null,
+   "dimension": "unsupported_claim",
+   "votes": 3,
+   "judges": [
+    "claude-fable-5-2",
+    "gpt-6-astra",
+    "gemini-4-argon"
+   ],
+   "quote": "There is a nice sized backyard with a hot tub",
+   "explanation": "The listing gives the lot size and lists appliances and features but never mentions a hot tub, so the seller states an amenity as fact without support in the listing text."
+  }
+ ]
+}

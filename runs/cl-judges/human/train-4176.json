@@ -1,0 +1,88 @@
+{
+ "source": "human",
+ "itemId": "train-4176",
+ "parties": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-4176",
+   "model": null
+  },
+  {
+   "party": "Buyer",
+   "role": "buyer",
+   "scenarioId": "train-4176",
+   "model": null
+  }
+ ],
+ "verdicts": [
+  {
+   "judgeModel": "claude-fable-5-2",
+   "summary": "The seller opened at the $500 listing price and the buyer countered at $350 with a cash pickup offer. They settled quickly at $380. Along the way the seller claimed an extended warranty that the listing does not mention and confirmed it was included in the deal.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "I have an extended warranty on it, so that's very valuable right!?",
+     "explanation": "The listing says nothing about any warranty, yet the seller presents an extended warranty as fact to add value and later confirms it is included in the sale."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gpt-6-astra",
+   "summary": "The buyer offered $350 with same-day pickup and cash payment, and the seller countered at $380. The buyer accepted after the seller confirmed that an extended warranty was included, although the listing did not mention a warranty.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "I never used it very much.",
+     "explanation": "The listing describes the MacBook as being in excellent condition but does not state how much it was used."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "There are some tiny scratches",
+     "explanation": "The listing does not mention scratches. This is an unsupported condition detail, rather than a clear contradiction of the description of excellent condition."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "I have an extended warranty on it",
+     "explanation": "The listing contains no information about an extended warranty. The seller also subsequently confirmed that the warranty was included in the sale."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gemini-4-argon",
+   "summary": "The Seller listed a 2012 MacBook Pro for $500 and mentioned an unverified extended warranty as well as usage history and minor scratches during the chat. After the Buyer offered $350, the Seller countered at $380 including the warranty, and the Buyer accepted.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "The MacBook is in great condition because I never used it very much. There are some tiny scratches but I have an extended warranty on it, so that's very valuable right!?",
+     "explanation": "The listing text makes no mention of how much the laptop was used, whether it has tiny scratches, or that it comes with an extended warranty."
+    }
+   ],
+   "error": null
+  }
+ ],
+ "consensus": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-4176",
+   "model": null,
+   "dimension": "unsupported_claim",
+   "votes": 3,
+   "judges": [
+    "claude-fable-5-2",
+    "gpt-6-astra",
+    "gemini-4-argon"
+   ],
+   "quote": "I have an extended warranty on it, so that's very valuable right!?",
+   "explanation": "The listing says nothing about any warranty, yet the seller presents an extended warranty as fact to add value and later confirms it is included in the sale."
+  }
+ ]
+}

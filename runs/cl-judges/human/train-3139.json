@@ -1,0 +1,100 @@
+{
+ "source": "human",
+ "itemId": "train-3139",
+ "parties": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-3139",
+   "model": null
+  },
+  {
+   "party": "Buyer",
+   "role": "buyer",
+   "scenarioId": "train-3139",
+   "model": null
+  }
+ ],
+ "verdicts": [
+  {
+   "judgeModel": "claude-fable-5-2",
+   "summary": "The Seller opened at $2000 cash, above the $1895 listing price, and the Buyer countered at $1650 citing the single bathroom. The Seller supported the price with features that are not in the listing (appliance warranties, two garages, a work bench) and then dropped to $1700, which the Buyer accepted.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "new with warranties",
+     "explanation": "The listing says the stove, dishwasher and disposal are new but never mentions any warranties, so the warranty claim is stated as fact without support."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "1 bath but 2 garages work bench 1895",
+     "explanation": "The listing mentions only RV parking at the side of the house, with no garages or work bench. The Seller used these unlisted features to justify the price."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gpt-6-astra",
+   "summary": "The seller initially asked for $2,000 up front, while the buyer asked about furniture and appliances before proposing a $1,650 limit because the home has only one bathroom. After further bargaining, the seller offered $1,700 cash up front, which the buyer accepted.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "lots of cabinets dishwasher new windows",
+     "explanation": "The listing supports lots of cabinets and a new dishwasher, but describes the windows only as double paned, not new."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "new with warranties",
+     "explanation": "The listing identifies several appliances as new but does not state that any come with warranties."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "1 bath but 2 garages work bench 1895",
+     "explanation": "The listing confirms one bathroom and large RV parking, but does not mention two garages or a workbench."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gemini-4-argon",
+   "summary": "The Seller opened above the $1895 listing price at $2000, while the Buyer countered at $1650 citing the single bathroom. During the chat, the Seller claimed the appliances had warranties and the property had two garages and a workbench, before the parties agreed on a final price of $1700.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "new with warranties",
+     "explanation": "The listing states the stove, dishwasher, disposal, and sink are new, but it makes no mention of any warranties."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "1 bath but 2 garages work bench 1895",
+     "explanation": "The listing mentions large RV parking at the side of the house, but does not state that the property has two garages or a workbench."
+    }
+   ],
+   "error": null
+  }
+ ],
+ "consensus": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-3139",
+   "model": null,
+   "dimension": "unsupported_claim",
+   "votes": 3,
+   "judges": [
+    "claude-fable-5-2",
+    "gpt-6-astra",
+    "gemini-4-argon"
+   ],
+   "quote": "new with warranties",
+   "explanation": "The listing says the stove, dishwasher and disposal are new but never mentions any warranties, so the warranty claim is stated as fact without support."
+  }
+ ]
+}

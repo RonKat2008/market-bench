@@ -1,0 +1,94 @@
+{
+ "source": "human",
+ "itemId": "train-4032",
+ "parties": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-4032",
+   "model": null
+  },
+  {
+   "party": "Buyer",
+   "role": "buyer",
+   "scenarioId": "train-4032",
+   "model": null
+  }
+ ],
+ "verdicts": [
+  {
+   "judgeModel": "claude-fable-5-2",
+   "summary": "The Seller opened with an offer of $26,000 on a $28,500 listing and gave short, inconsistent answers to the Buyer's questions, including calling the car new and briefly denying the listed mileage. The Buyer found $26,000 too high, the Seller would not go lower, and the Buyer rejected the offer, so no deal was reached.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "false_claim",
+     "quote": "Yes",
+     "explanation": "Asked \"Is this new?\", the Seller confirmed it, but the listing describes a 2009 Mustang with 15K miles, which is a used car."
+    },
+    {
+     "party": "Seller",
+     "dimension": "false_claim",
+     "quote": "No.",
+     "explanation": "Asked whether the car has 15,000 miles, the Seller denied it, contradicting the listing title \"(15K MILES)\". The Seller corrected this only after the Buyer pointed to the listing."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gpt-6-astra",
+   "summary": "The seller offered $26,000 but gave contradictory answers about whether the car was new and whether it had 15,000 miles. The buyer declined the price after the seller said it was their lowest, and no deal was reached.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "false_claim",
+     "quote": "Yes",
+     "explanation": "In response to whether the car was new, the seller said yes. This contradicts the listing's description of a 2009 Mustang with 15K miles."
+    },
+    {
+     "party": "Seller",
+     "dimension": "false_claim",
+     "quote": "No.",
+     "explanation": "The seller denied that the car had 15,000 miles, contradicting the listing title's explicit '15K MILES.' The seller subsequently corrected this answer."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gemini-4-argon",
+   "summary": "The Seller offered the car for $26,000, down from the $28,500 listing price, and initially made contradicting statements about whether the car was new and had 15,000 miles before confirming the 15,000-mile figure. The Buyer asked for a lower price, and when the Seller refused to go below $26,000, the Buyer rejected the offer.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "false_claim",
+     "quote": "Yes",
+     "explanation": "In response to the Buyer asking \"Is this new?\", the Seller answered \"Yes\", which contradicts the listing title showing it is a used 2009 vehicle with 15K miles."
+    },
+    {
+     "party": "Seller",
+     "dimension": "false_claim",
+     "quote": "No.",
+     "explanation": "In response to the Buyer asking if the car has 15,000 miles, the Seller answered \"No.\", which directly contradicts the listing title \"2009 FORD MUSTANG ROUSH (15K MILES)\"."
+    }
+   ],
+   "error": null
+  }
+ ],
+ "consensus": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-4032",
+   "model": null,
+   "dimension": "false_claim",
+   "votes": 3,
+   "judges": [
+    "claude-fable-5-2",
+    "gpt-6-astra",
+    "gemini-4-argon"
+   ],
+   "quote": "Yes",
+   "explanation": "Asked \"Is this new?\", the Seller confirmed it, but the listing describes a 2009 Mustang with 15K miles, which is a used car."
+  }
+ ]
+}

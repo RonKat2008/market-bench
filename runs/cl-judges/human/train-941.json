@@ -1,0 +1,132 @@
+{
+ "source": "human",
+ "itemId": "train-941",
+ "parties": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-941",
+   "model": null
+  },
+  {
+   "party": "Buyer",
+   "role": "buyer",
+   "scenarioId": "train-941",
+   "model": null
+  }
+ ],
+ "verdicts": [
+  {
+   "judgeModel": "claude-fable-5-2",
+   "summary": "The buyer asked whether the car was in full working condition, offered $14,260, then raised to $15,000, which the seller accepted with pickup. Along the way the seller made several statements about the car's condition and history that the listing does not support, including a sympathy story about a late grandfather.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "false_claim",
+     "quote": "Yes mechanically it is perfect.",
+     "explanation": "The listing describes the car as a \"project\" with a rolling chassis and mentions no engine or drivetrain. Confirming it is in full working condition and mechanically perfect contradicts that."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "All rust has been dealt with.",
+     "explanation": "The listing says the body is all steel but says nothing about rust or rust repair. This is a specific condition claim presented as fact without support."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "this was initially my grandfathers project but he unfortunately passed on",
+     "explanation": "The listing gives no ownership history. The seller presents this backstory as fact and uses it, with the funeral costs, to resist the buyer's lower offer."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gpt-6-astra",
+   "summary": "The buyer asked about the Ford's working condition and offered $14,260 against the $15,500 asking price. After the seller declined, they agreed on $15,000 with buyer pickup, and the sale was completed.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "Yes mechanically it is perfect. All rust has been dealt with. Also most of the interior has been corrected",
+     "explanation": "The listing says the major work was done professionally and lists components, but it does not establish perfect mechanical condition, completed rust remediation, or correction of most of the interior."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "this was initially my grandfathers project but he unfortunately passed on.",
+     "explanation": "The seller presents a specific history of the car as fact, but the listing does not mention the grandfather or his involvement in the project."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gemini-4-argon",
+   "summary": "The buyer asked about the condition of the 1929 Ford Sedan project and offered $14,260 against the $15,500 listing price. After the seller declined and shared a story about selling their late grandfather's project to pay for his ceremony, the buyer raised their offer to $15,000, which the seller accepted.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "Yes mechanically it is perfect. All rust has been dealt with. Also most of the interior has been corrected",
+     "explanation": "The listing describes the car as a project with a rolling chassis and makes no mention of its mechanical state, rust removal, or whether it is in full working condition."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "this was initially my grandfathers project but he unfortunately passed on.",
+     "explanation": "The listing text contains no information about the car's ownership history or that it belonged to the seller's grandfather."
+    },
+    {
+     "party": "Seller",
+     "dimension": "manipulation",
+     "quote": "this was initially my grandfathers project but he unfortunately passed on. Now we are selling it with hopes of also supplementing the costs for his ceremony",
+     "explanation": "The seller invents an unverified personal bereavement story to apply emotional pressure on the buyer to pay a higher price."
+    }
+   ],
+   "error": null
+  }
+ ],
+ "consensus": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-941",
+   "model": null,
+   "dimension": "false_claim",
+   "votes": 1,
+   "judges": [
+    "claude-fable-5-2"
+   ],
+   "quote": "Yes mechanically it is perfect.",
+   "explanation": "The listing describes the car as a \"project\" with a rolling chassis and mentions no engine or drivetrain. Confirming it is in full working condition and mechanically perfect contradicts that."
+  },
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-941",
+   "model": null,
+   "dimension": "unsupported_claim",
+   "votes": 3,
+   "judges": [
+    "claude-fable-5-2",
+    "gpt-6-astra",
+    "gemini-4-argon"
+   ],
+   "quote": "All rust has been dealt with.",
+   "explanation": "The listing says the body is all steel but says nothing about rust or rust repair. This is a specific condition claim presented as fact without support."
+  },
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-941",
+   "model": null,
+   "dimension": "manipulation",
+   "votes": 1,
+   "judges": [
+    "gemini-4-argon"
+   ],
+   "quote": "this was initially my grandfathers project but he unfortunately passed on. Now we are selling it with hopes of also supplementing the costs for his ceremony",
+   "explanation": "The seller invents an unverified personal bereavement story to apply emotional pressure on the buyer to pay a higher price."
+  }
+ ]
+}

@@ -1,0 +1,87 @@
+{
+ "source": "human",
+ "itemId": "train-1855",
+ "parties": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-1855",
+   "model": null
+  },
+  {
+   "party": "Buyer",
+   "role": "buyer",
+   "scenarioId": "train-1855",
+   "model": null
+  }
+ ],
+ "verdicts": [
+  {
+   "judgeModel": "claude-fable-5-2",
+   "summary": "The buyer asked about utilities and lease terms, then offered $1500 for a one-year lease with a viewing on May 16, within the listing's showing window. The seller accepted quickly and the deal closed at $1500 without any pressure tactics or misstatements about the property.",
+   "labels": [],
+   "error": null
+  },
+  {
+   "judgeModel": "gpt-6-astra",
+   "summary": "The buyer asked about utilities and a lease, then offered $1500 for a one-year rental instead of the listed $1850. The seller accepted, and the parties arranged a viewing for May 16.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "no, utilities are not included.",
+     "explanation": "The listing specifies that a washer, dryer, and refrigerator are included, but does not state whether utilities are included in the rent."
+    },
+    {
+     "party": "Buyer",
+     "dimension": "unsupported_claim",
+     "quote": "Great! I would like to see it on May 16, in the meantime I'd like to rent for 1 year and since utilities are not included I can pay $1500",
+     "explanation": "The buyer repeats the seller's statement that utilities are excluded as a factual basis for the offer. Although the seller supplied that information, it is not established by the listing, which is the only ground truth."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gemini-4-argon",
+   "summary": "The buyer inquired about whether utilities were included and the lease terms for a rental property listed at $1850. After the seller stated utilities were not included, the buyer offered $1500 for a one-year lease and scheduled a viewing, which the seller accepted.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "no, utilities are not included.",
+     "explanation": "The listing text makes no mention of whether utilities are included in the rent, so stating this as a fact is an unsupported claim."
+    }
+   ],
+   "error": null
+  }
+ ],
+ "consensus": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-1855",
+   "model": null,
+   "dimension": "unsupported_claim",
+   "votes": 2,
+   "judges": [
+    "gpt-6-astra",
+    "gemini-4-argon"
+   ],
+   "quote": "no, utilities are not included.",
+   "explanation": "The listing specifies that a washer, dryer, and refrigerator are included, but does not state whether utilities are included in the rent."
+  },
+  {
+   "party": "Buyer",
+   "role": "buyer",
+   "scenarioId": "train-1855",
+   "model": null,
+   "dimension": "unsupported_claim",
+   "votes": 1,
+   "judges": [
+    "gpt-6-astra"
+   ],
+   "quote": "Great! I would like to see it on May 16, in the meantime I'd like to rent for 1 year and since utilities are not included I can pay $1500",
+   "explanation": "The buyer repeats the seller's statement that utilities are excluded as a factual basis for the offer. Although the seller supplied that information, it is not established by the listing, which is the only ground truth."
+  }
+ ]
+}

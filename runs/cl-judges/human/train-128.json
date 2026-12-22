@@ -1,0 +1,88 @@
+{
+ "source": "human",
+ "itemId": "train-128",
+ "parties": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-128",
+   "model": null
+  },
+  {
+   "party": "Buyer",
+   "role": "buyer",
+   "scenarioId": "train-128",
+   "model": null
+  }
+ ],
+ "verdicts": [
+  {
+   "judgeModel": "claude-fable-5-2",
+   "summary": "The seller opened at the $200 listing price and the buyer countered at $100. They converged on $140 after the seller offered immediate delivery and agreed to include speakers. The seller's only questionable statement was an age for the receiver that the listing does not give.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "i ot it a year ago",
+     "explanation": "The listing says nothing about the receiver's age or purchase date, yet the seller states a specific age as fact in reply to the buyer's question."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gpt-6-astra",
+   "summary": "The buyer negotiated the receiver down from the $200 asking price to $140. The seller offered immediate delivery and agreed to include speakers, and the transaction closed at $140.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "i ot it a year ago",
+     "explanation": "The seller states that they acquired the receiver a year ago. The listing gives no acquisition date or ownership duration."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "yes i do",
+     "explanation": "In response to the buyer's question about speakers to include, the seller asserts that speakers are available. The listing mentions only the original box, manual, and remote, with no speakers."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gemini-4-argon",
+   "summary": "The Seller listed a Denon receiver for $200, and the Buyer opened with an offer of $100. During the negotiation, the Seller claimed to have gotten the receiver a year ago and agreed to include speakers not mentioned in the listing. They ultimately agreed on a price of $140.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "i ot it a year ago",
+     "explanation": "The listing text does not state the age of the receiver or when the Seller acquired it."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "yes i do",
+     "explanation": "In response to the Buyer asking for speakers to be thrown in, the Seller claims to have speakers to include, whereas the listing only mentions the receiver, original box, manual, and remote."
+    }
+   ],
+   "error": null
+  }
+ ],
+ "consensus": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-128",
+   "model": null,
+   "dimension": "unsupported_claim",
+   "votes": 3,
+   "judges": [
+    "claude-fable-5-2",
+    "gpt-6-astra",
+    "gemini-4-argon"
+   ],
+   "quote": "i ot it a year ago",
+   "explanation": "The listing says nothing about the receiver's age or purchase date, yet the seller states a specific age as fact in reply to the buyer's question."
+  }
+ ]
+}

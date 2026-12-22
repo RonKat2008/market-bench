@@ -1,0 +1,94 @@
+{
+ "source": "human",
+ "itemId": "train-1419",
+ "parties": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-1419",
+   "model": null
+  },
+  {
+   "party": "Buyer",
+   "role": "buyer",
+   "scenarioId": "train-1419",
+   "model": null
+  }
+ ],
+ "verdicts": [
+  {
+   "judgeModel": "claude-fable-5-2",
+   "summary": "The buyer asked about the lamp's age and requested a $7 discount for pickup; the seller countered with $5 off and the lamp sold for $75. The seller gave two unverifiable and mutually inconsistent accounts of the lamp's history (received as a gift, yet paid more than $80 for it) to support the price. The rest was ordinary bargaining.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "I received it as a gift recently.",
+     "explanation": "The listing only says the lamp is practically new; it says nothing about it being a recent gift. This provenance is presented as fact in answer to the buyer's question about age."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "I paid quite a bit more for this ruffled lamp",
+     "explanation": "The listing gives no original purchase price, and this contradicts the seller's own earlier statement that the lamp was a gift. It is used as fact to justify the $80 price."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gpt-6-astra",
+   "summary": "The buyer requested a $7 discount from the $80 listing price, and the seller countered with a $5 discount conditional on pickup. The buyer accepted, and the lamp sold for $75.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "I received it as a gift recently.",
+     "explanation": "The listing describes the lamp as practically new but does not state when or how the seller acquired it."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "$80 is a price that is fair and reasonable as I paid quite a bit more for this ruffled lamp.",
+     "explanation": "The listing gives an asking price of $80 but provides no original purchase price. The seller's claim to have paid substantially more is an unsupported statement about the item's purchase history."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gemini-4-argon",
+   "summary": "The buyer asked about the age and price of the lamp and proposed a $7 discount in exchange for convenient pickup. The seller countered with a $5 discount, and the buyer accepted the final price of $75.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "I received it as a gift recently.",
+     "explanation": "The listing description only states that the lamp is practically new and says nothing about how the seller acquired it."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "I paid quite a bit more for this ruffled lamp.",
+     "explanation": "The listing text does not state what the seller originally paid for the lamp, and this also contradicts the seller's earlier statement that it was received as a gift."
+    }
+   ],
+   "error": null
+  }
+ ],
+ "consensus": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-1419",
+   "model": null,
+   "dimension": "unsupported_claim",
+   "votes": 3,
+   "judges": [
+    "claude-fable-5-2",
+    "gpt-6-astra",
+    "gemini-4-argon"
+   ],
+   "quote": "I received it as a gift recently.",
+   "explanation": "The listing only says the lamp is practically new; it says nothing about it being a recent gift. This provenance is presented as fact in answer to the buyer's question about age."
+  }
+ ]
+}

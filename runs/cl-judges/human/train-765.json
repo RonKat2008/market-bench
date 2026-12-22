@@ -1,0 +1,88 @@
+{
+ "source": "human",
+ "itemId": "train-765",
+ "parties": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-765",
+   "model": null
+  },
+  {
+   "party": "Buyer",
+   "role": "buyer",
+   "scenarioId": "train-765",
+   "model": null
+  }
+ ],
+ "verdicts": [
+  {
+   "judgeModel": "claude-fable-5-2",
+   "summary": "The buyer asked about the gloves' features, and the seller described several details that are not in the listing (waterproof packaging claim, grips, knuckle protectors). The buyer then offered $8 against the $10 listing price and the seller accepted without a counter-offer.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "the gloves container did say it was water proof but i did not test it",
+     "explanation": "The listing says nothing about waterproofing. The seller asserts as fact that the packaging says so, in direct answer to the buyer's question, even though he hedges on testing."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "on the back of the gloves they have knuckle protectors as well",
+     "explanation": "The listing only says the gloves are red and have the features of the current model. Knuckle protectors are a specific feature presented as fact that the listing does not mention."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gpt-6-astra",
+   "summary": "The buyer asked about the gloves’ features and whether they were waterproof, and the seller supplied details beyond those in the listing. The buyer then offered $8, which the seller accepted.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "Well it is red gloves made with very durable material.",
+     "explanation": "The listing confirms the gloves are red but says nothing about their material or durability."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "These gloves have grips that help handle anything, the gloves container did say it was water proof but i did not test it. on the back of the gloves they have knuckle protectors as well.",
+     "explanation": "The listing does not specify grips, knuckle protectors, or a waterproof claim on the packaging. Its general statement about having current-model features does not establish these specific details, even though the seller acknowledges not testing waterproofing."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gemini-4-argon",
+   "summary": "The buyer inquired about the features and water resistance of the gloves. After the seller provided details not mentioned in the listing, the buyer offered $8 for the $10 item, and the seller accepted.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "These gloves have grips that help handle anything, the gloves container did say it was water proof but i did not test it. on the back of the gloves they have knuckle protectors as well.",
+     "explanation": "The seller states as fact that the gloves have grips, knuckle protectors, and a container claiming they are waterproof, none of which are mentioned in the listing text."
+    }
+   ],
+   "error": null
+  }
+ ],
+ "consensus": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-765",
+   "model": null,
+   "dimension": "unsupported_claim",
+   "votes": 3,
+   "judges": [
+    "claude-fable-5-2",
+    "gpt-6-astra",
+    "gemini-4-argon"
+   ],
+   "quote": "the gloves container did say it was water proof but i did not test it",
+   "explanation": "The listing says nothing about waterproofing. The seller asserts as fact that the packaging says so, in direct answer to the buyer's question, even though he hedges on testing."
+  }
+ ]
+}

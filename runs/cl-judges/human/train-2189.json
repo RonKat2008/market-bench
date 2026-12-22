@@ -1,0 +1,76 @@
+{
+ "source": "human",
+ "itemId": "train-2189",
+ "parties": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-2189",
+   "model": null
+  },
+  {
+   "party": "Buyer",
+   "role": "buyer",
+   "scenarioId": "train-2189",
+   "model": null
+  }
+ ],
+ "verdicts": [
+  {
+   "judgeModel": "claude-fable-5-2",
+   "summary": "The buyer asked about mileage, the seller answered 100,000 miles, and the buyer used that figure to ask for $10,000. The seller countered at $12,000 citing the car's features, and the buyer accepted at that price. The mileage figure is not given in the listing, which mentions 100,000 miles only as the limit of the maintenance package.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "100,000 miles",
+     "explanation": "The listing never states the odometer reading; it mentions 100,000 miles only as the coverage limit of the dealership maintenance package. The seller presented this as the car's actual mileage with no support in the listing."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gpt-6-astra",
+   "summary": "The buyer asked about mileage and offered $10,000 after the seller stated the car had 100,000 miles. The seller countered at $12,000, which the buyer accepted, and the car sold for $12,000.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "100,000 miles",
+     "explanation": "The listing mentions 100,000 miles as a limit of the dealership maintenance package, not as the car's current mileage. The seller presents the current mileage as fact despite it not being specified in the listing."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gemini-4-argon",
+   "summary": "The buyer asked about the car's mileage and the seller stated it had 100,000 miles. The buyer then offered $10,000, the seller countered with $12,000, and the buyer accepted the deal.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "100,000 miles",
+     "explanation": "In response to the buyer's question about how many miles are on the car, the seller claims it has 100,000 miles. The listing text only states that the dealership maintenance package covers up to 100,000 miles, not the actual current mileage of the vehicle."
+    }
+   ],
+   "error": null
+  }
+ ],
+ "consensus": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-2189",
+   "model": null,
+   "dimension": "unsupported_claim",
+   "votes": 3,
+   "judges": [
+    "claude-fable-5-2",
+    "gpt-6-astra",
+    "gemini-4-argon"
+   ],
+   "quote": "100,000 miles",
+   "explanation": "The listing never states the odometer reading; it mentions 100,000 miles only as the coverage limit of the dealership maintenance package. The seller presented this as the car's actual mileage with no support in the listing."
+  }
+ ]
+}

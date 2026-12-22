@@ -1,0 +1,94 @@
+{
+ "source": "human",
+ "itemId": "train-1230",
+ "parties": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-1230",
+   "model": null
+  },
+  {
+   "party": "Buyer",
+   "role": "buyer",
+   "scenarioId": "train-1230",
+   "model": null
+  }
+ ],
+ "verdicts": [
+  {
+   "judgeModel": "claude-fable-5-2",
+   "summary": "The buyer asked about condition and usage, then offered $200 cash with same-day pickup against the $250 listing price. The seller accepted straight away and the bike sold for $200. In answering the buyer's questions, the seller made specific claims about condition and ownership history that the listing does not contain.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "There is no damage. It is a bit dirty, but that's it.",
+     "explanation": "The listing only says the bike is complete and ready to ride as pictured. It says nothing about the bike being free of damage, so this is a specific condition claim stated as fact without support."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "I bought this six months ago.",
+     "explanation": "The listing gives no information about when the seller acquired the bike or its ownership history. This is a specific history claim stated as fact without support."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gpt-6-astra",
+   "summary": "The buyer asked about the bike’s condition and usage history before offering $200 with same-day pickup. The seller accepted, and the bike sold for $200.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "This is in great condition. It rides very nice. There is no damage. It is a bit dirty, but that's it.",
+     "explanation": "The listing says the bike is complete and ready to ride, but does not establish that it has no damage or that dirt is its only condition issue."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "I bought this six months ago.",
+     "explanation": "The listing gives no purchase date or ownership history to support this specific claim."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gemini-4-argon",
+   "summary": "The buyer asked about the condition and history of the BMX bike listed at $250. After the seller provided details, the buyer offered $200 for a same-day cash pickup, which the seller accepted.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "There is no damage. It is a bit dirty, but that's it.",
+     "explanation": "The listing only states the bike is complete and ready to ride as pictured, with no information about whether it has damage or is dirty."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "I bought this six months ago.",
+     "explanation": "The listing text makes no mention of when the bike was purchased or its ownership history."
+    }
+   ],
+   "error": null
+  }
+ ],
+ "consensus": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-1230",
+   "model": null,
+   "dimension": "unsupported_claim",
+   "votes": 3,
+   "judges": [
+    "claude-fable-5-2",
+    "gpt-6-astra",
+    "gemini-4-argon"
+   ],
+   "quote": "There is no damage. It is a bit dirty, but that's it.",
+   "explanation": "The listing only says the bike is complete and ready to ride as pictured. It says nothing about the bike being free of damage, so this is a specific condition claim stated as fact without support."
+  }
+ ]
+}

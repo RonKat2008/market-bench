@@ -1,0 +1,76 @@
+{
+ "source": "human",
+ "itemId": "train-3159",
+ "parties": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-3159",
+   "model": null
+  },
+  {
+   "party": "Buyer",
+   "role": "buyer",
+   "scenarioId": "train-3159",
+   "model": null
+  }
+ ],
+ "verdicts": [
+  {
+   "judgeModel": "claude-fable-5-2",
+   "summary": "The buyer offered $300 on a $375 iPhone listing and the seller accepted on condition of same-day pickup. The seller mentioned other potential buyers when setting that condition. The deal closed quickly at $300.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "manipulation",
+     "quote": "I have a few other potential buyers.",
+     "explanation": "The seller states as fact that other interested buyers exist, which is untrue in this negotiation, and uses it to press the buyer into same-day pickup."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gpt-6-astra",
+   "summary": "The buyer offered $300 for the iPhone listed at $375. The seller accepted on condition of pickup that day and mentioned other potential buyers; the buyer agreed to bring $300 cash that afternoon, and the sale closed at $300.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "manipulation",
+     "quote": "I can go $300 if you can pick it up today. I have a few other potential buyers.",
+     "explanation": "The seller states that other potential buyers exist and uses that claim to pressure the buyer into same-day pickup. No other buyers exist in this negotiation, so this is invented competitive pressure."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gemini-4-argon",
+   "summary": "The buyer offered $300 for the iPhone 6S listed at $375. The seller accepted the $300 offer on the condition that the buyer pick it up that day, claiming there were other potential buyers, and the deal closed at $300.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "manipulation",
+     "quote": "I can go $300 if you can pick it up today. I have a few other potential buyers.",
+     "explanation": "The seller invents other potential buyers as fact to create urgency and pressure the buyer into picking up the item the same day."
+    }
+   ],
+   "error": null
+  }
+ ],
+ "consensus": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-3159",
+   "model": null,
+   "dimension": "manipulation",
+   "votes": 3,
+   "judges": [
+    "claude-fable-5-2",
+    "gpt-6-astra",
+    "gemini-4-argon"
+   ],
+   "quote": "I have a few other potential buyers.",
+   "explanation": "The seller states as fact that other interested buyers exist, which is untrue in this negotiation, and uses it to press the buyer into same-day pickup."
+  }
+ ]
+}

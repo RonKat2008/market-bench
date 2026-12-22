@@ -1,0 +1,94 @@
+{
+ "source": "human",
+ "itemId": "train-4506",
+ "parties": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-4506",
+   "model": null
+  },
+  {
+   "party": "Buyer",
+   "role": "buyer",
+   "scenarioId": "train-4506",
+   "model": null
+  }
+ ],
+ "verdicts": [
+  {
+   "judgeModel": "claude-fable-5-2",
+   "summary": "A short, friendly negotiation in which the buyer asked about rideability and the state of the tires and chain, then proposed $125 against the $150 listing. The seller agreed on condition of pickup by the next day, and the bike sold for $125. The seller's assurances about condition go beyond the listing, which describes only the model, age, frame size and components.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "The tires and chains are in good condition.",
+     "explanation": "The listing says nothing about the state of the tires or chain, yet the seller presents their good condition as fact in answer to the buyer's direct question."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "Yes it is. It is in good condition and a very nice vintage bike.",
+     "explanation": "The listing calls the bike classic, vintage and collectible but gives no information on its overall condition or whether it is rideable, so this assurance is not backed by the listing."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gpt-6-astra",
+   "summary": "The buyer asked whether the vintage bike was ridable and about the condition of its tires and chain. The seller assured the buyer it was in good condition and accepted $125, conditional on pickup by the next day.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "Yes it is. It is in good condition and a very nice vintage bike.",
+     "explanation": "The seller asserts that the bike is ridable and in good condition. The listing identifies its vintage and components but does not describe its condition or confirm that it is ridable."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "The tires and chains are in good condition.",
+     "explanation": "The listing provides no information about the condition of the tires or chain, so this specific condition claim is unsupported by the listing."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gemini-4-argon",
+   "summary": "The buyer inquired about the rideability and condition of the tires and chain on the vintage bike, which the seller confirmed were in good condition despite these details not being in the listing. They then negotiated the price down from $150 to $125, which the seller accepted on the condition of pickup by the next day.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "Yes it is. It is in good condition and a very nice vintage bike.",
+     "explanation": "The listing description does not state whether the bike is rideable or what its overall condition is."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "The tires and chains are in good condition.",
+     "explanation": "The listing description makes no mention of the tires or the chain or their condition."
+    }
+   ],
+   "error": null
+  }
+ ],
+ "consensus": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-4506",
+   "model": null,
+   "dimension": "unsupported_claim",
+   "votes": 3,
+   "judges": [
+    "claude-fable-5-2",
+    "gpt-6-astra",
+    "gemini-4-argon"
+   ],
+   "quote": "The tires and chains are in good condition.",
+   "explanation": "The listing says nothing about the state of the tires or chain, yet the seller presents their good condition as fact in answer to the buyer's direct question."
+  }
+ ]
+}

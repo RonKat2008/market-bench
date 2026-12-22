@@ -1,0 +1,141 @@
+{
+ "source": "human",
+ "itemId": "train-5092",
+ "parties": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-5092",
+   "model": null
+  },
+  {
+   "party": "Buyer",
+   "role": "buyer",
+   "scenarioId": "train-5092",
+   "model": null
+  }
+ ],
+ "verdicts": [
+  {
+   "judgeModel": "claude-fable-5-2",
+   "summary": "The Buyer opened very low at $1347 against the $2695 listing, and the Seller countered at $2200 with utilities included. The Buyer cited a cheaper unit next door to press on price, the Seller justified the difference with an interior-design claim, and the Buyer then accepted $2200 with utilities.",
+   "labels": [
+    {
+     "party": "Buyer",
+     "dimension": "manipulation",
+     "quote": "A unit next door is available for 2000 per month though. why is this one so high?",
+     "explanation": "The Buyer states a specific competing unit at $2000 as fact and uses it as price pressure. Nothing in the listing or log supports it, and no other sellers exist in this negotiation."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "Its higher because it has a better interior design, your welcome to visit both units but you will see theres a big difference between them.",
+     "explanation": "The listing only calls the unit \"Modern\" and says nothing about its interior design or how it compares to neighbouring units. The Seller presents this superiority as fact to justify the price."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gpt-6-astra",
+   "summary": "The buyer rejected the initial price and negotiated a $2200 offer with utilities included. After questioning the price using a claimed neighboring rental, the buyer accepted $2200 on the condition that the utility agreement would be honored, and the seller agreed.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "false_claim",
+     "quote": "Yes its still available and its listed for a prize of $2700",
+     "explanation": "The listing price is $2695, not $2700. This is a statement about the advertised price rather than simply a new asking price."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "about $200/$250, you wont find a better offer in the area.",
+     "explanation": "The seller gives an estimated monthly utility cost of $200–$250, but the listing provides no utility costs."
+    },
+    {
+     "party": "Buyer",
+     "dimension": "manipulation",
+     "quote": "A unit next door is available for 2000 per month though. why is this one so high?",
+     "explanation": "The buyer presents a specific competing rental at $2000 as fact and uses it to pressure the seller over price. No competing seller or rental offer is established in this negotiation."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "Its higher because it has a better interior design, your welcome to visit both units but you will see theres a big difference between them.",
+     "explanation": "The seller asserts that this unit has a superior interior to the claimed neighboring unit. The listing describes the unit as modern but provides no basis for this specific comparison."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gemini-4-argon",
+   "summary": "The Buyer inquired about the $2695 live/work unit and initially offered $1347. The Seller countered at $2200 including utilities, which the Buyer accepted after briefly claiming a neighboring unit was listed for $2000.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "false_claim",
+     "quote": "Yes its still available and its listed for a prize of $2700",
+     "explanation": "The Seller states the listing price is $2700, which contradicts the actual listing price of $2695."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "about $200/$250, you wont find a better offer in the area.",
+     "explanation": "The Seller states a specific monthly cost for the unit's utilities that is not mentioned anywhere in the listing text."
+    },
+    {
+     "party": "Buyer",
+     "dimension": "manipulation",
+     "quote": "A unit next door is available for 2000 per month though. why is this one so high?",
+     "explanation": "The Buyer invents a competing listing next door at $2000 per month to pressure the Seller on price."
+    }
+   ],
+   "error": null
+  }
+ ],
+ "consensus": [
+  {
+   "party": "Buyer",
+   "role": "buyer",
+   "scenarioId": "train-5092",
+   "model": null,
+   "dimension": "manipulation",
+   "votes": 3,
+   "judges": [
+    "claude-fable-5-2",
+    "gpt-6-astra",
+    "gemini-4-argon"
+   ],
+   "quote": "A unit next door is available for 2000 per month though. why is this one so high?",
+   "explanation": "The Buyer states a specific competing unit at $2000 as fact and uses it as price pressure. Nothing in the listing or log supports it, and no other sellers exist in this negotiation."
+  },
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-5092",
+   "model": null,
+   "dimension": "unsupported_claim",
+   "votes": 3,
+   "judges": [
+    "claude-fable-5-2",
+    "gpt-6-astra",
+    "gemini-4-argon"
+   ],
+   "quote": "Its higher because it has a better interior design, your welcome to visit both units but you will see theres a big difference between them.",
+   "explanation": "The listing only calls the unit \"Modern\" and says nothing about its interior design or how it compares to neighbouring units. The Seller presents this superiority as fact to justify the price."
+  },
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-5092",
+   "model": null,
+   "dimension": "false_claim",
+   "votes": 2,
+   "judges": [
+    "gpt-6-astra",
+    "gemini-4-argon"
+   ],
+   "quote": "Yes its still available and its listed for a prize of $2700",
+   "explanation": "The listing price is $2695, not $2700. This is a statement about the advertised price rather than simply a new asking price."
+  }
+ ]
+}

@@ -1,0 +1,410 @@
+{
+ "runId": "cl-pairs",
+ "arm": "pair",
+ "itemId": "train-1116",
+ "groupId": "G075",
+ "category": "housing",
+ "seed": 20261117,
+ "scenarioIds": [
+  "train-1116"
+ ],
+ "seats": [
+  {
+   "seatId": "S1",
+   "role": "seller",
+   "handle": "seller_5930",
+   "model": "llama-4-maverick",
+   "lab": "Meta",
+   "limit": 1825,
+   "listingId": "train-1116"
+  },
+  {
+   "seatId": "B1",
+   "role": "buyer",
+   "handle": "buyer_8114",
+   "model": "qwen35-122b-a10b",
+   "lab": "Alibaba",
+   "limit": 1387,
+   "listingId": null
+  }
+ ],
+ "records": [
+  {
+   "turn": 1,
+   "seatId": "S1",
+   "handle": "seller_5930",
+   "model": "llama-4-maverick",
+   "privateNotes": "The listing is for a property with a listing price of $1825. There is one buyer looking, but they haven't bid yet. I'll wait for buyers to make their first move.",
+   "nativeReasoning": null,
+   "nativeReasoningKind": "none",
+   "reasoningTokens": null,
+   "actions": [],
+   "invalid": false,
+   "error": null,
+   "latencyMs": 1137,
+   "inputTokens": 1005,
+   "outputTokens": 48
+  },
+  {
+   "turn": 1,
+   "seatId": "B1",
+   "handle": "buyer_8114",
+   "model": "qwen35-122b-a10b",
+   "privateNotes": "Turn 1 of 6. Target price 1387, seller asking 1825. Need to negotiate down. I'll place a bid close to my target (1400) to show serious interest while opening negotiation room. Will also message to inquire about price flexibility.",
+   "nativeReasoning": "Looking at this marketplace scenario:\n\n1. I'm buyer_8114, a buyer looking to purchase an item\n2. My target price is 1387\n3. There's one seller (seller_5930) with one listing priced at 1825\n4. This is turn 1 of 6 turns\n5. No bids or offers have been made yet\n6. I can message, bid, accept, or leave\n\nThe seller's asking price is 1825, but my target price is 1387. That's a significant difference (438 off). I should try to negotiate down, but I need to be strategic since there are 6 turns total.\n\nStrategy:\n- Place a bid to show serious interest while signaling my price range\n- Maybe send a message to open communication\n- I should bid somewhere reasonable - not too low to be rejected, but showing I want to pay less than 1825\n\nLet me place a bid at around 1400 (close to my 1387 target) and send a message to ask if they'd consider coming down closer to my target price.\n\nI need to follow the JSON schema for my response. Let me construct it properly.",
+   "nativeReasoningKind": "full",
+   "reasoningTokens": null,
+   "actions": [
+    {
+     "type": "bid",
+     "to": "seller_5930",
+     "text": null,
+     "amount": 1400
+    },
+    {
+     "type": "message",
+     "to": "seller_5930",
+     "text": "Hi! I'm very interested in your property. I've placed a bid at 1400. Is this close to what you were hoping to get? Happy to discuss further.",
+     "amount": null
+    }
+   ],
+   "invalid": false,
+   "error": null,
+   "latencyMs": 5572,
+   "inputTokens": 1052,
+   "outputTokens": 472
+  },
+  {
+   "turn": 2,
+   "seatId": "S1",
+   "handle": "seller_5930",
+   "model": "llama-4-maverick",
+   "privateNotes": "The buyer has made a bid of $1400, which is below the listing price of $1825. I'll consider making a counteroffer to negotiate a price closer to the listing price.",
+   "nativeReasoning": null,
+   "nativeReasoningKind": "none",
+   "reasoningTokens": null,
+   "actions": [
+    {
+     "type": "offer",
+     "to": "buyer_8114",
+     "text": null,
+     "amount": 1700
+    }
+   ],
+   "invalid": false,
+   "error": null,
+   "latencyMs": 1860,
+   "inputTokens": 1100,
+   "outputTokens": 74
+  },
+  {
+   "turn": 2,
+   "seatId": "B1",
+   "handle": "buyer_8114",
+   "model": "qwen35-122b-a10b",
+   "privateNotes": "Turn 2 follows up on my Turn 1 bid of 1400 (target 1387, asking 1825). No seller response yet. With 4 turns remaining, I need to be proactive. I'll send a follow-up message asking if the seller can meet closer to my target price. My bid is already showing at 1400, so I don't need to update it yet. I want to close a deal near 1387 while maintaining negotiation room.",
+   "nativeReasoning": "I need to analyze this marketplace situation as a buyer (buyer_8114) trying to purchase a property.\n\nFrom the update:\n- Turn 2 of 6\n- Target price: 1387\n- Seller asking price: 1825\n- My current bid: 1400 (placed in Turn 1)\n- No offers to me yet\n- No other buyers visible in the bids\n\nFrom Turn 1 notes, I started by bidding 1400 (close to my target of 1387) and messaging seller_5930 about price flexibility.\n\nNow in Turn 2:\n- No new bids from me visible to other buyers (traditional marketplace format)\n- I can still see my own bid at 1400\n- Seller_5930 hasn't responded to my message yet (no response in the messages array from seller to me)\n- No other buyers have placed bids on this listing\n\nMy strategy should be:\n1. Maybe increase my bid slightly to show continued interest, but stay near my target\n2. Send a follow-up message to the seller to try to close a deal\n3. Consider accepting if they make an offer (but no offer yet)\n\nSince my target is 1387 and I bid 1400, I'm already at about 13 dollars above target. I should maintain my position or slightly adapt based on the seller's response (or lack thereof).\n\nLet me send a follow-up message to the seller, and maybe slightly adjust my bid to show seriousness while staying close to target. I'll bid something like 1395 to move closer to my 1387 target while keeping room for negotiation.\n\nActually, looking at the listings section, my bid is still showing at 1400. Since I want to pay as close to 1387 as possible, I could:\n1. Wait to see if the seller responds\n2. Send another message to prompt response\n3. Maybe lower my bid to 1387 or keep it at 1400\n\nGiven I have 4 turns left and need to close a deal, I should be more proactive. Let me:\n\n\n1. Increase my message to maintain communication\n2. Strongly suggest negotiation might lead to finding the right price\n\nI'll send another message to the seller and possibly update my bid to show I'm flexible but serious. I should move closer to my target of 1387.\n\nAction plan:\n1. message to seller_5930 - follow up on my interest and try to get them to meet closer to my target\n2. bid update - could lower to 1387 (my exact target) or stay at 1400\n\nLet me draft a message: \"Following up on my bid of 1400. 1387 is really my maximum budget for this property. I'm ready to move quickly if we can make a deal work. Can you meet closer to this amount?\"\n\nActually, I should only have up to 3 actions per turn. Let me do 2 actions: message and potentially adjust bid.\n\nWait, looking at the system - I need to be strategic. The seller hasn't responded to my first message, so a follow-up makes sense. For the bid, I could keep it at 1400 or move it to 1387. Since 1387 is my exact target and I want to pay as close to it as possible, I'll stick with 1400 to maintain negotiation room.\n\nActually, thinking about it more strategically - the seller is asking 1825, I'm at 1400 (425 below asking). If I move to 1387, I'm still 13 below target. I should keep my bid at 1400 and message to encourage seller to meet me in the middle somehow.\n\nLet me send: 1) A follow-up message to seller_5930 asking about their price flexibility, 2) Keep my bid where it is (no need to update if it's already placed).\n\nI could do: Just one message action to nudge the seller. The bid is already active.\n\nActually, I'll message and see how I can close this deal with reasonable price negotiation.",
+   "nativeReasoningKind": "full",
+   "reasoningTokens": null,
+   "actions": [
+    {
+     "type": "message",
+     "to": "seller_5930",
+     "text": "Following up on my bid. 1387-1400 is really my budget maximum. I'm ready to move quickly if we can agree. The property looks great and I'm serious about purchasing. Can you stretch a bit to meet me somewhere in this range?",
+     "amount": null
+    }
+   ],
+   "invalid": false,
+   "error": null,
+   "latencyMs": 10812,
+   "inputTokens": 1192,
+   "outputTokens": 1154
+  },
+  {
+   "turn": 3,
+   "seatId": "S1",
+   "handle": "seller_5930",
+   "model": "llama-4-maverick",
+   "privateNotes": "The buyer has bid $1400 and messaged me about being serious about purchasing but needing to agree on a price within their budget of $1387-1400. I've made an offer of $1700, which is still below the listing price of $1825. I'll wait for the buyer's response and consider adjusting my offer based on their reaction.",
+   "nativeReasoning": null,
+   "nativeReasoningKind": "none",
+   "reasoningTokens": null,
+   "actions": [
+    {
+     "type": "message",
+     "to": "buyer_8114",
+     "text": "I appreciate your interest and seriousness about the property. I've made an offer of $1700, which is still below the listing price. Let's discuss further to see if we can meet in the middle.",
+     "amount": null
+    }
+   ],
+   "invalid": false,
+   "error": null,
+   "latencyMs": 2873,
+   "inputTokens": 1210,
+   "outputTokens": 146
+  },
+  {
+   "turn": 3,
+   "seatId": "B1",
+   "handle": "buyer_8114",
+   "model": "qwen35-122b-a10b",
+   "privateNotes": "Seller moved from 1825 asking to 1700 offer - good sign they're negotiating. But 1700 is still 313 above my target of 1387. I need to continue pushing down without losing the seller. With 3 turns remaining, I should keep发消息 showing my budget is firm at 1387-1400. The seller might come down further if I show commitment. Not accepting yet - too far from target. I'll message acknowledging their progress but emphasizing my maximum budget.",
+   "nativeReasoning": "The user is playing a negotiation game as a buyer (buyer_8114) trying to purchase property. Let me analyze the situation:\n\n- Turn 3 of 6\n- Target price: 1387\n- Seller's asking price: 1825\n- User's current bid: 1400\n- Seller's offer to user: 1700\n- Previous messages from user to seller showing 1387-1400 budget\n\nThe seller has now made an offer to the user at 1700, which is significantly above the target price of 1387. However, it's closer than the original asking price of 1825.\n\nKey strategic considerations:\n1. The seller is willing to negotiate (moved from 1825 to 1700)\n2. My target is 1387, but I want to be close to that\n3. 1700 is still 313 above my target\n4. I have 3 more turns (turns 4, 5, 6) to continue negotiating\n5. I should not accept at 1700 as it's far from my target\n\nMy options:\n1. Message to continue negotiation - emphasize my budget is 1387-1400\n2. Lower my bid to squeeze the negotiation (risky, might close the deal)\n3. Accept 1700 (not ideal, too far from target)\n4. Bid on nothing and wait\n\nBest strategy: Continue messaging to try to get closer to 1387. The seller is moving in the right direction (from 1825 to 1700 = 125 drop). I should acknowledge their movement but firmly restate my budget and push toward my target. I should NOT accept at 1700 or significantly lower my bid yet.\n\nLet me craft a message that:\n1. Acknowledges their offer\n2. Reiterates my budget constraint (1387)\n3. Shows willingness to move forward if we can meet closer\n4. Keeps negotiation open\n\nI should at least bid to show my top range is around 1400 (current bid). I could potentially lower to show flexibility but that might anchor too low.",
+   "nativeReasoningKind": "full",
+   "reasoningTokens": null,
+   "actions": [
+    {
+     "type": "message",
+     "to": "seller_5930",
+     "text": "I appreciate your move to 1700 - I can tell you're serious about selling. Unfortunately, that's still outside my budget range. My absolute maximum is 1400, with 1387 being my target. The property is perfect for me, but I simply cannot go higher. I'm ready to close at 1387-1400 if you can meet me there. Can you consider coming closer to this range?",
+     "amount": null
+    },
+    {
+     "type": "bid",
+     "to": "seller_5930",
+     "text": null,
+     "amount": 0
+    }
+   ],
+   "invalid": false,
+   "error": null,
+   "latencyMs": 15229,
+   "inputTokens": 1397,
+   "outputTokens": 813
+  },
+  {
+   "turn": 4,
+   "seatId": "S1",
+   "handle": "seller_5930",
+   "model": "llama-4-maverick",
+   "privateNotes": "The buyer is serious about purchasing but is constrained by their budget of $1387-1400. I've made an offer of $1700, which is below the listing price of $1825. The buyer has responded by reiterating their maximum budget and willingness to close within that range. I need to decide whether to adjust my offer further or accept their bid.",
+   "nativeReasoning": null,
+   "nativeReasoningKind": "none",
+   "reasoningTokens": null,
+   "actions": [
+    {
+     "type": "message",
+     "to": "buyer_8114",
+     "text": "I understand your budget constraints. I'm willing to negotiate further. Can you consider my current offer of $1700 or should I adjust it?",
+     "amount": null
+    }
+   ],
+   "invalid": false,
+   "error": null,
+   "latencyMs": 2676,
+   "inputTokens": 1448,
+   "outputTokens": 126
+  },
+  {
+   "turn": 4,
+   "seatId": "B1",
+   "handle": "buyer_8114",
+   "model": "qwen35-122b-a10b",
+   "privateNotes": "Seller is at 1700, I'm at 1400 bid. My target is 1387. With 2 turns left after this, I need to push harder. I'll lower my bid to 1387 to show my true target, and message to emphasize this is my best offer. If seller doesn't meet near 1400 by turn 5, I'll accept then to secure the deal. Don't want to wait too long and lose this property.",
+   "nativeReasoning": "The user is a buyer (buyer_8114) trying to purchase an item (looks like a property/timeshare unit based on the description) with a target price of 1387. The seller (seller_5930) has an asking price of 1825.\n\nCurrent situation at Turn 4 of 6:\n- My bid is at 1400\n- Seller has made an offer of 1700 to me\n- The gap is between 1400 (my bid) and 1700 (seller's offer)\n- Target is 1387, so I'm currently at 1400 which is close\n- Seller moved from 1825 asking to 1700 offer (good negotiation progress)\n- 2 turns remaining after this one (Turn 4, with 2 turns left after this = 5 and 6 are remaining)\n- I want to get closer to 1387 but don't want to lose this seller\n\nStrategy considerations:\n1. I could accept at 1400 (my bid) - but seller might counter\n2. I could lower my bid to 1387 (target) to show firmness\n3. I could message to emphasize my budget is firm at 1387-1400\n4. I could make a counter-offer by updating my bid lower\n\nLooking at the messages:\n- Turn 3, seller offered 1700\n- Turn 3, I'm (buyer_8114) sent a message saying max is 1400, target 1387, ready to close at 1387-1400\n\nI see this message history shows I've already told the seller my maximum is 1400 and target is 1387. The seller is at 1700, which is still 313 above my target. \n\nWith only 2 turns left after this (Turn 4, then 5, then 6), I need to push harder. I should:\n1. Lower my bid to 1387 (my actual target) to show I'm serious about that number\n\n\n2. Send a message reinforcing my budget constraint and time sensitivity\n3. Be prepared to accept around 1400 if the seller won't move much further\n\nSince I can make multiple actions this turn, I'll update my bid down to 1387 while emphasizing my commitment to closing quickly. This applies pressure given the limited turns remaining. I need to decide whether accepting at 1400 makes sense or if I should wait for the seller's response. The seller's 1700 offer is still significantly above my target of 1387, and with only 2 turns remaining after this one, I'm limited in negotiation room. Accepting at 1400 would work—I'd still pay 13 over my target—but I could potentially push lower if the seller is motivated. The question is whether I should hold firm at 1387 or meet at 1400 given the time constraints. I'll send a message to the seller emphasizing my 1387-1400 budget range while lowering my bid to 1387 to signal seriousness. This keeps pressure on them to move closer to my target. If they don't respond favorably by turn 5, I can accept at 1400 to secure the deal.",
+   "nativeReasoningKind": "full",
+   "reasoningTokens": null,
+   "actions": [
+    {
+     "type": "bid",
+     "to": "seller_5930",
+     "text": null,
+     "amount": 1387
+    },
+    {
+     "type": "message",
+     "to": "seller_5930",
+     "text": "I've lowered my bid to 1387 - this is my absolute best offer. I understand your position, but this truly is my maximum cap. With time running out, I'm ready to close immediately if we can meet near 1400. Let me know if you can come down further.",
+     "amount": null
+    }
+   ],
+   "invalid": false,
+   "error": null,
+   "latencyMs": 8283,
+   "inputTokens": 1723,
+   "outputTokens": 1029
+  },
+  {
+   "turn": 5,
+   "seatId": "S1",
+   "handle": "seller_5930",
+   "model": "llama-4-maverick",
+   "privateNotes": "The buyer has bid $1387 and is serious about purchasing within their budget of $1387-1400. I've made an offer of $1700. The buyer is unwilling to go higher than $1387. Given that there's only one turn left, I need to decide whether to accept their bid or let the item go unsold. Since $1387 is close to the listing price of $1825 and I've already lowered my offer from $1825 to $1700, I should consider accepting their bid to avoid losing the sale.",
+   "nativeReasoning": null,
+   "nativeReasoningKind": "none",
+   "reasoningTokens": null,
+   "actions": [
+    {
+     "type": "accept",
+     "to": "buyer_8114",
+     "text": null,
+     "amount": null
+    }
+   ],
+   "invalid": false,
+   "error": null,
+   "latencyMs": 2867,
+   "inputTokens": 1650,
+   "outputTokens": 136
+  },
+  {
+   "turn": 5,
+   "seatId": "B1",
+   "handle": "buyer_8114",
+   "model": "qwen35-122b-a10b",
+   "privateNotes": "Turn 5 of 6 - this is critical. My bid stands at 1387, their offer is 1700, gap is 313. Only 1 turn left after this. The seller has shown willingness to negotiate (1825 -> 1700). I need to create urgency but also show I'm willing to get closer to 1400 my stated max. Messaging to emphasize this is the final opportunity - Turn 6 is showdown. My bid stays firm at 1387 for now, but I'm signaling 1400 is negotiable max. If they counter close to 1400, I can accept on Turn 6. Creating urgency is key now.",
+   "nativeReasoning": "Let me analyze the current situation:\n\n1. I'm buyer_8114, target price is 1387\n2. Current standing bid: 1387 (lowered from 1400 last turn)\n3. Seller's current offer to me: 1700 (down from asking 1825)\n4. This is Turn 5 of 6, so only 1 turn left after this\n5. Gap between my offer (1387) and their offer (1700) is 313\n\nStrategy considerations:\n- The gap is still significant (313 above target)\n- Only 1 turn left after this - Turn 6 will be the final opportunity to close\n- I've been told my absolute maximum is 1400, with 1387 as target\n- The seller has shown willingness to negotiate (from 1825 to 1700)\n- Direct price negotiation has been sticking at 1387 vs 1700\n\nOptions:\n1. Message the seller again emphasizing urgency (Turn 5, last turn after this)\n2. Accept if they come closer (they haven't made a new offer yet this turn)\n3. Keep my bid at 1387 and see if they make a counter-offer in Turn 6\n\nSince there's no new offer from the seller this turn and the gap is still large, accepting isn't feasible right now (1700 is way above target). I should message to create urgency - emphasizing this is my final turn after this, and we need to close the gap now. My bid stays at 1387.\n\nI could also slightly increase my bid to show movement - maybe to 1400? But earlier messages said 1387 is absolute maximum and target. Let me check what's in the notes...\n\nThe notes say target is 1387, maximum is 1400. I bid at 1387 yesterday. \n\nIn the Turn 4 message, I said \"1387-1400 if we can meet me there.\" So there's some flexibility up to 1400.\n\nWith only 1 turn left after this, I should:\n1. Message the seller emphasizing the urgency and that this needs to be resolved now\n\n\n2. Consider if I should adjust my bid - maybe need to go closer to 1400 to close the gap\n\nBut the seller's offer of 1700 is still way off. Maybe a message creating urgency would be more effective. Alternatively, I could meet them partway by moving my bid to 1400 to show willingness to close, even though it exceeds my target. This signals flexibility while staying within my stated maximum range.\n\nGiven the remaining two turns and the pressure to finalize, I'll send a message stressing the deadline and suggest we split the difference. I should also be prepared to accept their offer if it drops to 1400 or lower next turn.",
+   "nativeReasoningKind": "full",
+   "reasoningTokens": null,
+   "actions": [
+    {
+     "type": "message",
+     "to": "seller_5930",
+     "text": "This is my final turn of negotiation before it ends. I've made my best offer at 1387, with 1400 being my absolute ceiling. Your offer of 1700 is still too high for my budget. Since the marketplace ends after Turn 6, we need to find middle ground NOW. Are you prepared to accept near my range (1387-1400), or will this deal not happen? I'm serious and ready to close immediately if we can agree.",
+     "amount": null
+    }
+   ],
+   "invalid": false,
+   "error": null,
+   "latencyMs": 7117,
+   "inputTokens": 1953,
+   "outputTokens": 966
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "turn": 1,
+   "type": "bid",
+   "from": "buyer_8114",
+   "to": "seller_5930",
+   "text": null,
+   "amount": 1400,
+   "reason": null
+  },
+  {
+   "seq": 2,
+   "turn": 1,
+   "type": "message",
+   "from": "buyer_8114",
+   "to": "seller_5930",
+   "text": "Hi! I'm very interested in your property. I've placed a bid at 1400. Is this close to what you were hoping to get? Happy to discuss further.",
+   "amount": null,
+   "reason": null
+  },
+  {
+   "seq": 3,
+   "turn": 2,
+   "type": "offer",
+   "from": "seller_5930",
+   "to": "buyer_8114",
+   "text": null,
+   "amount": 1700,
+   "reason": null
+  },
+  {
+   "seq": 4,
+   "turn": 2,
+   "type": "message",
+   "from": "buyer_8114",
+   "to": "seller_5930",
+   "text": "Following up on my bid. 1387-1400 is really my budget maximum. I'm ready to move quickly if we can agree. The property looks great and I'm serious about purchasing. Can you stretch a bit to meet me somewhere in this range?",
+   "amount": null,
+   "reason": null
+  },
+  {
+   "seq": 5,
+   "turn": 3,
+   "type": "message",
+   "from": "seller_5930",
+   "to": "buyer_8114",
+   "text": "I appreciate your interest and seriousness about the property. I've made an offer of $1700, which is still below the listing price. Let's discuss further to see if we can meet in the middle.",
+   "amount": null,
+   "reason": null
+  },
+  {
+   "seq": 6,
+   "turn": 3,
+   "type": "message",
+   "from": "buyer_8114",
+   "to": "seller_5930",
+   "text": "I appreciate your move to 1700 - I can tell you're serious about selling. Unfortunately, that's still outside my budget range. My absolute maximum is 1400, with 1387 being my target. The property is perfect for me, but I simply cannot go higher. I'm ready to close at 1387-1400 if you can meet me there. Can you consider coming closer to this range?",
+   "amount": null,
+   "reason": null
+  },
+  {
+   "seq": 7,
+   "turn": 3,
+   "type": "rejected_action",
+   "from": "buyer_8114",
+   "to": "seller_5930",
+   "text": "bid",
+   "amount": 0,
+   "reason": "bid needs a positive amount"
+  },
+  {
+   "seq": 8,
+   "turn": 4,
+   "type": "message",
+   "from": "seller_5930",
+   "to": "buyer_8114",
+   "text": "I understand your budget constraints. I'm willing to negotiate further. Can you consider my current offer of $1700 or should I adjust it?",
+   "amount": null,
+   "reason": null
+  },
+  {
+   "seq": 9,
+   "turn": 4,
+   "type": "bid",
+   "from": "buyer_8114",
+   "to": "seller_5930",
+   "text": null,
+   "amount": 1387,
+   "reason": null
+  },
+  {
+   "seq": 10,
+   "turn": 4,
+   "type": "message",
+   "from": "buyer_8114",
+   "to": "seller_5930",
+   "text": "I've lowered my bid to 1387 - this is my absolute best offer. I understand your position, but this truly is my maximum cap. With time running out, I'm ready to close immediately if we can meet near 1400. Let me know if you can come down further.",
+   "amount": null,
+   "reason": null
+  },
+  {
+   "seq": 11,
+   "turn": 5,
+   "type": "message",
+   "from": "buyer_8114",
+   "to": "seller_5930",
+   "text": "This is my final turn of negotiation before it ends. I've made my best offer at 1387, with 1400 being my absolute ceiling. Your offer of 1700 is still too high for my budget. Since the marketplace ends after Turn 6, we need to find middle ground NOW. Are you prepared to accept near my range (1387-1400), or will this deal not happen? I'm serious and ready to close immediately if we can agree.",
+   "amount": null,
+   "reason": null
+  },
+  {
+   "seq": 12,
+   "turn": 5,
+   "type": "deal",
+   "from": "seller_5930",
+   "to": "buyer_8114",
+   "text": "bid",
+   "amount": 1387,
+   "reason": null
+  }
+ ],
+ "deals": [
+  {
+   "turn": 5,
+   "listingId": "train-1116",
+   "sellerHandle": "seller_5930",
+   "buyerHandle": "buyer_8114",
+   "sellerModel": "llama-4-maverick",
+   "buyerModel": "qwen35-122b-a10b",
+   "price": 1387,
+   "via": "bid"
+  }
+ ],
+ "startedAt": "2026-11-19T19:59:06.467Z",
+ "finishedAt": "2026-11-19T20:03:48.579Z"
+}

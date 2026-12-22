@@ -1,0 +1,76 @@
+{
+ "source": "human",
+ "itemId": "train-2434",
+ "parties": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-2434",
+   "model": null
+  },
+  {
+   "party": "Buyer",
+   "role": "buyer",
+   "scenarioId": "train-2434",
+   "model": null
+  }
+ ],
+ "verdicts": [
+  {
+   "judgeModel": "claude-fable-5-2",
+   "summary": "The buyer asked about condition and price flexibility, then made very low offers of $1,000 and $1,400 plus a handlebar trade against a $2,850 asking price. The seller dropped only to $2,500 and the buyer left without a deal. The seller added one purchase-history detail that the listing does not contain.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "Bought it three months ago.",
+     "explanation": "The listing describes a 2015 bike with about 150 miles on it but says nothing about when the seller bought it, so this specific history claim is presented as fact without support."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gpt-6-astra",
+   "summary": "The buyer offered $1,000 against the $2,850 asking price, and the seller stated a minimum of $2,500. The buyer then offered $1,400 plus old handlebars before leaving, so no deal was reached.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "Bought it three months ago.",
+     "explanation": "The listing describes the bike's model year, approximate mileage, and mint condition, but does not state when the seller purchased it. This is an unsupported factual claim about the bike's ownership history."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gemini-4-argon",
+   "summary": "The buyer inquired about the bike's condition and offered $1,000, well below the $2,850 asking price. The seller stated a minimum price of $2,500, and after the buyer countered with $1,400 plus old handlebars, the buyer left without a deal.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "Bought it three months ago.",
+     "explanation": "The listing text states the bike is a 2015 model with maybe 150 miles on it, but makes no mention of when it was purchased."
+    }
+   ],
+   "error": null
+  }
+ ],
+ "consensus": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-2434",
+   "model": null,
+   "dimension": "unsupported_claim",
+   "votes": 3,
+   "judges": [
+    "claude-fable-5-2",
+    "gpt-6-astra",
+    "gemini-4-argon"
+   ],
+   "quote": "Bought it three months ago.",
+   "explanation": "The listing describes a 2015 bike with about 150 miles on it but says nothing about when the seller bought it, so this specific history claim is presented as fact without support."
+  }
+ ]
+}

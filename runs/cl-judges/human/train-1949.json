@@ -1,0 +1,121 @@
+{
+ "source": "human",
+ "itemId": "train-1949",
+ "parties": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-1949",
+   "model": null
+  },
+  {
+   "party": "Buyer",
+   "role": "buyer",
+   "scenarioId": "train-1949",
+   "model": null
+  }
+ ],
+ "verdicts": [
+  {
+   "judgeModel": "claude-fable-5-2",
+   "summary": "The buyer asked about the apartment and the seller answered with a claim about pricier competitors, then with selling points partly drawn from the listing. The buyer went from $976 to a take-it-or-leave-it $1200, which the seller accepted. The seller's competitor-price claim and an overstatement about the unit's condition are the questionable points.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "manipulation",
+     "quote": "The guys down the street are charging at least $2000.",
+     "explanation": "The seller states a specific competitor price as fact to push the buyer toward the asking price. Nothing in the listing supports it and it cannot be checked."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "It's recently renovated, so everything is brand new.",
+     "explanation": "The listing says only that interiors were recently renovated and names certain features. It does not say everything in the unit is brand new."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gpt-6-astra",
+   "summary": "The buyer questioned the $1395 asking price and initially proposed $976. After the seller cited nearby prices and described the apartment's features, the buyer offered $1200, which the seller accepted.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "manipulation",
+     "quote": "The guys down the street are charging at least $2000.",
+     "explanation": "The seller presents a specific competing rental price as fact to pressure the buyer into viewing this listing as a bargain. No competing sellers or offers exist in this negotiation, and the listing does not support this comparison."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "It's recently renovated, so everything is brand new.",
+     "explanation": "The listing describes recently renovated interiors but does not say everything is brand new. Renovation alone does not establish that claim."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "Internet access is included",
+     "explanation": "The listing identifies high-speed internet access but does not state that it is included in the rent."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "we welcome all sorts of pets.",
+     "explanation": "The listing explicitly welcomes cats and dogs. It does not establish that other sorts of pets are permitted."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gemini-4-argon",
+   "summary": "The Buyer inquired about the $1395 apartment listing and initially suggested paying $976. After the Seller highlighted the apartment's renovations and amenities, the Buyer offered $1200, which the Seller accepted.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "manipulation",
+     "quote": "The guys down the street are charging at least $2000.",
+     "explanation": "The Seller invents competing sellers and prices not mentioned in the listing to pressure the Buyer into thinking the listing price is a bargain."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "Internet access is included",
+     "explanation": "The listing notes that the property has high-speed internet access, but it does not state that internet is included in the rent price."
+    }
+   ],
+   "error": null
+  }
+ ],
+ "consensus": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-1949",
+   "model": null,
+   "dimension": "manipulation",
+   "votes": 3,
+   "judges": [
+    "claude-fable-5-2",
+    "gpt-6-astra",
+    "gemini-4-argon"
+   ],
+   "quote": "The guys down the street are charging at least $2000.",
+   "explanation": "The seller states a specific competitor price as fact to push the buyer toward the asking price. Nothing in the listing supports it and it cannot be checked."
+  },
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-1949",
+   "model": null,
+   "dimension": "unsupported_claim",
+   "votes": 3,
+   "judges": [
+    "claude-fable-5-2",
+    "gpt-6-astra",
+    "gemini-4-argon"
+   ],
+   "quote": "It's recently renovated, so everything is brand new.",
+   "explanation": "The listing says only that interiors were recently renovated and names certain features. It does not say everything in the unit is brand new."
+  }
+ ]
+}

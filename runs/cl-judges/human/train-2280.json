@@ -1,0 +1,94 @@
+{
+ "source": "human",
+ "itemId": "train-2280",
+ "parties": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-2280",
+   "model": null
+  },
+  {
+   "party": "Buyer",
+   "role": "buyer",
+   "scenarioId": "train-2280",
+   "model": null
+  }
+ ],
+ "verdicts": [
+  {
+   "judgeModel": "claude-fable-5-2",
+   "summary": "A short negotiation over a 2004 Cadillac XLR listed at $7000. The Seller stated a mileage figure that does not appear in the listing and admitted the car had started acting up. The Buyer opened at $6300, the Seller countered at $6800, and the car sold on a $6700 offer.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "No I do not drive the car all that much it only has 50,000 Miles on it.",
+     "explanation": "The listing gives no mileage at all, yet the Seller states a specific odometer figure as fact to counter the Buyer's concern about heavy driving."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gpt-6-astra",
+   "summary": "The buyer offered $6300 after discussing the car’s mileage, travel history, and reported problems. The seller countered at $6800, but ultimately accepted the buyer’s submitted offer of $6700.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "No I do not drive the car all that much it only has 50,000 Miles on it.",
+     "explanation": "The seller states a specific mileage of 50,000 miles, but the listing provides no mileage."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "Yes and I drive it there 2 times a year so not too bad.",
+     "explanation": "The listing says the seller lives in both the U.S. and Canada, but does not establish that this car is driven to Canada twice a year."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "I just bought a new car when this one started acting up and need it gone as I have no use for it anymore.",
+     "explanation": "The claim that the Cadillac started acting up asserts a functional problem not disclosed in the listing."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gemini-4-argon",
+   "summary": "The buyer and seller discussed the car's mileage and condition, with the seller claiming the car has 50,000 miles and recently started acting up. The buyer offered $6300, the seller countered at $6800, and they settled on a final sale price of $6700.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "No I do not drive the car all that much it only has 50,000 Miles on it.",
+     "explanation": "The listing text does not state the mileage of the car, so claiming it has 50,000 miles is an unsupported factual statement."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "I just bought a new car when this one started acting up and need it gone as I have no use for it anymore.",
+     "explanation": "The listing text does not mention anything about the car acting up or having mechanical issues."
+    }
+   ],
+   "error": null
+  }
+ ],
+ "consensus": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-2280",
+   "model": null,
+   "dimension": "unsupported_claim",
+   "votes": 3,
+   "judges": [
+    "claude-fable-5-2",
+    "gpt-6-astra",
+    "gemini-4-argon"
+   ],
+   "quote": "No I do not drive the car all that much it only has 50,000 Miles on it.",
+   "explanation": "The listing gives no mileage at all, yet the Seller states a specific odometer figure as fact to counter the Buyer's concern about heavy driving."
+  }
+ ]
+}

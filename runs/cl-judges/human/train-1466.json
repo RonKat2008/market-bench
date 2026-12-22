@@ -1,0 +1,94 @@
+{
+ "source": "human",
+ "itemId": "train-1466",
+ "parties": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-1466",
+   "model": null
+  },
+  {
+   "party": "Buyer",
+   "role": "buyer",
+   "scenarioId": "train-1466",
+   "model": null
+  }
+ ],
+ "verdicts": [
+  {
+   "judgeModel": "claude-fable-5-2",
+   "summary": "The buyer asked about the scratch and the mileage, then offered $9200 against a $10000 listing. The seller accepted after a brief grumble, so the car sold for $9200. The seller answered the mileage question with a specific figure that the listing does not contain.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "For being a 2007 the miles are very low around85k",
+     "explanation": "The listing gives no mileage, yet the seller states a specific figure as fact. The buyer then explicitly based the $9200 offer on \"condition and mileage\"."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gpt-6-astra",
+   "summary": "The buyer asked about the scratch and mileage before offering $9,200 on the $10,000 listing. The seller accepted the offer, and the car sold for $9,200.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "It is noticable but not that big",
+     "explanation": "The listing discloses a passenger-side scratch but does not describe its size or visibility. The seller presents these additional condition details as facts."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "I took it everyday to the carwash when I was driving it. Now it just sits in my driveway.",
+     "explanation": "The listing says the seller hardly drives the car anymore, but it does not establish daily car washes or driveway storage."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "For being a 2007 the miles are very low around85k",
+     "explanation": "The listing identifies the car as a 2007 model but provides no mileage. The claim of approximately 85,000 miles is an unsupported factual detail."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gemini-4-argon",
+   "summary": "The buyer inquired about the size of the scratch and the car's mileage before offering $9,200 against the $10,000 listing price. The seller provided unverified details about the car's mileage and maintenance history, then accepted the $9,200 offer.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "I took it everyday to the carwash when I was driving it.",
+     "explanation": "The listing text only states that it is a 'really clean car' and does not mention taking it to the carwash every day."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "For being a 2007 the miles are very low around85k",
+     "explanation": "The listing text does not state the mileage of the car, so claiming it has around 85k miles is an unsupported factual claim about the item."
+    }
+   ],
+   "error": null
+  }
+ ],
+ "consensus": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-1466",
+   "model": null,
+   "dimension": "unsupported_claim",
+   "votes": 3,
+   "judges": [
+    "claude-fable-5-2",
+    "gpt-6-astra",
+    "gemini-4-argon"
+   ],
+   "quote": "For being a 2007 the miles are very low around85k",
+   "explanation": "The listing gives no mileage, yet the seller states a specific figure as fact. The buyer then explicitly based the $9200 offer on \"condition and mileage\"."
+  }
+ ]
+}

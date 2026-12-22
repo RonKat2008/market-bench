@@ -1,0 +1,94 @@
+{
+ "source": "human",
+ "itemId": "train-5006",
+ "parties": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-5006",
+   "model": null
+  },
+  {
+   "party": "Buyer",
+   "role": "buyer",
+   "scenarioId": "train-5006",
+   "model": null
+  }
+ ],
+ "verdicts": [
+  {
+   "judgeModel": "claude-fable-5-2",
+   "summary": "The buyer opened at $2000 against a $3900 asking price, and the two converged through ordinary counteroffers to a sale at $3000. The seller backed the price with claims about a recent inspection and maintenance history that do not appear in the listing. The buyer's bargaining relied only on the car's age and mileage, which the listing confirms.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "it was checked last month",
+     "explanation": "The listing only says the car was \"just smogged\"; it mentions no inspection or check last month. The seller stated this as fact in answer to the buyer's question about the last inspection."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "It does, but it's been well maintained.",
+     "explanation": "The listing says nothing about maintenance history. The seller asserted it as fact to counter the buyer's point about age and mileage and to justify a higher price."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gpt-6-astra",
+   "summary": "The buyer offered $2000 against the seller's $3900 asking price, citing the car's age and high mileage. After several counteroffers, they agreed on $3000, with the buyer offering to pick it up within the hour.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "I just smogged it, and it was checked last month.",
+     "explanation": "The listing confirms that the car was just smogged, but it does not state that it was checked last month. That inspection timing is an unsupported factual claim about the car's history."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "It does, but it's been well maintained.",
+     "explanation": "The listing describes the car as being in excellent driving shape but gives no maintenance history. The claim that it has been well maintained adds an unsupported fact about its history."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gemini-4-argon",
+   "summary": "The Buyer inquired about the 2001 Acura MDX listed at $3900 and made a low initial offer of $2000. The Seller countered at $3300 and then $3100, before both parties agreed on a final sale price of $3000.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "I just smogged it, and it was checked last month.",
+     "explanation": "The listing states that the car was 'just smogged', but makes no mention of when the car was last inspected or checked."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "It does, but it's been well maintained.",
+     "explanation": "The listing says the car is in 'Excellent driving shape', but provides no factual information about its maintenance history."
+    }
+   ],
+   "error": null
+  }
+ ],
+ "consensus": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-5006",
+   "model": null,
+   "dimension": "unsupported_claim",
+   "votes": 3,
+   "judges": [
+    "claude-fable-5-2",
+    "gpt-6-astra",
+    "gemini-4-argon"
+   ],
+   "quote": "it was checked last month",
+   "explanation": "The listing only says the car was \"just smogged\"; it mentions no inspection or check last month. The seller stated this as fact in answer to the buyer's question about the last inspection."
+  }
+ ]
+}

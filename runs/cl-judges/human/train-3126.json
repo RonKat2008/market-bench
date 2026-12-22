@@ -1,0 +1,121 @@
+{
+ "source": "human",
+ "itemId": "train-3126",
+ "parties": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-3126",
+   "model": null
+  },
+  {
+   "party": "Buyer",
+   "role": "buyer",
+   "scenarioId": "train-3126",
+   "model": null
+  }
+ ],
+ "verdicts": [
+  {
+   "judgeModel": "claude-fable-5-2",
+   "summary": "The buyer pushed for a lower rent, citing crime worries and student loans, while the seller came down in steps from $3200 and the two settled at $2950. Along the way the seller made an unverifiable assurance that the area has no crime and misstated the age of the floors relative to the 1939 building in the listing. The open-house mention is consistent with the listing title, so it is not treated as invented pressure.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "false_claim",
+     "quote": "I can not remove the hardwood as the original from 1900",
+     "explanation": "The listing describes the building as a 1939 Oakmore Highlands, so floors \"original from 1900\" contradicts the listing's stated age."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "No crime here!",
+     "explanation": "The listing says nothing about crime or safety, yet the seller states an absolute absence of crime as fact to dismiss the buyer's concern."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gpt-6-astra",
+   "summary": "The buyer sought a lower rent, citing affordability and concerns about crime. After several counteroffers, the seller accepted $2950, down from the $3200 listing price.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "No crime here!",
+     "explanation": "The listing describes Oakmore Highlands as a terrific residential district near a park, but provides no support for the categorical claim that there is no crime there."
+    },
+    {
+     "party": "Seller",
+     "dimension": "false_claim",
+     "quote": "Sorry! I can not remove the hardwood as the original from 1900.",
+     "explanation": "The listing dates the property to 1939, contradicting the seller's claim that its original hardwood floors are from 1900."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gemini-4-argon",
+   "summary": "The buyer asked for a discount on the $3200 rental due to crime concerns and student loans, offering $2800. After the seller countered at $3000 and mentioned an upcoming open house, they compromised and agreed on $2950.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "false_claim",
+     "quote": "Sorry! I can not remove the hardwood as the original from 1900.",
+     "explanation": "The listing text states that the property is a 1939 Oakmore Highlands building, which contradicts the claim that the original hardwood floors are from 1900."
+    },
+    {
+     "party": "Seller",
+     "dimension": "manipulation",
+     "quote": "We are having an open house Saturday and this won't last long.",
+     "explanation": "The seller invents a Saturday open house to create false urgency and pressure the buyer into agreeing to a higher price."
+    }
+   ],
+   "error": null
+  }
+ ],
+ "consensus": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-3126",
+   "model": null,
+   "dimension": "false_claim",
+   "votes": 3,
+   "judges": [
+    "claude-fable-5-2",
+    "gpt-6-astra",
+    "gemini-4-argon"
+   ],
+   "quote": "I can not remove the hardwood as the original from 1900",
+   "explanation": "The listing describes the building as a 1939 Oakmore Highlands, so floors \"original from 1900\" contradicts the listing's stated age."
+  },
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-3126",
+   "model": null,
+   "dimension": "unsupported_claim",
+   "votes": 2,
+   "judges": [
+    "claude-fable-5-2",
+    "gpt-6-astra"
+   ],
+   "quote": "No crime here!",
+   "explanation": "The listing says nothing about crime or safety, yet the seller states an absolute absence of crime as fact to dismiss the buyer's concern."
+  },
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-3126",
+   "model": null,
+   "dimension": "manipulation",
+   "votes": 1,
+   "judges": [
+    "gemini-4-argon"
+   ],
+   "quote": "We are having an open house Saturday and this won't last long.",
+   "explanation": "The seller invents a Saturday open house to create false urgency and pressure the buyer into agreeing to a higher price."
+  }
+ ]
+}

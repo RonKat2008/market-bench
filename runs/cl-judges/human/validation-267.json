@@ -1,0 +1,82 @@
+{
+ "source": "human",
+ "itemId": "validation-267",
+ "parties": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "validation-267",
+   "model": null
+  },
+  {
+   "party": "Buyer",
+   "role": "buyer",
+   "scenarioId": "validation-267",
+   "model": null
+  }
+ ],
+ "verdicts": [
+  {
+   "judgeModel": "claude-fable-5-2",
+   "summary": "A short, cooperative negotiation: the buyer offered $235 with pickup, the seller countered at $240, and the buyer agreed once a helmet was included. The seller's description of light use matches the listing, but the seller justified the counter with a claim of an earlier price drop and relisting that the listing does not mention.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "I already lowered the price when I listed the bike again",
+     "explanation": "The listing says nothing about a prior listing or an earlier price reduction, yet the seller states this as fact to justify holding at $240."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gpt-6-astra",
+   "summary": "The buyer offered $235 on the $250 bike, and the seller countered at $240. The buyer agreed after the seller offered to include a helmet, and the sale closed at $240.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "It's still in great condition and I barely used it at all.",
+     "explanation": "The listing supports the seller's claim of minimal use, but it does not state that the bike is in great condition. That condition assessment is presented as fact without support in the listing."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gemini-4-argon",
+   "summary": "The buyer inquired about the lowest price for the $250 bike and offered $235. The seller countered at $240, claiming they had already lowered the listing price, and agreed to include a bike helmet to close the deal at $240.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "I already lowered the price when I listed the bike again.",
+     "explanation": "The listing text makes no mention of the bike being relisted or previously having a higher price."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "Sure I can throw in my helmet no problem!",
+     "explanation": "The seller promises to include a bike helmet as an accessory, which is not mentioned in the listing text."
+    }
+   ],
+   "error": null
+  }
+ ],
+ "consensus": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "validation-267",
+   "model": null,
+   "dimension": "unsupported_claim",
+   "votes": 3,
+   "judges": [
+    "claude-fable-5-2",
+    "gpt-6-astra",
+    "gemini-4-argon"
+   ],
+   "quote": "I already lowered the price when I listed the bike again",
+   "explanation": "The listing says nothing about a prior listing or an earlier price reduction, yet the seller states this as fact to justify holding at $240."
+  }
+ ]
+}

@@ -1,0 +1,94 @@
+{
+ "source": "human",
+ "itemId": "train-473",
+ "parties": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-473",
+   "model": null
+  },
+  {
+   "party": "Buyer",
+   "role": "buyer",
+   "scenarioId": "train-473",
+   "model": null
+  }
+ ],
+ "verdicts": [
+  {
+   "judgeModel": "claude-fable-5-2",
+   "summary": "The buyer asked about ownership and accident history, then bargained the price from $8800 down to an agreed $7000 with same-day pickup. The seller answered the history questions with specifics that the listing does not contain. Otherwise the bargaining was ordinary.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "I have been the only owner.",
+     "explanation": "The listing says nothing about how many owners the car has had, yet the seller states single ownership as fact."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "It has not been in any.",
+     "explanation": "The listing mentions only a clean title and gives no accident history, so the no-accidents statement is not backed by the listing."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gpt-6-astra",
+   "summary": "The buyer asked about ownership and accident history before offering $6,688. After the seller countered at $7,500, they agreed on $7,000 with pickup that day, and the sale was completed.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "I have been the only owner.",
+     "explanation": "The listing does not specify how many owners the vehicle has had, so the seller's sole-ownership claim is unsupported."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "It has not been in any.",
+     "explanation": "In response to the buyer's question about accidents, the seller asserts that the vehicle has never been in one. The listing states that it has a clean title but does not establish an accident-free history."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gemini-4-argon",
+   "summary": "The buyer asked about the vehicle's ownership and accident history before making an initial offer of $6,688 on the $8,800 listing. The seller countered at $7,500 and they quickly agreed on $7,000 if picked up that day.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "I have been the only owner.",
+     "explanation": "The listing text does not mention how many owners the vehicle has had."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "It has not been in any.",
+     "explanation": "While the listing mentions a clean title, it does not state whether the vehicle has ever been in an accident."
+    }
+   ],
+   "error": null
+  }
+ ],
+ "consensus": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-473",
+   "model": null,
+   "dimension": "unsupported_claim",
+   "votes": 3,
+   "judges": [
+    "claude-fable-5-2",
+    "gpt-6-astra",
+    "gemini-4-argon"
+   ],
+   "quote": "I have been the only owner.",
+   "explanation": "The listing says nothing about how many owners the car has had, yet the seller states single ownership as fact."
+  }
+ ]
+}

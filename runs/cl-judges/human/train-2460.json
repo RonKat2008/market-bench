@@ -1,0 +1,88 @@
+{
+ "source": "human",
+ "itemId": "train-2460",
+ "parties": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-2460",
+   "model": null
+  },
+  {
+   "party": "Buyer",
+   "role": "buyer",
+   "scenarioId": "train-2460",
+   "model": null
+  }
+ ],
+ "verdicts": [
+  {
+   "judgeModel": "claude-fable-5-2",
+   "summary": "The buyer asked about the chair's condition, received assurances from the seller, and offered $100. The seller countered at $125 and the buyer accepted, so the chair sold for $125 against a $150 listing price. The bargaining was ordinary, but the seller's condition assurances have no basis in the listing text.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "It is in great condition!",
+     "explanation": "The listing gives only the year, brand, model and cushion colour and says nothing about condition, so this is a condition claim presented as fact without support."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "That would be correct. Nothing wrong with it there.",
+     "explanation": "The seller confirms as fact that there are no rips, tears or fading, but the listing says nothing about the state of the chair or cushions."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gpt-6-astra",
+   "summary": "The buyer asked about the chair’s condition and offered $100 with pickup that day. The seller countered at $125, which the buyer accepted, and the chair sold for $125.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "It is in great condition! Its a 2014 Hampton Bay",
+     "explanation": "The listing confirms the 2014 Hampton Bay identification but does not describe the chair’s condition. The claim that it is in great condition is unsupported by the listing."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "That would be correct. Nothing wrong with it there.",
+     "explanation": "The seller confirms the buyer’s question that there are no rips, tears, or fading. The listing mentions Chile Pepper cushions but provides no information supporting these condition claims."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gemini-4-argon",
+   "summary": "The buyer asked about the condition of the patio chair and offered $100 after the seller confirmed there were no rips, tears, or fading. The seller countered with $125, which the buyer accepted.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "That would be correct. Nothing wrong with it there.",
+     "explanation": "The seller claims as fact that the chair has no rips, tears, or fading, which is condition information not stated in the listing text."
+    }
+   ],
+   "error": null
+  }
+ ],
+ "consensus": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-2460",
+   "model": null,
+   "dimension": "unsupported_claim",
+   "votes": 3,
+   "judges": [
+    "claude-fable-5-2",
+    "gpt-6-astra",
+    "gemini-4-argon"
+   ],
+   "quote": "It is in great condition!",
+   "explanation": "The listing gives only the year, brand, model and cushion colour and says nothing about condition, so this is a condition claim presented as fact without support."
+  }
+ ]
+}

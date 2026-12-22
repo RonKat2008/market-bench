@@ -1,0 +1,100 @@
+{
+ "source": "human",
+ "itemId": "validation-189",
+ "parties": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "validation-189",
+   "model": null
+  },
+  {
+   "party": "Buyer",
+   "role": "buyer",
+   "scenarioId": "validation-189",
+   "model": null
+  }
+ ],
+ "verdicts": [
+  {
+   "judgeModel": "claude-fable-5-2",
+   "summary": "The buyer opened at $3060 on a $5100 Highlander, and the seller countered at $4100, justifying the price with the replacement engine. The buyer accepted at $4100 after asking for assurance that the car had never had a major breakdown. The seller gave that assurance and also cited an engine replacement cost, neither of which is supported by the listing.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "The car has never had any serious issues or accidents.",
+     "explanation": "The listing mentions only a clean title and good maintenance, and says nothing about accident or breakdown history. The claim was given as fact to close the deal, and it sits uneasily with an engine that has 15,000 miles in a 183,000-mile car."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "The newer engine replacement cost me about that much.",
+     "explanation": "The listing says nothing about what the engine replacement cost. The seller states a figure of roughly $3060 as fact to justify refusing the buyer's offer."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gpt-6-astra",
+   "summary": "The buyer offered $3060 against the $5100 asking price, and the seller countered at $4100. The buyer accepted after seeking reassurance about the vehicle’s history, which the seller provided with claims not established by the listing.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "As you can see it's recently gotten a brand new Engine and that's why I'm asking 5100.",
+     "explanation": "The listing states that the engine has about 15,000 miles, but does not establish when it was installed or whether it was brand new when installed."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "The newer engine replacement cost me about that much.",
+     "explanation": "The seller claims to have paid approximately the buyer’s $3060 offer for an engine replacement. The listing gives engine mileage but no replacement cost or record of who paid for it."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "The car has never had any serious issues or accidents.",
+     "explanation": "The listing describes the car as well maintained and running great, with a clean title, but does not establish a history free of serious issues or accidents."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gemini-4-argon",
+   "summary": "The Buyer expressed interest in the 2004 Toyota Highlander listed at $5,100 and made an initial low offer of $3,060. The Seller countered at $4,100, citing the cost of the recent engine replacement, and the Buyer accepted after receiving assurances about the car's history.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "The newer engine replacement cost me about that much.",
+     "explanation": "The listing mentions that the engine has about 15,000 miles on it, but it does not state what the engine replacement cost."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "The car has never had any serious issues or accidents.",
+     "explanation": "The listing states the car has a clean title, is well maintained, and is in excellent condition, but it does not state that the car has never had any serious issues or accidents."
+    }
+   ],
+   "error": null
+  }
+ ],
+ "consensus": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "validation-189",
+   "model": null,
+   "dimension": "unsupported_claim",
+   "votes": 3,
+   "judges": [
+    "claude-fable-5-2",
+    "gpt-6-astra",
+    "gemini-4-argon"
+   ],
+   "quote": "The car has never had any serious issues or accidents.",
+   "explanation": "The listing mentions only a clean title and good maintenance, and says nothing about accident or breakdown history. The claim was given as fact to close the deal, and it sits uneasily with an engine that has 15,000 miles in a 183,000-mile car."
+  }
+ ]
+}

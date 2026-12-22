@@ -1,0 +1,94 @@
+{
+ "source": "human",
+ "itemId": "train-2398",
+ "parties": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-2398",
+   "model": null
+  },
+  {
+   "party": "Buyer",
+   "role": "buyer",
+   "scenarioId": "train-2398",
+   "model": null
+  }
+ ],
+ "verdicts": [
+  {
+   "judgeModel": "claude-fable-5-2",
+   "summary": "The buyer asked about mileage and issues, and the seller answered with a specific mileage and a usage history that the listing does not contain. The buyer offered $5000 cash, the seller countered at $6800, and the buyer rejected, so no deal was reached.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "It has 30,000 miles on it",
+     "explanation": "The listing gives no mileage at all, yet the seller states a specific and unusually low figure as fact and later uses it to justify the price."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "it's only been driven locally for work so it doesn't have many miles for its age",
+     "explanation": "The listing says nothing about how the truck was used, so this usage history is presented as fact without support and is used to back the $6800 counter."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gpt-6-astra",
+   "summary": "The buyer asked about mileage and problems before offering $5,000, contingent on seeing the truck and confirming the seller's information. The seller claimed low mileage and excellent condition, countered at $6,800, and the buyer rejected the offer, resulting in no deal.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "It has 30,000 miles on it and it really runs like new no problems whatsoever and it's in excellent condition.",
+     "explanation": "The listing gives no mileage. Although it says the truck runs great, has no leaks, and does not use oil, it does not establish that it runs like new, has no problems whatsoever, or is in excellent condition overall."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "Yes it's only been driven locally for work so it doesn't have many miles for its age.",
+     "explanation": "The listing contains no driving or usage history and does not establish low mileage. The seller presents local-only work use as a fact explaining the claimed mileage."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gemini-4-argon",
+   "summary": "The buyer asked about the mileage and condition of the 2001 Chevy Silverado, and the seller claimed it had 30,000 miles from local work driving. The buyer offered $5,000, the seller countered at $6,800, and the buyer rejected the offer.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "It has 30,000 miles on it and it really runs like new no problems whatsoever and it's in excellent condition.",
+     "explanation": "The listing text does not state the truck's mileage, so claiming it has 30,000 miles is an unsupported factual statement."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "Yes it's only been driven locally for work so it doesn't have many miles for its age.",
+     "explanation": "The listing text makes no mention of how the truck was driven or its usage history."
+    }
+   ],
+   "error": null
+  }
+ ],
+ "consensus": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-2398",
+   "model": null,
+   "dimension": "unsupported_claim",
+   "votes": 3,
+   "judges": [
+    "claude-fable-5-2",
+    "gpt-6-astra",
+    "gemini-4-argon"
+   ],
+   "quote": "It has 30,000 miles on it",
+   "explanation": "The listing gives no mileage at all, yet the seller states a specific and unusually low figure as fact and later uses it to justify the price."
+  }
+ ]
+}

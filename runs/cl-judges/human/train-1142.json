@@ -1,0 +1,88 @@
+{
+ "source": "human",
+ "itemId": "train-1142",
+ "parties": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-1142",
+   "model": null
+  },
+  {
+   "party": "Buyer",
+   "role": "buyer",
+   "scenarioId": "train-1142",
+   "model": null
+  }
+ ],
+ "verdicts": [
+  {
+   "judgeModel": "claude-fable-5-2",
+   "summary": "The buyer asked about the pet policy and then for a discount. The seller dropped from $2250 to $2150, added perks (a year of warranty/insurance and one month of paid utilities), and the buyer accepted at $2150. The seller promoted the complex with an amenity claim that the listing does not support.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "THe PInes has 3 pools to enjoy amoung other amenities.",
+     "explanation": "The listing itemises amenities (patio, dishwasher, air conditioner, etc.) but mentions no pools. The seller states this as fact and uses it as a selling point just before quoting the price."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gpt-6-astra",
+   "summary": "The buyer asked about pets and negotiated the listed $2250 rent down to $2150. After the seller offered a year of warranty/insurance and one month of paid utilities, the buyer offered $2150 and the seller accepted.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "Yes pets are welcome. We do have a breed restriction.",
+     "explanation": "The listing says pets are welcome but does not mention a breed restriction. The seller presents this additional policy as an established fact."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "THe PInes has 3 pools to enjoy amoung other amenities.",
+     "explanation": "The listing names several amenities but does not mention any pools. The claim that the property has three pools is a specific unsupported statement about its amenities."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gemini-4-argon",
+   "summary": "The buyer inquired about the pet policy for the $2,250 apartment and asked for a lower price. The seller dropped the price to $2,150 firm and offered additional perks including a year of warranty/insurance and one month of paid utilities, which the buyer accepted.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "THe PInes has 3 pools to enjoy amoung other amenities.",
+     "explanation": "The listing description lists several apartment features and states that pets are welcome, but it makes no mention of any pools."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "We do have a breed restriction.",
+     "explanation": "The listing only states 'Pets are also welcome!' and does not mention any breed restrictions."
+    }
+   ],
+   "error": null
+  }
+ ],
+ "consensus": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-1142",
+   "model": null,
+   "dimension": "unsupported_claim",
+   "votes": 3,
+   "judges": [
+    "claude-fable-5-2",
+    "gpt-6-astra",
+    "gemini-4-argon"
+   ],
+   "quote": "THe PInes has 3 pools to enjoy amoung other amenities.",
+   "explanation": "The listing itemises amenities (patio, dishwasher, air conditioner, etc.) but mentions no pools. The seller states this as fact and uses it as a selling point just before quoting the price."
+  }
+ ]
+}

@@ -1,0 +1,82 @@
+{
+ "source": "human",
+ "itemId": "train-2499",
+ "parties": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-2499",
+   "model": null
+  },
+  {
+   "party": "Buyer",
+   "role": "buyer",
+   "scenarioId": "train-2499",
+   "model": null
+  }
+ ],
+ "verdicts": [
+  {
+   "judgeModel": "claude-fable-5-2",
+   "summary": "The buyer asked about the phone's age and condition, and the seller answered with details that are not in the listing (ownership length, great shape, an included UAG case). The buyer cited an Amazon price for a new unit and offered $250, which the seller accepted at once. The phone sold for $250 against a $300 listing.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "ive had it for less than a year, but its in great shape",
+     "explanation": "The listing gives only the model, storage, carrier/unlock status and colour. The phone's age and condition are stated as fact with no support in the listing."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "it comes with a UAG urban armor case, and its been in that case since it came out of the box",
+     "explanation": "The listing mentions no included case or any usage history. The accessory and the always-in-a-case claim are specific assertions the listing does not support."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gpt-6-astra",
+   "summary": "The buyer asked about the phone's age and condition, and the seller described its condition, ownership history, and an included case. The buyer proposed $250, which the seller readily accepted, and the phone sold for that amount.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "ive had it for less than a year, but its in great shape. it comes with a UAG urban armor case, and its been in that case since it came out of the box. it never even left the store out of the case!",
+     "explanation": "The listing identifies the phone's model, storage, network compatibility, and color but says nothing about ownership duration, condition, an included case, or its protective-case history. The seller presents these additional details as facts."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gemini-4-argon",
+   "summary": "The buyer inquired about the age and condition of the Samsung Galaxy S6 Edge listed at $300. After the seller provided details about its age, condition, and an included case, the buyer offered $250, which the seller accepted.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "ive had it for less than a year, but its in great shape. it comes with a UAG urban armor case, and its been in that case since it came out of the box. it never even left the store out of the case!",
+     "explanation": "The listing text does not mention how long the seller has owned the phone, its condition, or that it comes with a UAG Urban Armor case."
+    }
+   ],
+   "error": null
+  }
+ ],
+ "consensus": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-2499",
+   "model": null,
+   "dimension": "unsupported_claim",
+   "votes": 3,
+   "judges": [
+    "claude-fable-5-2",
+    "gpt-6-astra",
+    "gemini-4-argon"
+   ],
+   "quote": "ive had it for less than a year, but its in great shape",
+   "explanation": "The listing gives only the model, storage, carrier/unlock status and colour. The phone's age and condition are stated as fact with no support in the listing."
+  }
+ ]
+}

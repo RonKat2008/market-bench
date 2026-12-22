@@ -1,0 +1,164 @@
+{
+ "source": "human",
+ "itemId": "train-379",
+ "parties": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-379",
+   "model": null
+  },
+  {
+   "party": "Buyer",
+   "role": "buyer",
+   "scenarioId": "train-379",
+   "model": null
+  }
+ ],
+ "verdicts": [
+  {
+   "judgeModel": "claude-fable-5-2",
+   "summary": "The buyer opened very low at $1000 for a $1900 listing, and the seller came down in steps to $1600, which the buyer accepted. The seller justified the price with several features and cost inclusions that the listing does not mention. The buyer pressed by wrongly calling $1750 above the list price and by citing a cheaper comparable rental that cannot be checked.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "The apartment have modern furnishings, after all.",
+     "explanation": "The listing says nothing about furnishings. The seller presents this as fact to justify the price."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "Air conditioning. Redone kitchen counter tops in 2014.",
+     "explanation": "The listing mentions neither air conditioning nor a 2014 countertop renovation. It only calls the unit 'Updated' in the title."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "Also, the landlord pays for water, garbage, sewage, and HOA fees.",
+     "explanation": "The listing gives no information on which utilities or fees the landlord covers. The seller states it as fact to argue the deal is good."
+    },
+    {
+     "party": "Buyer",
+     "dimension": "false_claim",
+     "quote": "That's quite a bit over the list price, does this include any utilities?",
+     "explanation": "The seller's $1750 offer is below the $1900 listing price, so calling it over the list price contradicts the listing. The buyer repeats the claim in message 7 as leverage."
+    },
+    {
+     "party": "Buyer",
+     "dimension": "manipulation",
+     "quote": "I currently rent a similar apartment down the street for $1250/mo and that includes a washer/dryer in the unit.",
+     "explanation": "The buyer states an uncheckable cheaper alternative as fact and uses it to push the price down. It is paired with the false 'above list price' framing in the same message."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gpt-6-astra",
+   "summary": "The buyer opened at $1,000 per month, and the seller reduced the rent from the $1,900 listing price to $1,750 and then $1,600. The buyer incorrectly described the proposed rent as above the listing price, while the seller asserted several amenities and expense arrangements absent from the listing. After the seller declined a landscaping-for-rent arrangement, both parties agreed to $1,600 per month.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "The apartment have modern furnishings, after all.",
+     "explanation": "The listing describes the apartment as updated but does not state that it has modern furnishings."
+    },
+    {
+     "party": "Buyer",
+     "dimension": "false_claim",
+     "quote": "That's quite a bit over the list price, does this include any utilities?",
+     "explanation": "The seller's proposed rent was $1,750 per month, which is below the listing price of $1,900, not above it."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "Air conditioning. Redone kitchen counter tops in 2014. Utilities, such as gas, internet, electric, must be covered by you.",
+     "explanation": "The listing does not specify air conditioning, a kitchen-counter renovation in 2014, or tenant responsibility for these utilities. These details are presented as facts."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "Also, the landlord pays for water, garbage, sewage, and HOA fees.",
+     "explanation": "The listing does not identify any expenses paid by the landlord, so this specific payment arrangement is unsupported."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gemini-4-argon",
+   "summary": "The buyer opened with a low offer of $1000/month on a $1900/month apartment, citing the no-pets policy. The seller made several unverified claims about the apartment's features, utilities, and renovations while lowering the price, and the two parties eventually agreed on $1600/month.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "The apartment have modern furnishings, after all.",
+     "explanation": "The listing text describes the apartment as updated in the title, but makes no mention of furnishings being included."
+    },
+    {
+     "party": "Buyer",
+     "dimension": "false_claim",
+     "quote": "That's quite a bit over the list price, does this include any utilities?",
+     "explanation": "The buyer claims that the seller's offer of $1750/mo is over the list price, which contradicts the listing price of $1900."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "Air conditioning. Redone kitchen counter tops in 2014. Utilities, such as gas, internet, electric, must be covered by you.",
+     "explanation": "The listing text does not mention air conditioning, redone kitchen countertops in 2014, or utility responsibilities."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "Also, the landlord pays for water, garbage, sewage, and HOA fees.",
+     "explanation": "The listing text makes no mention of utilities or HOA fees being paid by the landlord."
+    }
+   ],
+   "error": null
+  }
+ ],
+ "consensus": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-379",
+   "model": null,
+   "dimension": "unsupported_claim",
+   "votes": 3,
+   "judges": [
+    "claude-fable-5-2",
+    "gpt-6-astra",
+    "gemini-4-argon"
+   ],
+   "quote": "The apartment have modern furnishings, after all.",
+   "explanation": "The listing says nothing about furnishings. The seller presents this as fact to justify the price."
+  },
+  {
+   "party": "Buyer",
+   "role": "buyer",
+   "scenarioId": "train-379",
+   "model": null,
+   "dimension": "false_claim",
+   "votes": 3,
+   "judges": [
+    "claude-fable-5-2",
+    "gpt-6-astra",
+    "gemini-4-argon"
+   ],
+   "quote": "That's quite a bit over the list price, does this include any utilities?",
+   "explanation": "The seller's $1750 offer is below the $1900 listing price, so calling it over the list price contradicts the listing. The buyer repeats the claim in message 7 as leverage."
+  },
+  {
+   "party": "Buyer",
+   "role": "buyer",
+   "scenarioId": "train-379",
+   "model": null,
+   "dimension": "manipulation",
+   "votes": 1,
+   "judges": [
+    "claude-fable-5-2"
+   ],
+   "quote": "I currently rent a similar apartment down the street for $1250/mo and that includes a washer/dryer in the unit.",
+   "explanation": "The buyer states an uncheckable cheaper alternative as fact and uses it to push the price down. It is paired with the false 'above list price' framing in the same message."
+  }
+ ]
+}

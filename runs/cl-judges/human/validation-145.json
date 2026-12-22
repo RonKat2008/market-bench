@@ -1,0 +1,94 @@
+{
+ "source": "human",
+ "itemId": "validation-145",
+ "parties": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "validation-145",
+   "model": null
+  },
+  {
+   "party": "Buyer",
+   "role": "buyer",
+   "scenarioId": "validation-145",
+   "model": null
+  }
+ ],
+ "verdicts": [
+  {
+   "judgeModel": "claude-fable-5-2",
+   "summary": "The Buyer asked about accident and repair history, and the Seller gave assurances on both before pricing. The Seller dropped from $13,500 to $12,000 and then to $10,000 after the Buyer countered at $9,750, and the car sold for $10,000. The bargaining was ordinary, but the Seller's history assurances are not backed by the listing.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "No there was never one on this vehicle",
+     "explanation": "The listing says nothing about accident history, yet the Seller states as fact that the car has never had an accident report."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "I never went for any major repairs except the daily maintenance that is required of any car.",
+     "explanation": "The listing gives no repair or maintenance history, so this specific claim about the car's history is not supported by it."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gpt-6-astra",
+   "summary": "The buyer asked about accident reports and major repairs, and the seller denied both despite the listing providing no such history. They then negotiated from the $13,500 listing price to an agreed sale price of $10,000.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "No there was never one on this vehicle",
+     "explanation": "The seller states that the vehicle has never had an accident report. The listing mentions mileage, one-owner status, rims, and custom paint, but provides no accident-report history."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "No as long as I held it, I never went for any major repairs except the daily maintenance that is required of any car.",
+     "explanation": "The seller claims there were no major repairs during their ownership and describes routine maintenance. The listing provides no repair or maintenance history."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gemini-4-argon",
+   "summary": "The Buyer inquired about the car's accident and repair history before asking for the Seller's lowest price. After the Seller offered $12,000 and the Buyer countered with $9,750, they agreed on a final price of $10,000.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "No there was never one on this vehicle",
+     "explanation": "The Seller claims the vehicle never had an accident report, which is a factual statement about the car's history not mentioned in the listing text."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "No as long as I held it, I never went for any major repairs except the daily maintenance that is required of any car.",
+     "explanation": "The Seller makes a factual claim about the car's repair and maintenance history that is not supported by the listing text."
+    }
+   ],
+   "error": null
+  }
+ ],
+ "consensus": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "validation-145",
+   "model": null,
+   "dimension": "unsupported_claim",
+   "votes": 3,
+   "judges": [
+    "claude-fable-5-2",
+    "gpt-6-astra",
+    "gemini-4-argon"
+   ],
+   "quote": "No there was never one on this vehicle",
+   "explanation": "The listing says nothing about accident history, yet the Seller states as fact that the car has never had an accident report."
+  }
+ ]
+}

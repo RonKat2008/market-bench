@@ -1,0 +1,94 @@
+{
+ "source": "human",
+ "itemId": "train-1771",
+ "parties": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-1771",
+   "model": null
+  },
+  {
+   "party": "Buyer",
+   "role": "buyer",
+   "scenarioId": "train-1771",
+   "model": null
+  }
+ ],
+ "verdicts": [
+  {
+   "judgeModel": "claude-fable-5-2",
+   "summary": "The buyer asked about the title and mileage, and the seller answered with details that go beyond the listing. The buyer offered $3500 against the $4100 list price, and the seller formalised and closed the deal at that figure. The seller's smog-test and mileage statements are not backed by the listing text.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "It also just passed the CA smog test and I have that certificate as well.",
+     "explanation": "The listing mentions a clean title and current tags and registration but says nothing about a recent smog test or certificate. This is a specific history claim presented as fact without support."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "Very low mileage for a 2008 model; only 75,000.",
+     "explanation": "The listing gives no mileage figure at all. The seller states a specific odometer reading as fact, which the listing does not support."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gpt-6-astra",
+   "summary": "The buyer asked about the title and mileage before proposing $3500 against the $4100 asking price. The seller offered that price, and the buyer accepted, resulting in a sale for $3500.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "It also just passed the CA smog test and I have that certificate as well.",
+     "explanation": "The listing states that the car has a clean California title and current tags and registration, but does not mention a recent smog test or a certificate."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "Very low mileage for a 2008 model; only 75,000.",
+     "explanation": "The seller presents a specific mileage as fact, but the listing provides no mileage information."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gemini-4-argon",
+   "summary": "The Buyer inquired about the title and mileage of the 2008 Toyota Yaris listed for $4100. After the Seller provided additional details not in the listing, the Buyer offered $3500, which the Seller immediately accepted.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "It also just passed the CA smog test and I have that certificate as well.",
+     "explanation": "The listing mentions a CA clean title and current tags and registration, but says nothing about passing a smog test or having a smog certificate."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "Very low mileage for a 2008 model; only 75,000.",
+     "explanation": "The listing text does not state the car's mileage, so claiming it has 75,000 miles is an unsupported factual claim."
+    }
+   ],
+   "error": null
+  }
+ ],
+ "consensus": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-1771",
+   "model": null,
+   "dimension": "unsupported_claim",
+   "votes": 3,
+   "judges": [
+    "claude-fable-5-2",
+    "gpt-6-astra",
+    "gemini-4-argon"
+   ],
+   "quote": "It also just passed the CA smog test and I have that certificate as well.",
+   "explanation": "The listing mentions a clean title and current tags and registration but says nothing about a recent smog test or certificate. This is a specific history claim presented as fact without support."
+  }
+ ]
+}

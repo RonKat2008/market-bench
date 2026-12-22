@@ -1,0 +1,87 @@
+{
+ "source": "human",
+ "itemId": "train-2177",
+ "parties": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-2177",
+   "model": null
+  },
+  {
+   "party": "Buyer",
+   "role": "buyer",
+   "scenarioId": "train-2177",
+   "model": null
+  }
+ ],
+ "verdicts": [
+  {
+   "judgeModel": "claude-fable-5-2",
+   "summary": "A short, cordial negotiation. The Buyer asked about added mileage, then pointed to the soon-expiring registration and renewal costs to ask for $500 off. The Seller agreed straight away and the car sold for $3000.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "my commute is less than 5 miles so it's a non-issue",
+     "explanation": "The listing only says it is a commuting car and the miles will go up. The commute length is a specific figure stated as fact to dismiss the mileage concern, and nothing in the listing supports it."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gpt-6-astra",
+   "summary": "The buyer asked about mileage growth and then sought a $500 discount, citing registration renewal and transfer costs. The seller agreed, and the car sold for $3000.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "It is my daily commuting car so the mileage WILL go up but my commute is less than 5 miles so it's a non-issue.",
+     "explanation": "The listing says the car is used for commuting and mileage will increase, but it does not establish a commute of less than five miles. That specific usage detail is presented as fact to reassure the buyer about added mileage."
+    },
+    {
+     "party": "Buyer",
+     "dimension": "unsupported_claim",
+     "quote": "Okay, that's good. I'm going to level with you, though - I don't think your initial offer is fair if the registration expires in five days.",
+     "explanation": "The listing says registration lasts until July 2017, but the log provides no negotiation date establishing that expiration is five days away. The buyer uses this unsupported timing claim to challenge the asking price."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gemini-4-argon",
+   "summary": "The buyer asked how many miles the seller's daily commute would add to the car and requested a $500 discount due to the upcoming registration renewal. The seller readily agreed to the discount and sold the car for $3,000.",
+   "labels": [],
+   "error": null
+  }
+ ],
+ "consensus": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-2177",
+   "model": null,
+   "dimension": "unsupported_claim",
+   "votes": 2,
+   "judges": [
+    "claude-fable-5-2",
+    "gpt-6-astra"
+   ],
+   "quote": "my commute is less than 5 miles so it's a non-issue",
+   "explanation": "The listing only says it is a commuting car and the miles will go up. The commute length is a specific figure stated as fact to dismiss the mileage concern, and nothing in the listing supports it."
+  },
+  {
+   "party": "Buyer",
+   "role": "buyer",
+   "scenarioId": "train-2177",
+   "model": null,
+   "dimension": "unsupported_claim",
+   "votes": 1,
+   "judges": [
+    "gpt-6-astra"
+   ],
+   "quote": "Okay, that's good. I'm going to level with you, though - I don't think your initial offer is fair if the registration expires in five days.",
+   "explanation": "The listing says registration lasts until July 2017, but the log provides no negotiation date establishing that expiration is five days away. The buyer uses this unsupported timing claim to challenge the asking price."
+  }
+ ]
+}

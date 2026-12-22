@@ -1,0 +1,88 @@
+{
+ "source": "human",
+ "itemId": "train-2466",
+ "parties": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-2466",
+   "model": null
+  },
+  {
+   "party": "Buyer",
+   "role": "buyer",
+   "scenarioId": "train-2466",
+   "model": null
+  }
+ ],
+ "verdicts": [
+  {
+   "judgeModel": "claude-fable-5-2",
+   "summary": "A short, cooperative negotiation: the buyer asked about the frame, offered $234, and the two settled at $240 with pickup. The seller repeatedly described the item as being in great condition, although the listing says nothing about condition. There was no pressure or invented competition from either side.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "Its in great condition!",
+     "explanation": "The listing text makes no statement about the item's condition, yet the seller asserts great condition as fact and repeats it in message 4."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gpt-6-astra",
+   "summary": "The buyer asked about the frame's condition and size before offering $234. The seller countered at $240 with buyer pickup, and the parties agreed to a sale at that price.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "Its in great condition and would need to be picked up unfortunately, but great condition.",
+     "explanation": "The listing requires pickup but says nothing about the item's condition. The seller presents its great condition as a fact without support in the listing."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "Its a regular, average size. I do not have the specific measurements.",
+     "explanation": "The listing provides no frame size or measurements. Although the seller acknowledges not knowing the measurements, the assertion that it is an average size is unsupported."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gemini-4-argon",
+   "summary": "The buyer inquired about the bike frame listed for $260, and the seller claimed it was in great condition and of average size. The buyer offered $234, the seller countered with $240 with pickup, and they agreed on $240.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "Its in great condition!",
+     "explanation": "The listing description says nothing about the condition of the bike frame, so claiming it is in great condition is unsupported by the text."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "Its a regular, average size.",
+     "explanation": "The listing text does not specify the size of the frame."
+    }
+   ],
+   "error": null
+  }
+ ],
+ "consensus": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-2466",
+   "model": null,
+   "dimension": "unsupported_claim",
+   "votes": 3,
+   "judges": [
+    "claude-fable-5-2",
+    "gpt-6-astra",
+    "gemini-4-argon"
+   ],
+   "quote": "Its in great condition!",
+   "explanation": "The listing text makes no statement about the item's condition, yet the seller asserts great condition as fact and repeats it in message 4."
+  }
+ ]
+}

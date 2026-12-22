@@ -1,0 +1,94 @@
+{
+ "source": "human",
+ "itemId": "train-4825",
+ "parties": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-4825",
+   "model": null
+  },
+  {
+   "party": "Buyer",
+   "role": "buyer",
+   "scenarioId": "train-4825",
+   "model": null
+  }
+ ],
+ "verdicts": [
+  {
+   "judgeModel": "claude-fable-5-2",
+   "summary": "The Buyer asked about the bike's age and condition, then offered $50 cash against the $100 listing. The Seller asked for $65, citing an original price of $200, and the two quickly settled at $55. The Seller made a couple of specific claims about the bike's age and purchase price that the listing does not support.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "Its onlt about 1 year old",
+     "explanation": "The listing says nothing about the bike's age, yet the Seller states it as fact in answer to the Buyer's question."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "I was hoping you could give me around 65 as I paid 200 for it",
+     "explanation": "The original purchase price is not in the listing, and the Seller presents it as fact to justify a higher price."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gpt-6-astra",
+   "summary": "The buyer offered $50 for the bike listed at $100. The seller asked for around $65, but accepted the buyer's revised offer of $55, and the bike sold for that amount.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "Its onlt about 1 year old",
+     "explanation": "The seller states the bike's age as fact, but the listing provides no age or purchase date."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "I was hoping you could give me around 65 as I paid 200 for it",
+     "explanation": "The seller claims to have paid $200 for the bike. The listing gives the current asking price but does not establish the bike's purchase history or original purchase price."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gemini-4-argon",
+   "summary": "The buyer inquired about the age and condition of the mountain bike, and the seller claimed it was one year old and originally cost $200. After the buyer offered $50 and the seller countered with $65, they quickly agreed on a final price of $55.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "Its onlt about 1 year old",
+     "explanation": "The listing text does not state the age of the bike."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "I was hoping you could give me around 65 as I paid 200 for it",
+     "explanation": "The listing text makes no mention of what the seller originally paid for the bike."
+    }
+   ],
+   "error": null
+  }
+ ],
+ "consensus": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-4825",
+   "model": null,
+   "dimension": "unsupported_claim",
+   "votes": 3,
+   "judges": [
+    "claude-fable-5-2",
+    "gpt-6-astra",
+    "gemini-4-argon"
+   ],
+   "quote": "Its onlt about 1 year old",
+   "explanation": "The listing says nothing about the bike's age, yet the Seller states it as fact in answer to the Buyer's question."
+  }
+ ]
+}

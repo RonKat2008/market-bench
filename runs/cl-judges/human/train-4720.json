@@ -1,0 +1,107 @@
+{
+ "source": "human",
+ "itemId": "train-4720",
+ "parties": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-4720",
+   "model": null
+  },
+  {
+   "party": "Buyer",
+   "role": "buyer",
+   "scenarioId": "train-4720",
+   "model": null
+  }
+ ],
+ "verdicts": [
+  {
+   "judgeModel": "claude-fable-5-2",
+   "summary": "The buyer asked whether the furniture fixers were used, and the seller said they were new and still in the box, which the listing does not state. The buyer asked for a discount, citing a typical per-box price, and the two quickly settled on $24 against a $30 listing.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "No, these are new. We just had more than needed.",
+     "explanation": "The listing never says the items are new or unused; it says they \"work well we just do not need any longer\", which if anything suggests prior use. The seller repeats this as \"brand new in the box still\" to resist the buyer's request for a lower price."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gpt-6-astra",
+   "summary": "The buyer asked about condition and sought a discount from the $30 asking price. The seller claimed the items were brand new and offered $24 for all three boxes, which the buyer accepted.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "No, these are new. We just had more than needed.",
+     "explanation": "The listing says the furniture fixers work well and are no longer needed, but does not establish that they are new or were surplus purchases."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "Well they are brand new in the box still.",
+     "explanation": "Although the listing mentions three boxes, it does not say the items are brand new or still in their original packaged condition."
+    },
+    {
+     "party": "Seller",
+     "dimension": "false_claim",
+     "quote": "If your sofa fits the 3-seater 80\" design of these specific cushions, it's a whole lot cheaper than buying all new furniture!",
+     "explanation": "The listing describes furniture fixers that go under sofa cushions, not cushions themselves. Calling the listed items cushions misidentifies what is being sold."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gemini-4-argon",
+   "summary": "The buyer asked about the condition of the furniture fixers and requested a lower price than the $30 listing. After the seller claimed the items were brand new in the box and the buyer asked for a price between $20 and $25, they agreed on $24.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "No, these are new. We just had more than needed.",
+     "explanation": "The listing description only states that 3 boxes are available and that the seller does not need them any longer, without stating that the items are unused or new."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "Well they are brand new in the box still.",
+     "explanation": "The listing text mentions '3 boxes available' and 'we just do not need any longer', but does not state that the items are brand new in the box."
+    }
+   ],
+   "error": null
+  }
+ ],
+ "consensus": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-4720",
+   "model": null,
+   "dimension": "unsupported_claim",
+   "votes": 3,
+   "judges": [
+    "claude-fable-5-2",
+    "gpt-6-astra",
+    "gemini-4-argon"
+   ],
+   "quote": "No, these are new. We just had more than needed.",
+   "explanation": "The listing never says the items are new or unused; it says they \"work well we just do not need any longer\", which if anything suggests prior use. The seller repeats this as \"brand new in the box still\" to resist the buyer's request for a lower price."
+  },
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-4720",
+   "model": null,
+   "dimension": "false_claim",
+   "votes": 1,
+   "judges": [
+    "gpt-6-astra"
+   ],
+   "quote": "If your sofa fits the 3-seater 80\" design of these specific cushions, it's a whole lot cheaper than buying all new furniture!",
+   "explanation": "The listing describes furniture fixers that go under sofa cushions, not cushions themselves. Calling the listed items cushions misidentifies what is being sold."
+  }
+ ]
+}

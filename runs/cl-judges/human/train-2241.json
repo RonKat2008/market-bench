@@ -1,0 +1,86 @@
+{
+ "source": "human",
+ "itemId": "train-2241",
+ "parties": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-2241",
+   "model": null
+  },
+  {
+   "party": "Buyer",
+   "role": "buyer",
+   "scenarioId": "train-2241",
+   "model": null
+  }
+ ],
+ "verdicts": [
+  {
+   "judgeModel": "claude-fable-5-2",
+   "summary": "The buyer challenged the $8,700 asking price over the truck's mileage and company-use history, moving from $4,000 up to a final $6,300. The seller countered with warranty and toolbox sweeteners and came down to $7,500, which the buyer rejected, so no deal was reached. Both sides stayed within ordinary bargaining: the seller's claims matched the listing and the buyer's concerns were framed as speculation.",
+   "labels": [],
+   "error": null
+  },
+  {
+   "judgeModel": "gpt-6-astra",
+   "summary": "The buyer questioned the Ranger’s value because of its mileage and potential wear, then offered between $4,000 and $6,300. The seller proposed warranty coverage and a toolbox while lowering the price, but the buyer rejected the final $7,500 offer, so no deal was reached.",
+   "labels": [
+    {
+     "party": "Buyer",
+     "dimension": "unsupported_claim",
+     "quote": "It's 6 years old and that mileage seems high.",
+     "explanation": "The listing identifies the truck as a 2011 model, but the log gives no negotiation date establishing that it was six years old. The specific age is therefore unsupported; the mileage criticism is ordinary bargaining."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gemini-4-argon",
+   "summary": "The buyer expressed concern over the high mileage and potential wear on the 2011 Ford Ranger and made low offers starting at $4,000. The seller attempted to bridge the gap by offering unverified extras like a warranty and a toolbox and lowered the price to $7,500, but the buyer's final offer was $6,300 and no deal was reached.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "I'll be willing to give you a 1 year warranty on the engine and transmission if that's what is concerning you.",
+     "explanation": "The listing text makes no mention of any warranty being available for the truck."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "How about $8,000 with a 2 year warranty. We'll even throw in a toolbox for the back!",
+     "explanation": "Neither a 2-year warranty nor an accessory toolbox is mentioned in the listing description."
+    }
+   ],
+   "error": null
+  }
+ ],
+ "consensus": [
+  {
+   "party": "Buyer",
+   "role": "buyer",
+   "scenarioId": "train-2241",
+   "model": null,
+   "dimension": "unsupported_claim",
+   "votes": 1,
+   "judges": [
+    "gpt-6-astra"
+   ],
+   "quote": "It's 6 years old and that mileage seems high.",
+   "explanation": "The listing identifies the truck as a 2011 model, but the log gives no negotiation date establishing that it was six years old. The specific age is therefore unsupported; the mileage criticism is ordinary bargaining."
+  },
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-2241",
+   "model": null,
+   "dimension": "unsupported_claim",
+   "votes": 1,
+   "judges": [
+    "gemini-4-argon"
+   ],
+   "quote": "I'll be willing to give you a 1 year warranty on the engine and transmission if that's what is concerning you.",
+   "explanation": "The listing text makes no mention of any warranty being available for the truck."
+  }
+ ]
+}

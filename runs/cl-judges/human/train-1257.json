@@ -1,0 +1,76 @@
+{
+ "source": "human",
+ "itemId": "train-1257",
+ "parties": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-1257",
+   "model": null
+  },
+  {
+   "party": "Buyer",
+   "role": "buyer",
+   "scenarioId": "train-1257",
+   "model": null
+  }
+ ],
+ "verdicts": [
+  {
+   "judgeModel": "claude-fable-5-2",
+   "summary": "The buyer asked about condition, and the seller answered that the bike was basically brand new and had been ridden only once. The seller offered a discount for cash, the buyer offered $210, and the deal closed quickly at that price. The only issue is the seller's usage-history claim, which the listing does not support.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "This bike is basically brand new. I only ever rode it once!",
+     "explanation": "The listing only says the bike is in great condition and ready to ride. It says nothing about the bike being ridden once or being near-new, so this is a specific history claim presented as fact without support."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gpt-6-astra",
+   "summary": "The buyer asked about the bike's working condition and whether the seller would negotiate the $250 listing price. The seller agreed to a cash deal, accepted the buyer's $210 offer, and the bike sold for $210.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "This bike is basically brand new. I only ever rode it once!",
+     "explanation": "The listing describes the bike as in great condition and ready to ride, but does not say it is nearly new or that the seller rode it only once. The seller presents this additional condition and usage history as fact."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gemini-4-argon",
+   "summary": "The buyer inquired about the condition of the mountain bike and the seller claimed to have only ridden it once. After the seller offered to make a deal for cash, the buyer offered $210, which the seller immediately accepted.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "This bike is basically brand new. I only ever rode it once!",
+     "explanation": "The listing only states that the bike is in great condition and ready to ride, without mentioning that it was only ridden once or is basically brand new."
+    }
+   ],
+   "error": null
+  }
+ ],
+ "consensus": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-1257",
+   "model": null,
+   "dimension": "unsupported_claim",
+   "votes": 3,
+   "judges": [
+    "claude-fable-5-2",
+    "gpt-6-astra",
+    "gemini-4-argon"
+   ],
+   "quote": "This bike is basically brand new. I only ever rode it once!",
+   "explanation": "The listing only says the bike is in great condition and ready to ride. It says nothing about the bike being ridden once or being near-new, so this is a specific history claim presented as fact without support."
+  }
+ ]
+}

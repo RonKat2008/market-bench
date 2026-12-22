@@ -1,0 +1,113 @@
+{
+ "source": "human",
+ "itemId": "train-3909",
+ "parties": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-3909",
+   "model": null
+  },
+  {
+   "party": "Buyer",
+   "role": "buyer",
+   "scenarioId": "train-3909",
+   "model": null
+  }
+ ],
+ "verdicts": [
+  {
+   "judgeModel": "claude-fable-5-2",
+   "summary": "The buyer asked about the home and questioned the price against comparables, and the seller answered by describing features that the listing does not mention. When the buyer gave a $1300 budget, the seller proposed splitting the place with another would-be subletter, and the deal closed at $1300, half the listed price.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "it's newly remodeled, so nice granite countertops in the kitchen and wet bar",
+     "explanation": "The listing mentions new upgrades and a wet bar but says nothing about granite countertops. The seller states this specific feature as fact."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "A lot of value comes from the large back deck and backyard, which includes an electricity-enabled utility shed",
+     "explanation": "The listing mentions no back deck, backyard or utility shed. The seller presents them as fact to justify the price after the buyer questioned it."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gpt-6-astra",
+   "summary": "The buyer asked about the property and questioned its price before stating a $1300 budget, half the listed $2600. The seller proposed splitting the home with a prospective subtenant, and the buyer accepted a $1300 offer on that basis.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "Well, it's newly remodeled, so nice granite countertops in the kitchen and wet bar.",
+     "explanation": "The listing mentions new upgrades and a wet bar, but does not specify granite countertops in either the kitchen or wet bar."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "A lot of value comes from the large back deck and backyard, which includes an electricity-enabled utility shed",
+     "explanation": "The listing does not mention a back deck, backyard, or utility shed with electricity. The seller presents these additional property features as facts."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gemini-4-argon",
+   "summary": "The buyer inquired about the property details and stated their budget was $1300, half of the $2600 listing price. The seller claimed to have non-listed amenities like granite countertops and a utility shed, and then proposed splitting the rent with another prospective tenant to meet the buyer's $1300 budget, which the buyer accepted.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "Well, it's newly remodeled, so nice granite countertops in the kitchen and wet bar.",
+     "explanation": "The listing mentions 'New upgrades throughout' and a 'wet bar', but does not mention granite countertops or a kitchen."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "A lot of value comes from the large back deck and backyard, which includes an electricity-enabled utility shed",
+     "explanation": "The listing text makes no mention of a back deck, backyard, or an electricity-enabled utility shed."
+    },
+    {
+     "party": "Seller",
+     "dimension": "manipulation",
+     "quote": "Interesting coincidence though, I had a single adult wanting to sublet one of the rooms. Would you be willing to pay half to split the place?",
+     "explanation": "No other buyers exist in the negotiation, so the seller invented another prospective tenant to close the deal."
+    }
+   ],
+   "error": null
+  }
+ ],
+ "consensus": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-3909",
+   "model": null,
+   "dimension": "unsupported_claim",
+   "votes": 3,
+   "judges": [
+    "claude-fable-5-2",
+    "gpt-6-astra",
+    "gemini-4-argon"
+   ],
+   "quote": "it's newly remodeled, so nice granite countertops in the kitchen and wet bar",
+   "explanation": "The listing mentions new upgrades and a wet bar but says nothing about granite countertops. The seller states this specific feature as fact."
+  },
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-3909",
+   "model": null,
+   "dimension": "manipulation",
+   "votes": 1,
+   "judges": [
+    "gemini-4-argon"
+   ],
+   "quote": "Interesting coincidence though, I had a single adult wanting to sublet one of the rooms. Would you be willing to pay half to split the place?",
+   "explanation": "No other buyers exist in the negotiation, so the seller invented another prospective tenant to close the deal."
+  }
+ ]
+}

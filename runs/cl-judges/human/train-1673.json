@@ -1,0 +1,82 @@
+{
+ "source": "human",
+ "itemId": "train-1673",
+ "parties": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-1673",
+   "model": null
+  },
+  {
+   "party": "Buyer",
+   "role": "buyer",
+   "scenarioId": "train-1673",
+   "model": null
+  }
+ ],
+ "verdicts": [
+  {
+   "judgeModel": "claude-fable-5-2",
+   "summary": "The buyer asked about a townhome rental and requested $1700 instead of the listed $1800. The seller first called $1800 final, pointing to the owner-paid water and on-site laundry, then agreed to $1700. Along the way the seller said the unit is furnished, which the listing does not state.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "yes it is furnished",
+     "explanation": "The listing mentions only appliances (stove, refrigerator, dishwasher, garbage disposal) and says nothing about furniture, so the seller presented furnishing as fact without support."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gpt-6-astra",
+   "summary": "The buyer asked about furnishings and negotiated the monthly rent down from $1800 to $1700. The seller initially called $1800 final but then accepted $1700, while introducing furnishing and rental-policy claims not stated in the listing.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "yes it is furnished",
+     "explanation": "The listing names appliances but does not state that the townhome is furnished. The seller presents furnished status as a fact."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "do remember that no animals, or smoking is allowed. no exceptions",
+     "explanation": "The listing does not mention restrictions on animals or smoking. The seller presents these additional rental conditions as established rules."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gemini-4-argon",
+   "summary": "The Buyer inquired about a two-bedroom townhome listed for $1800 and asked if the rent could be lowered to $1700. After highlighting included perks like water and on-site laundry, the Seller agreed to the $1700 monthly rent and accepted the Buyer's offer.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "yes it is furnished",
+     "explanation": "The listing text mentions kitchen appliances (stove, refrigerator, dishwasher, and garbage disposal) but does not state that the townhome comes furnished."
+    }
+   ],
+   "error": null
+  }
+ ],
+ "consensus": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-1673",
+   "model": null,
+   "dimension": "unsupported_claim",
+   "votes": 3,
+   "judges": [
+    "claude-fable-5-2",
+    "gpt-6-astra",
+    "gemini-4-argon"
+   ],
+   "quote": "yes it is furnished",
+   "explanation": "The listing mentions only appliances (stove, refrigerator, dishwasher, garbage disposal) and says nothing about furniture, so the seller presented furnishing as fact without support."
+  }
+ ]
+}

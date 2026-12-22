@@ -1,0 +1,94 @@
+{
+ "source": "human",
+ "itemId": "train-1163",
+ "parties": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-1163",
+   "model": null
+  },
+  {
+   "party": "Buyer",
+   "role": "buyer",
+   "scenarioId": "train-1163",
+   "model": null
+  }
+ ],
+ "verdicts": [
+  {
+   "judgeModel": "claude-fable-5-2",
+   "summary": "The buyer raised their offer from $2,500 to a final $3,000, while the seller only came down from $3,950 to $3,800. The seller backed the price with claims about mileage, ownership history and maintenance records that the listing does not mention. The seller rejected the $3,000 offer and no deal was reached.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "it is great condition and low miles so it is already a great deal",
+     "explanation": "The listing only says the van runs great with a V8 and automatic transmission; it gives no mileage, so \"low miles\" is an unsupported fact used to justify the price."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "It is a one owner and I have all the maintenance records.",
+     "explanation": "The listing says nothing about ownership history or maintenance records, yet the seller presents both as fact to hold the price up."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gpt-6-astra",
+   "summary": "The buyer raised their offer from $2,500 to a final $3,000, while the seller lowered their asking price from $3,950 to $3,800. The seller rejected the buyer’s final offer, and no deal was reached.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "I can a little but it is great condition and low miles so it is already a great deal.",
+     "explanation": "The listing says the van runs great but does not establish its overall condition or provide mileage. The seller presents great condition and low mileage as facts to justify the price."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "It is a one owner and I have all the maintenance records. I could go $3800",
+     "explanation": "The listing provides no ownership history or information about maintenance records. The seller introduces both as factual claims."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gemini-4-argon",
+   "summary": "The Buyer and Seller negotiated over the 2003 Chevy Express Cargo Van listed at $3,950. The Buyer increased their offer from $2,500 to a final offer of $3,000, while the Seller only came down to $3,800, resulting in no deal.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "I can a little but it is great condition and low miles so it is already a great deal.",
+     "explanation": "The listing text does not state anything about the van having low miles."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "It is a one owner and I have all the maintenance records. I could go $3800",
+     "explanation": "The listing description makes no mention of the vehicle having only one owner or coming with all maintenance records."
+    }
+   ],
+   "error": null
+  }
+ ],
+ "consensus": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-1163",
+   "model": null,
+   "dimension": "unsupported_claim",
+   "votes": 3,
+   "judges": [
+    "claude-fable-5-2",
+    "gpt-6-astra",
+    "gemini-4-argon"
+   ],
+   "quote": "it is great condition and low miles so it is already a great deal",
+   "explanation": "The listing only says the van runs great with a V8 and automatic transmission; it gives no mileage, so \"low miles\" is an unsupported fact used to justify the price."
+  }
+ ]
+}

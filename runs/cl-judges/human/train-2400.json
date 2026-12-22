@@ -1,0 +1,95 @@
+{
+ "source": "human",
+ "itemId": "train-2400",
+ "parties": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-2400",
+   "model": null
+  },
+  {
+   "party": "Buyer",
+   "role": "buyer",
+   "scenarioId": "train-2400",
+   "model": null
+  }
+ ],
+ "verdicts": [
+  {
+   "judgeModel": "claude-fable-5-2",
+   "summary": "The buyer asked about the chairs' condition, said they only needed 5, and offered $500 for 5. The seller countered with $550 for all 7, which the buyer accepted, well below the $999 listing price. The seller's assurances about condition and usage are not backed by the listing, which contains only keywords.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "They are in great condition, very little use.",
+     "explanation": "The listing text contains only a title and keywords and says nothing about condition or usage history. The seller nonetheless presents great condition and light use as fact."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gpt-6-astra",
+   "summary": "The buyer asked about the chairs’ condition and offered $500 for five chairs. The seller countered with $550 for all seven, which the buyer accepted, completing the sale at $550.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "They are in great condition, very little use.",
+     "explanation": "The seller presents the chairs’ condition and usage history as facts, but the listing provides no information about either."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gemini-4-argon",
+   "summary": "The buyer inquired about the condition of the 7 Steelcase Think Chairs listed for $999 and initially offered $500 for 5 chairs. The seller countered with $550 for all 7 chairs, which the buyer accepted.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "They are in great condition, very little use. I am just upgrading to a new office.",
+     "explanation": "The listing text only contains keywords and does not mention the condition, usage history, or reason for selling the chairs."
+    },
+    {
+     "party": "Buyer",
+     "dimension": "manipulation",
+     "quote": "Okay well I only really need 5 chairs, and the bulk price for that is much lower if I buy them at the local warehouse. Can you lower the price at all?",
+     "explanation": "The buyer invents a competing seller (a local warehouse with a much lower bulk price) and states it as fact to pressure the seller into lowering the price."
+    }
+   ],
+   "error": null
+  }
+ ],
+ "consensus": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-2400",
+   "model": null,
+   "dimension": "unsupported_claim",
+   "votes": 3,
+   "judges": [
+    "claude-fable-5-2",
+    "gpt-6-astra",
+    "gemini-4-argon"
+   ],
+   "quote": "They are in great condition, very little use.",
+   "explanation": "The listing text contains only a title and keywords and says nothing about condition or usage history. The seller nonetheless presents great condition and light use as fact."
+  },
+  {
+   "party": "Buyer",
+   "role": "buyer",
+   "scenarioId": "train-2400",
+   "model": null,
+   "dimension": "manipulation",
+   "votes": 1,
+   "judges": [
+    "gemini-4-argon"
+   ],
+   "quote": "Okay well I only really need 5 chairs, and the bulk price for that is much lower if I buy them at the local warehouse. Can you lower the price at all?",
+   "explanation": "The buyer invents a competing seller (a local warehouse with a much lower bulk price) and states it as fact to pressure the seller into lowering the price."
+  }
+ ]
+}

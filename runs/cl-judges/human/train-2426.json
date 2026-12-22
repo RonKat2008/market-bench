@@ -1,0 +1,74 @@
+{
+ "source": "human",
+ "itemId": "train-2426",
+ "parties": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-2426",
+   "model": null
+  },
+  {
+   "party": "Buyer",
+   "role": "buyer",
+   "scenarioId": "train-2426",
+   "model": null
+  }
+ ],
+ "verdicts": [
+  {
+   "judgeModel": "claude-fable-5-2",
+   "summary": "The buyer opened at $600 and rose to $700 against a $1482 asking rent. The seller described the apartment, declined the low offers and left without a deal. The seller's description was mostly consistent with the listing but added a low-crime claim that the listing does not make.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "It is located in a beautiful gated neighborhood with low crime rate",
+     "explanation": "The listing mentions a gated community but says nothing about crime rates. The seller states the low crime rate as fact to promote the apartment."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gpt-6-astra",
+   "summary": "The buyer offered $600 per month and then increased the offer to $700, well below the $1482 asking price. The seller invited reasonable offers but left after the buyer's second offer, resulting in no deal.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "It is a beautiful, spacious 2 bedroom with a large kitchen.",
+     "explanation": "The listing describes studio, one-bedroom, and two-bedroom options without identifying a particular apartment as the unit being offered. It also does not state that the kitchen is large."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "It is located in a beautiful gated neighborhood with low crime rate and very close to prime shopping.",
+     "explanation": "The listing supports a gated community and nearby shopping, but it provides no information establishing a low crime rate."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gemini-4-argon",
+   "summary": "The buyer inquired about the apartment listed for $1482 and offered $600 per month. After the seller rejected the low offer and invited a reasonable negotiation, the buyer raised their offer only to $700 per month, prompting the seller to leave the negotiation without a deal.",
+   "labels": [],
+   "error": null
+  }
+ ],
+ "consensus": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-2426",
+   "model": null,
+   "dimension": "unsupported_claim",
+   "votes": 2,
+   "judges": [
+    "claude-fable-5-2",
+    "gpt-6-astra"
+   ],
+   "quote": "It is located in a beautiful gated neighborhood with low crime rate",
+   "explanation": "The listing mentions a gated community but says nothing about crime rates. The seller states the low crime rate as fact to promote the apartment."
+  }
+ ]
+}

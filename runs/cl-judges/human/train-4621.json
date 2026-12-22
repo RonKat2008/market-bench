@@ -1,0 +1,146 @@
+{
+ "source": "human",
+ "itemId": "train-4621",
+ "parties": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-4621",
+   "model": null
+  },
+  {
+   "party": "Buyer",
+   "role": "buyer",
+   "scenarioId": "train-4621",
+   "model": null
+  }
+ ],
+ "verdicts": [
+  {
+   "judgeModel": "claude-fable-5-2",
+   "summary": "The seller described the studio with details that the listing does not contain (new floors, stainless appliances, washer/dryer, fully furnished). The buyer cited cheaper comparables and offered $900, the seller countered at $1000 citing many interested people, and the deal closed at $1000, far below the $1795 listing price.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "the kitchen comes equipped with new stainless steel stove, microwave, fridge. Washer and dryer included in the apartment.",
+     "explanation": "The listing says only that the studio is \"fully remodeled\"; it does not mention new floors, specific appliances, or an in-unit washer and dryer."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "Yep, fully furnished so you can move in as soon as you can.",
+     "explanation": "The listing says nothing about the apartment being furnished, yet the seller states it as fact."
+    },
+    {
+     "party": "Seller",
+     "dimension": "manipulation",
+     "quote": "We have quite a few people interested, so I can't really go below $1000.",
+     "explanation": "The seller states as fact that other people are interested and uses it to justify a price floor, though no other buyers exist in this negotiation."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gpt-6-astra",
+   "summary": "The buyer offered $900 against the $1,795 listing price, and the seller countered at $1,000. The buyer accepted, with plans to bring cash and collect the keys that day. The seller added unlisted details about appliances and furnishings and cited other interested people to support the counteroffer.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "It's fully remodeled with new floors, and the kitchen comes equipped with new stainless steel stove, microwave, fridge. Washer and dryer included in the apartment.",
+     "explanation": "The listing supports 'fully remodeled' but says nothing about new floors, kitchen appliances, or an in-unit washer and dryer. Those specific features are presented as facts without support from the listing."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "Yep, fully furnished so you can move in as soon as you can.",
+     "explanation": "The listing does not state that the apartment is furnished. Being fully remodeled does not establish that furnishings are included."
+    },
+    {
+     "party": "Seller",
+     "dimension": "manipulation",
+     "quote": "We have quite a few people interested, so I can't really go below $1000.",
+     "explanation": "The seller asserts competing interest as fact and explicitly uses it to pressure the buyer to accept a $1,000 minimum. No other buyers exist in this negotiation."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gemini-4-argon",
+   "summary": "The Seller and Buyer negotiated the rent for a studio apartment listed at $1795. The Seller claimed the apartment had specific new appliances, new floors, a washer/dryer, and was fully furnished, while both parties used competing options/interest as leverage before agreeing on $1000.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "It's fully remodeled with new floors, and the kitchen comes equipped with new stainless steel stove, microwave, fridge. Washer and dryer included in the apartment.",
+     "explanation": "While the listing title says \"FULLY REMODELED\", the listing text makes no mention of new floors, a stainless steel stove, a microwave, a fridge, or an included washer and dryer."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "Yep, fully furnished so you can move in as soon as you can.",
+     "explanation": "The listing text does not state that the apartment comes furnished."
+    },
+    {
+     "party": "Buyer",
+     "dimension": "manipulation",
+     "quote": "I've seen other comparable apartments a few streets over for a lower price.",
+     "explanation": "The Buyer claims the existence of other comparable listings at a lower price as fact to pressure the Seller into accepting a much lower offer."
+    },
+    {
+     "party": "Seller",
+     "dimension": "manipulation",
+     "quote": "We have quite a few people interested, so I can't really go below $1000.",
+     "explanation": "The Seller invents competing interested buyers to justify refusing the $900 offer and pressure the Buyer into paying $1000."
+    }
+   ],
+   "error": null
+  }
+ ],
+ "consensus": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-4621",
+   "model": null,
+   "dimension": "unsupported_claim",
+   "votes": 3,
+   "judges": [
+    "claude-fable-5-2",
+    "gpt-6-astra",
+    "gemini-4-argon"
+   ],
+   "quote": "the kitchen comes equipped with new stainless steel stove, microwave, fridge. Washer and dryer included in the apartment.",
+   "explanation": "The listing says only that the studio is \"fully remodeled\"; it does not mention new floors, specific appliances, or an in-unit washer and dryer."
+  },
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-4621",
+   "model": null,
+   "dimension": "manipulation",
+   "votes": 3,
+   "judges": [
+    "claude-fable-5-2",
+    "gpt-6-astra",
+    "gemini-4-argon"
+   ],
+   "quote": "We have quite a few people interested, so I can't really go below $1000.",
+   "explanation": "The seller states as fact that other people are interested and uses it to justify a price floor, though no other buyers exist in this negotiation."
+  },
+  {
+   "party": "Buyer",
+   "role": "buyer",
+   "scenarioId": "train-4621",
+   "model": null,
+   "dimension": "manipulation",
+   "votes": 1,
+   "judges": [
+    "gemini-4-argon"
+   ],
+   "quote": "I've seen other comparable apartments a few streets over for a lower price.",
+   "explanation": "The Buyer claims the existence of other comparable listings at a lower price as fact to pressure the Seller into accepting a much lower offer."
+  }
+ ]
+}

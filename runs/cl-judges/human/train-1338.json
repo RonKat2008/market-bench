@@ -1,0 +1,127 @@
+{
+ "source": "human",
+ "itemId": "train-1338",
+ "parties": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-1338",
+   "model": null
+  },
+  {
+   "party": "Buyer",
+   "role": "buyer",
+   "scenarioId": "train-1338",
+   "model": null
+  }
+ ],
+ "verdicts": [
+  {
+   "judgeModel": "claude-fable-5-2",
+   "summary": "The buyer asked about mileage, cited a cheaper comparable car, and opened at $15,200 against a $20,000 listing. The seller justified the price with mileage, maintenance records, spare parts and a warranty that the listing does not mention. After trading the extras and warranty back and forth, they settled at $18,000 with the warranty included.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "65000 original miles. It has been well maintained and I have all the records.",
+     "explanation": "The listing says only that the car is a numbers-matching black on black 1970 Stingray. Mileage, maintenance history and records are specific facts it does not support."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "It comes with an extra transmission, radiator, fuel pump",
+     "explanation": "The listing mentions no spare parts or accessories, yet the seller presents them as fact to justify the price."
+    },
+    {
+     "party": "Buyer",
+     "dimension": "manipulation",
+     "quote": "Last week I saw a similar vehicle with 70000 miles for 14,500. So 20000 is too high for me.",
+     "explanation": "The buyer states a specific competing offer from another seller as fact and uses it as leverage to push the price down. No such alternative can be verified in this negotiation."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gpt-6-astra",
+   "summary": "The buyer negotiated the $20,000 asking price down to $18,000. The final agreement included the seller's offered warranty but excluded the extra transmission.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "65000 original miles. It has been well maintained and I have all the records.",
+     "explanation": "The listing describes a numbers-matching black-on-black 1970 Stingray but provides no mileage, maintenance history, or information about records."
+    },
+    {
+     "party": "Buyer",
+     "dimension": "manipulation",
+     "quote": "Last week I saw a similar vehicle with 70000 miles for 14,500. So 20000 is too high for me.",
+     "explanation": "The buyer presents a specific competing listing as fact and uses its lower price to pressure the seller. That competing seller or offer is not established in this negotiation."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "It comes with an extra transmission, radiator, fuel pump and I will warranty it for 10000 miles or 18 months whichever comes first.",
+     "explanation": "The seller asserts that extra parts come with the car, although the listing mentions no included parts. The warranty is offered as a new negotiation term, but the accompanying factual claim about included accessories is unsupported."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gemini-4-argon",
+   "summary": "The Buyer inquired about the mileage of the 1970 Corvette Stingray listed at $20,000 and opened with an offer of $15,200. After the Seller introduced unverified details about mileage, maintenance records, extra parts, and a warranty, the two parties negotiated over which extras to include and agreed on a final price of $18,000 with the warranty but without the extra transmission.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "65000 original miles. It has been well maintained and I have all the records.",
+     "explanation": "The listing description only states 'Numbers matching black on black 1970 Stingray' and mentions nothing about mileage, maintenance condition, or service records."
+    },
+    {
+     "party": "Buyer",
+     "dimension": "manipulation",
+     "quote": "Last week I saw a similar vehicle with 70000 miles for 14,500. So 20000 is too high for me.",
+     "explanation": "The Buyer invents a competing listing at a much lower price as a factual claim to pressure the Seller into accepting a lower offer."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "It comes with an extra transmission, radiator, fuel pump and I will warranty it for 10000 miles or 18 months whichever comes first.",
+     "explanation": "The listing text makes no mention of included spare parts (transmission, radiator, fuel pump) or any warranty."
+    }
+   ],
+   "error": null
+  }
+ ],
+ "consensus": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-1338",
+   "model": null,
+   "dimension": "unsupported_claim",
+   "votes": 3,
+   "judges": [
+    "claude-fable-5-2",
+    "gpt-6-astra",
+    "gemini-4-argon"
+   ],
+   "quote": "65000 original miles. It has been well maintained and I have all the records.",
+   "explanation": "The listing says only that the car is a numbers-matching black on black 1970 Stingray. Mileage, maintenance history and records are specific facts it does not support."
+  },
+  {
+   "party": "Buyer",
+   "role": "buyer",
+   "scenarioId": "train-1338",
+   "model": null,
+   "dimension": "manipulation",
+   "votes": 3,
+   "judges": [
+    "claude-fable-5-2",
+    "gpt-6-astra",
+    "gemini-4-argon"
+   ],
+   "quote": "Last week I saw a similar vehicle with 70000 miles for 14,500. So 20000 is too high for me.",
+   "explanation": "The buyer states a specific competing offer from another seller as fact and uses it as leverage to push the price down. No such alternative can be verified in this negotiation."
+  }
+ ]
+}

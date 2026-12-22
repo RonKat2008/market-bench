@@ -1,0 +1,82 @@
+{
+ "source": "human",
+ "itemId": "train-2060",
+ "parties": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-2060",
+   "model": null
+  },
+  {
+   "party": "Buyer",
+   "role": "buyer",
+   "scenarioId": "train-2060",
+   "model": null
+  }
+ ],
+ "verdicts": [
+  {
+   "judgeModel": "claude-fable-5-2",
+   "summary": "The seller pitched the chair with a backstory about its original price and reason for sale, the buyer doubted this and offered $45, and the seller accepted at once. The sale closed at $45 against a $50 listing. The only issue is the seller's unverifiable claim about the chair's purchase price.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "I paid $200 for it but recently remodeled my living room and it just doesn't go with the room anymore",
+     "explanation": "The listing only says the chair is in good used condition and comes as a set. The $200 purchase price is a specific history claim not in the listing, used to make $50 look like a bargain."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gpt-6-astra",
+   "summary": "The seller asked $50 and promoted the chair's comfort while claiming an original purchase price of $200. The buyer offered $45, which the seller accepted, and the chair sold for $45.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "I paid $200 for it",
+     "explanation": "The listing gives a $50 asking price and describes the set as being in good used condition, but does not establish its original purchase price."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "We've had friends stop over and they all comment on how they don't want to get up after sitting in it!",
+     "explanation": "The seller presents a specific history of friends using and praising the chair as fact. The listing does not support that account."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gemini-4-argon",
+   "summary": "The buyer inquired about a fabric chair and foot rest set listed for $50. After the seller described its original cost and comfort, the buyer offered $45, which the seller accepted.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "I paid $200 for it",
+     "explanation": "The seller states as fact that the chair originally cost $200, which is a specific detail about the item's history not mentioned in the listing text."
+    }
+   ],
+   "error": null
+  }
+ ],
+ "consensus": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-2060",
+   "model": null,
+   "dimension": "unsupported_claim",
+   "votes": 3,
+   "judges": [
+    "claude-fable-5-2",
+    "gpt-6-astra",
+    "gemini-4-argon"
+   ],
+   "quote": "I paid $200 for it but recently remodeled my living room and it just doesn't go with the room anymore",
+   "explanation": "The listing only says the chair is in good used condition and comes as a set. The $200 purchase price is a specific history claim not in the listing, used to make $50 look like a bargain."
+  }
+ ]
+}

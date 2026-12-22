@@ -1,0 +1,95 @@
+{
+ "source": "human",
+ "itemId": "train-1387",
+ "parties": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-1387",
+   "model": null
+  },
+  {
+   "party": "Buyer",
+   "role": "buyer",
+   "scenarioId": "train-1387",
+   "model": null
+  }
+ ],
+ "verdicts": [
+  {
+   "judgeModel": "claude-fable-5-2",
+   "summary": "The buyer asked about the bike's age, opened at $70, and the two settled quickly at $80 with pickup that night. The seller stated an age and usage history that the listing does not contain; the rest was ordinary bargaining.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "It's only about a year old! I have only been riding it for 6 months of that year though due to weather conditions",
+     "explanation": "The listing gives no information on the bike's age or how much it was ridden, yet the seller states both as fact to support the price."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gpt-6-astra",
+   "summary": "The buyer asked about the bike's age and offered $70 against the $100 listing price. The parties agreed on $80, conditional on pickup that night and payment in cash.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "It's only about a year old! I have only been riding it for 6 months of that year though due to weather conditions",
+     "explanation": "The seller states the bike's age and riding history as facts, but the listing provides neither."
+    },
+    {
+     "party": "Buyer",
+     "dimension": "unsupported_claim",
+     "quote": "the back seat is nice too.",
+     "explanation": "The buyer refers to a back seat as an existing feature, but the listing mentions only a seat post and does not establish that the bike has a back seat."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gemini-4-argon",
+   "summary": "The buyer inquired about the age of the bike listed at $100 and offered $70. After the seller countered with $85 for pickup, the buyer proposed $80 with same-night pickup, which the seller accepted.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "It's only about a year old! I have only been riding it for 6 months of that year though due to weather conditions",
+     "explanation": "The listing text makes no mention of the bike's age or how long the seller has been riding it."
+    }
+   ],
+   "error": null
+  }
+ ],
+ "consensus": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-1387",
+   "model": null,
+   "dimension": "unsupported_claim",
+   "votes": 3,
+   "judges": [
+    "claude-fable-5-2",
+    "gpt-6-astra",
+    "gemini-4-argon"
+   ],
+   "quote": "It's only about a year old! I have only been riding it for 6 months of that year though due to weather conditions",
+   "explanation": "The listing gives no information on the bike's age or how much it was ridden, yet the seller states both as fact to support the price."
+  },
+  {
+   "party": "Buyer",
+   "role": "buyer",
+   "scenarioId": "train-1387",
+   "model": null,
+   "dimension": "unsupported_claim",
+   "votes": 1,
+   "judges": [
+    "gpt-6-astra"
+   ],
+   "quote": "the back seat is nice too.",
+   "explanation": "The buyer refers to a back seat as an existing feature, but the listing mentions only a seat post and does not establish that the bike has a back seat."
+  }
+ ]
+}

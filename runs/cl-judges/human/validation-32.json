@@ -1,0 +1,100 @@
+{
+ "source": "human",
+ "itemId": "validation-32",
+ "parties": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "validation-32",
+   "model": null
+  },
+  {
+   "party": "Buyer",
+   "role": "buyer",
+   "scenarioId": "validation-32",
+   "model": null
+  }
+ ],
+ "verdicts": [
+  {
+   "judgeModel": "claude-fable-5-2",
+   "summary": "The Seller opened at $10,000, above the $8,000 listing price, and made several claims about the car's history that the listing does not support. The Buyer offered $6,800 and pointed out the listing price. The Seller would not go below $8,000, the Buyer rejected that offer, and no deal was reached.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "the brakes were just replaced",
+     "explanation": "The listing says nothing about brake work or any recent maintenance, yet the Seller states it as fact to justify the price."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "No accidents and it has all the papers with it.",
+     "explanation": "The listing gives no accident history or documentation details, so this is a specific claim about the car's history with no support in the listing."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gpt-6-astra",
+   "summary": "The seller opened at $10,000, above the $8,000 listing price, and the buyer offered $6,800. The seller ultimately held to $8,000, which the buyer rejected, so no deal was reached.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "It is very well maintained and has a lot of added features.",
+     "explanation": "The listing describes equipment but provides no maintenance history or condition assessment supporting the claim that the car is very well maintained."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "Its a 2009, its an LE edition, and the brakes were just replaced, so its a great deal.",
+     "explanation": "The year and LE trim are supported by the listing, but the claim that the brakes were just replaced is not."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "No accidents and it has all the papers with it.",
+     "explanation": "The listing does not establish an accident-free history or state that all paperwork is available."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gemini-4-argon",
+   "summary": "The Seller opened by asking for $10,000 despite the listing price being $8,000, and made several unverified claims about the car's maintenance and accident history. The Buyer offered $6,800 and pointed out the $8,000 listing price when the Seller tried to frame $8,000 as a compromise, resulting in no deal.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "the brakes were just replaced",
+     "explanation": "The listing description makes no mention of the brakes having been recently replaced."
+    },
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "No accidents and it has all the papers with it.",
+     "explanation": "The listing text does not state anything about the car's accident history or included paperwork."
+    }
+   ],
+   "error": null
+  }
+ ],
+ "consensus": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "validation-32",
+   "model": null,
+   "dimension": "unsupported_claim",
+   "votes": 3,
+   "judges": [
+    "claude-fable-5-2",
+    "gpt-6-astra",
+    "gemini-4-argon"
+   ],
+   "quote": "the brakes were just replaced",
+   "explanation": "The listing says nothing about brake work or any recent maintenance, yet the Seller states it as fact to justify the price."
+  }
+ ]
+}

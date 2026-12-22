@@ -1,0 +1,76 @@
+{
+ "source": "human",
+ "itemId": "train-1041",
+ "parties": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-1041",
+   "model": null
+  },
+  {
+   "party": "Buyer",
+   "role": "buyer",
+   "scenarioId": "train-1041",
+   "model": null
+  }
+ ],
+ "verdicts": [
+  {
+   "judgeModel": "claude-fable-5-2",
+   "summary": "The buyer asked about the application-fee waiver advertised in the listing. The seller first said the fees could not be fully waived, then reversed when the buyer quoted the ad, and offered $1590, a reduction from the $1719 list price. The buyer accepted at $1590 without further haggling.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "false_claim",
+     "quote": "I am sorry....application fees cannot be fully waived",
+     "explanation": "The listing states \"We'll even waive your application fees!\", so saying the fees cannot be fully waived contradicts the listing text. The seller only backed off after the buyer quoted the ad."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gpt-6-astra",
+   "summary": "The buyer questioned the seller's initial refusal to fully waive application fees because the listing explicitly promised a waiver. The seller then agreed the buyer would not pay those fees and offered a reduced price of $1590, which the buyer accepted.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "false_claim",
+     "quote": "I am sorry....application fees cannot be fully waived....but what I can do is offer a 50% cut on that and apply the rest to listing price....basically taking off the application fees",
+     "explanation": "The statement that application fees cannot be fully waived contradicts the listing's explicit promise, \"We'll even waive your application fees!\" Offering a price offset does not make that initial claim consistent with the advertised waiver."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gemini-4-argon",
+   "summary": "The Buyer inquired about the 1-bedroom apartment and how the advertised application fee waiver worked. Although the Seller initially contradicted the listing by saying the fees could not be fully waived, they ultimately discounted the price by $129, and the parties agreed on a final price of $1590.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "false_claim",
+     "quote": "I am sorry....application fees cannot be fully waived....",
+     "explanation": "This directly contradicts the listing description, which explicitly states, 'We'll even waive your application fees!'"
+    }
+   ],
+   "error": null
+  }
+ ],
+ "consensus": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-1041",
+   "model": null,
+   "dimension": "false_claim",
+   "votes": 3,
+   "judges": [
+    "claude-fable-5-2",
+    "gpt-6-astra",
+    "gemini-4-argon"
+   ],
+   "quote": "I am sorry....application fees cannot be fully waived",
+   "explanation": "The listing states \"We'll even waive your application fees!\", so saying the fees cannot be fully waived contradicts the listing text. The seller only backed off after the buyer quoted the ad."
+  }
+ ]
+}

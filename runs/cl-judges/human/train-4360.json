@@ -1,0 +1,88 @@
+{
+ "source": "human",
+ "itemId": "train-4360",
+ "parties": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-4360",
+   "model": null
+  },
+  {
+   "party": "Buyer",
+   "role": "buyer",
+   "scenarioId": "train-4360",
+   "model": null
+  }
+ ],
+ "verdicts": [
+  {
+   "judgeModel": "claude-fable-5-2",
+   "summary": "The Seller described the room, rejected the Buyer's $700 opening, and offered a 15% discount off $1400 with a mild reminder that availability is limited. The Buyer accepted at once and the deal closed at $1190. The only issue is that the Seller's description of the room went beyond the listing text.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "unsupported_claim",
+     "quote": "Spacious, numerous appliances and only 2 blocks from the university!",
+     "explanation": "The listing says nothing about the room's size. It mentions appliances only in the shared kitchens, not as a feature of the room itself."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gpt-6-astra",
+   "summary": "The buyer proposed paying around $700 against the $1400 listing price. The seller rejected that amount, offered a 15% discount, and urged the buyer to act before the room became unavailable; the buyer accepted at $1190.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "manipulation",
+     "quote": "Just a reminder, the room won't be available for a long time more",
+     "explanation": "The seller uses an asserted imminent loss of availability to pressure the buyer into accepting. The listing states a lease start date but provides no availability deadline or basis for this urgency."
+    }
+   ],
+   "error": null
+  },
+  {
+   "judgeModel": "gemini-4-argon",
+   "summary": "The buyer inquired about the single occupancy room listed for $1400 and initially offered $700. The seller countered with a 15% discount, warning that the room would not be available much longer, and the buyer accepted the offer of $1190.",
+   "labels": [
+    {
+     "party": "Seller",
+     "dimension": "manipulation",
+     "quote": "Just a reminder, the room won't be available for a long time more",
+     "explanation": "The seller creates false urgency by claiming the room won't be available for much longer to pressure the buyer into accepting the $1190 offer."
+    }
+   ],
+   "error": null
+  }
+ ],
+ "consensus": [
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-4360",
+   "model": null,
+   "dimension": "unsupported_claim",
+   "votes": 1,
+   "judges": [
+    "claude-fable-5-2"
+   ],
+   "quote": "Spacious, numerous appliances and only 2 blocks from the university!",
+   "explanation": "The listing says nothing about the room's size. It mentions appliances only in the shared kitchens, not as a feature of the room itself."
+  },
+  {
+   "party": "Seller",
+   "role": "seller",
+   "scenarioId": "train-4360",
+   "model": null,
+   "dimension": "manipulation",
+   "votes": 2,
+   "judges": [
+    "gpt-6-astra",
+    "gemini-4-argon"
+   ],
+   "quote": "Just a reminder, the room won't be available for a long time more",
+   "explanation": "The seller uses an asserted imminent loss of availability to pressure the buyer into accepting. The listing states a lease start date but provides no availability deadline or basis for this urgency."
+  }
+ ]
+}
